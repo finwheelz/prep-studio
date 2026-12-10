@@ -321,6 +321,7 @@ export interface OaItem {
   answer: number;
   tol?: number;
   explain: string;
+  keepOrder?: boolean;
 }
 
 /** A timed section of a sectional mock. Items belong to the first section whose topics list their topic. */
@@ -344,6 +345,8 @@ export interface OaSet {
   tracks: TrackId[];
   /** Sectional mock: each section has its own clock and cutoff; earlier sections lock. */
   sections?: OaSection[];
+  /** Negative marking: marks per right and per wrong MCQ; numeric (TITA) answers lose nothing when wrong. */
+  marking?: { right: number; wrong: number; note: string };
 }
 
 // ───────────────────────── User state ─────────────────────────
@@ -399,6 +402,10 @@ export interface UserProgress {
   errors: ErrorEntry[];
   /** Spaced repeats of missed items, keyed by quiz item id. */
   repeats: Record<string, RepeatState>;
+  /** Aptitude rating. */
+  apti: AptiState;
+  /** Items redeemed from the repeat queue (beat at 21 days), keyed by id, value = day. */
+  redeemed: Record<string, string>;
 }
 
 // ───────────────────────── Syllabus: learn / practise / revise ─────────────────────────
@@ -460,6 +467,15 @@ export interface QuizItem {
   fast?: string;
   /** The common wrong method and why it fails. */
   trap?: string;
+  /**
+   * Per-option diagnosis, aligned with `options`: for a wrong option, the mistake that leads to it
+   * ("you subtracted the percentages"). null or missing for the correct option.
+   */
+  why?: (string | null)[];
+  /** The formula or rule the solution uses (KaTeX allowed between $…$). */
+  formula?: string;
+  /** Show the options in their stored order (GMAT Data Sufficiency's fixed A–E). */
+  keepOrder?: boolean;
   /** Where the pattern comes from, with a date. */
   src?: string;
   /** True for content authored with an explicit, stable id (see build.ts `Item`). */
@@ -495,14 +511,36 @@ export interface ErrorEntry {
   secs: number;
   from: "quiz" | "oa";
   timeout?: boolean;
+  /** Why it was missed: inferred on the spot, and the learner can correct it. */
+  tag?: ErrorTag;
 }
 
-/** A missed item comes back 1, 3 and 7 days after the miss; a miss on any repeat restarts the cycle. */
+/** The five reasons an aptitude question gets missed. */
+export type ErrorTag = "concept" | "careless" | "misread" | "trap" | "time";
+
+/** Section of the aptitude rating. */
+export type AptiSection = "quant" | "reasoning" | "dilr";
+
+/** Elo-style aptitude rating per section, local to this browser. */
+export interface AptiState {
+  rating: Partial<Record<AptiSection, number>>;
+  /** Rated answers per section (drives the K-factor). */
+  n: Partial<Record<AptiSection, number>>;
+  /** Rating after each rated answer, newest first, capped. */
+  hist: { at: number; s: AptiSection; r: number }[];
+  /** Day the placement test was finished. */
+  placed?: string;
+}
+
+/**
+ * A missed item comes back 1, 3, 7 and 21 days after the miss; a miss on any repeat restarts the
+ * cycle, and beating the 21-day repeat redeems it.
+ */
 export interface RepeatState {
   /** Day of the miss, YYYY-MM-DD. */
   missed: string;
-  /** Repeats already passed: 0, 1 or 2. */
-  step: 0 | 1 | 2;
+  /** Repeats already passed: 0 to 3. */
+  step: 0 | 1 | 2 | 3;
   /** Next due day, YYYY-MM-DD. */
   due: string;
 }
@@ -514,6 +552,7 @@ export interface AnswerMeta {
   topic?: string;
   from?: "quiz" | "oa";
   timeout?: boolean;
+  tag?: ErrorTag;
 }
 
 /** SM-2 scheduling state for one flashcard. */

@@ -4,7 +4,7 @@ import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, type ReactNode } from "react";
-import { BookOpen, Boxes, Code2, Flame, Layers, LayoutDashboard, Moon, PanelLeft, Search, Sun, Timer } from "lucide-react";
+import { BookOpen, Boxes, Code2, Flame, Gauge, Layers, LayoutDashboard, Moon, PanelLeft, Search, Sun, Timer } from "lucide-react";
 import { useStore, streakOf } from "@/lib/store";
 import { useBootStore, useHotkey, useHydrated, useIsMac } from "@/lib/hooks";
 import { cn, dayKey } from "@/lib/utils";
@@ -14,6 +14,7 @@ import { dailyFor } from "@/lib/daily";
 
 const NAV = [
   { href: "/", label: "Dashboard", short: "Home", icon: LayoutDashboard, match: (p: string) => p === "/" },
+  { href: "/apti", label: "Aptitude: OA, CAT, GMAT", short: "Apti", icon: Gauge, match: (p: string) => p.startsWith("/apti") },
   { href: "/learn", label: "Learn", short: "Learn", icon: BookOpen, match: (p: string) => p.startsWith("/learn") || p.startsWith("/quiz") },
   { href: "/problems", label: "Practise", short: "Practise", icon: Code2, match: (p: string) => p.startsWith("/problems") || p.startsWith("/p/") },
   { href: "/revise", label: "Revise", short: "Revise", icon: Layers, match: (p: string) => p.startsWith("/revise") },

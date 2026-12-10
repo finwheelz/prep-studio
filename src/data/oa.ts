@@ -22,6 +22,92 @@ function paper(tracks: TrackKey[], n: number, seed: number, modules?: string[]):
 
 const moduleTitles = (module: string) => TOPICS.filter((t) => t.module === module).map((t) => t.title);
 
+/** A paper drawn round-robin from named topics, verified items first. Difficulty mix follows `mix` (easy, medium, hard shares). */
+function paperOf(topicIds: string[], n: number, seed: number, mix: [number, number, number] = [0.25, 0.5, 0.25]): OaItem[] {
+  const ids = topicIds.filter((id) => TOPICS.some((t) => t.id === id));
+  const title = Object.fromEntries(TOPICS.filter((t) => ids.includes(t.id)).map((t) => [t.id, t.title]));
+  const want = [0, Math.round(n * mix[0]), Math.round(n * mix[1]), n];
+  want[3] = n - want[1] - want[2];
+  const got = [0, 0, 0, 0];
+  const byTopic = new Map(ids.map((id) => [id, shuffled(QUIZ.filter((q) => q.topic === id && q.fixedId), seed + id.length)]));
+  const out: OaItem[] = [];
+  let guard = 0;
+  while (out.length < n && guard++ < 50) {
+    for (const id of shuffled(ids, seed + guard)) {
+      if (out.length >= n) break;
+      const list = byTopic.get(id)!;
+      const k = list.findIndex((q) => got[q.d] < want[q.d]);
+      const q = k >= 0 ? list.splice(k, 1)[0] : guard > 3 ? list.shift() : undefined;
+      if (!q) continue;
+      got[q.d]++;
+      out.push({ id: q.id, topic: title[q.topic], prompt: q.prompt, options: q.options, answer: q.answer, tol: q.tol, explain: q.explain, ...(q.keepOrder ? { keepOrder: true } : {}) });
+    }
+  }
+  return out;
+}
+const titlesOf = (ids: string[]) => TOPICS.filter((t) => ids.includes(t.id)).map((t) => t.title);
+
+const CAT_QA = ["a2-percentages", "a2-profit-loss", "a2-interest", "a2-ratio-partnership", "a2-mixtures", "a2-averages", "a2-time-work", "a2-speed-distance", "q3-races-circular", "a2-linear-equations", "a2-quadratics", "a2-inequalities-modulus", "a2-progressions", "a2-logs-indices-surds", "q3-functions", "q3-polynomials", "q3-maxmin", "q3-series", "a2-divisibility-hcf-lcm", "a2-remainders", "q3-integer-solutions", "q3-base-systems", "a2-triangles", "a2-circles-polygons", "q3-quadrilaterals", "a2-mensuration", "a2-coordinate-geometry", "a2-pnc-selections", "a2-pnc-arrangements", "q3-sets"];
+const CAT_DILR = ["di-tables", "di-bar-line", "di-mixed", "di-caselets", "di-logic-grids", "di-scheduling", "di-tournaments", "di-venn", "dl-routes-networks", "dl-distribution", "dl-selection", "dl-truth-liar", "dl-maxmin"];
+const GMAT_Q = ["q3-number-properties", "a2-divisibility-hcf-lcm", "a2-remainders", "a2-percentages", "a2-ratio-partnership", "a2-mixtures", "a2-averages", "a2-time-work", "a2-speed-distance", "a2-interest", "q3-statistics", "q3-sets", "a2-pnc-selections", "q3-probability-ev", "a2-linear-equations", "a2-quadratics", "a2-inequalities-modulus", "q3-functions", "a2-logs-indices-surds"];
+const GMAT_DI = ["gd-ds", "gd-two-part", "gd-table", "gd-graphics", "gd-msr"];
+const OA_QUANT = ["a2-percentages", "a2-profit-loss", "a2-interest", "a2-ratio-partnership", "a2-averages", "a2-time-work", "a2-speed-distance", "a2-divisibility-hcf-lcm", "a2-pnc-selections", "q3-approximation"];
+const OA_LR = ["lr2-series", "lr2-coding-decoding", "lr2-blood-relations", "lr2-directions", "lr2-syllogisms", "lr2-analogy-odd-one-out", "lr-arr-linear-circular", "lr2-ordering-ranking", "lr3-input-output", "lr3-coded-inequalities"];
+const ELITMUS_Q = ["a2-divisibility-hcf-lcm", "a2-remainders", "a2-factorials", "a2-speed-distance", "a2-pnc-selections", "a2-pnc-arrangements", "q3-probability-ev", "a2-logs-indices-surds", "a2-quadratics", "a2-triangles", "q3-integer-solutions"];
+const ELITMUS_PS = ["lr3-cryptarithm", "lr-arr-linear-circular", "lr2-data-sufficiency", "di-tables", "di-logic-grids", "lr2-series"];
+
+/** Mocks that mirror a named test's pattern, built from this bank. */
+export const PATTERN_SETS: OaSet[] = [
+  {
+    id: "oa-checkpoint", title: "15-minute checkpoint", mirrors: "A short mixed mock: 12 questions across quant, reasoning and DI, ending in a fix plan",
+    minutes: 15, tracks: [], codingIds: [], items: [...paperOf(OA_QUANT, 5, 101), ...paperOf(OA_LR, 4, 102), ...paperOf(["di-tables", "di-bar-line", "di-pie", "di-caselets"], 3, 103)],
+  },
+  {
+    id: "oa-cat-qa", title: "CAT QA sectional", mirrors: "CAT Quantitative Ability: 22 questions in 40 minutes, +3 for right, −1 for a wrong MCQ, 0 for a wrong TITA",
+    minutes: 40, tracks: [], codingIds: [], items: paperOf(CAT_QA, 22, 201, [0.2, 0.5, 0.3]),
+    marking: { right: 3, wrong: 1, note: "+3 right; −1 wrong MCQ; type-in (TITA) answers carry no negative mark" },
+  },
+  {
+    id: "oa-cat-dilr", title: "CAT DILR sectional", mirrors: "CAT DILR: 22 questions from data and logic sets in 40 minutes, +3/−1 on MCQs",
+    minutes: 40, tracks: [], codingIds: [], items: paperOf(CAT_DILR, 22, 202, [0.15, 0.5, 0.35]),
+    marking: { right: 3, wrong: 1, note: "+3 right; −1 wrong MCQ; TITA carries no negative mark" },
+  },
+  {
+    id: "oa-gmat-quant", title: "GMAT Focus Quant", mirrors: "GMAT Focus Quantitative Reasoning: 21 problem-solving questions in 45 minutes, no calculator",
+    minutes: 45, tracks: [], codingIds: [], items: paperOf(GMAT_Q, 21, 301, [0.2, 0.5, 0.3]),
+  },
+  {
+    id: "oa-gmat-di", title: "GMAT Focus Data Insights", mirrors: "GMAT Focus Data Insights: 20 questions in 45 minutes across DS, two-part, table, graphics and multi-source",
+    minutes: 45, tracks: [], codingIds: [], items: paperOf(GMAT_DI, 20, 302, [0.2, 0.5, 0.3]),
+  },
+  {
+    id: "oa-elitmus", title: "eLitmus-style: quant and problem solving", mirrors: "eLitmus pH test, two of its three sections: 20 quant and 20 problem-solving questions, shared clock, negative marking",
+    minutes: 80, tracks: [], codingIds: [], items: [...paperOf(ELITMUS_Q, 20, 401, [0.1, 0.5, 0.4]), ...paperOf(ELITMUS_PS, 20, 402, [0.1, 0.5, 0.4])],
+    marking: { right: 10, wrong: 5, note: "Practice rule: +10 right, −5 wrong (eLitmus's exact penalty is disputed; keep wrong answers under a quarter of attempts)" },
+  },
+  {
+    id: "oa-amcat", title: "AMCAT-style: quant and logical", mirrors: "AMCAT aptitude: about 16 quant and 14 logical questions at about a minute each",
+    minutes: 32, tracks: [], codingIds: [], items: [...paperOf(OA_QUANT, 16, 501), ...paperOf(OA_LR, 14, 502)],
+    sections: [
+      { title: "Quantitative", minutes: 16, cutoffPct: 60, topics: titlesOf(OA_QUANT) },
+      { title: "Logical", minutes: 16, cutoffPct: 60, topics: titlesOf(OA_LR) },
+    ],
+  },
+  {
+    id: "oa-tcs-nqt", title: "TCS NQT Foundation-style: numerical and reasoning", mirrors: "TCS NQT Foundation: numerical then reasoning, locked sections, no negative marking",
+    minutes: 50, tracks: [], codingIds: [], items: [...paperOf([...OA_QUANT, "di-tables", "di-bar-line"], 20, 601, [0.4, 0.5, 0.1]), ...paperOf(OA_LR, 20, 602, [0.4, 0.5, 0.1])],
+    sections: [
+      { title: "Numerical ability", minutes: 25, cutoffPct: 60, topics: titlesOf([...OA_QUANT, "di-tables", "di-bar-line"]) },
+      { title: "Reasoning", minutes: 25, cutoffPct: 60, topics: titlesOf(OA_LR) },
+    ],
+  },
+  {
+    id: "oa-mental-math", title: "Mental maths sprint", mirrors: "Trading-firm speed arithmetic (Optiver's 80 in 8 style): 40 questions in 4 minutes, +1/−1, no calculator",
+    minutes: 4, tracks: [], codingIds: [], items: paperOf(["q3-mental-math"], 40, 701, [0.5, 0.4, 0.1]),
+    marking: { right: 1, wrong: 1, note: "+1 right, −1 wrong (Optiver-style)" },
+  },
+];
+
 /**
  * OA sets mirror the structure students reported, not the questions. Items are practice
  * questions written for this bank.
@@ -148,5 +234,7 @@ export const OA_SETS: OaSet[] = [
     ],
   },
 ];
+
+OA_SETS.push(...PATTERN_SETS.filter((p) => p.items.length > 0));
 
 export const oaSetById = (id: string) => OA_SETS.find((s) => s.id === id);

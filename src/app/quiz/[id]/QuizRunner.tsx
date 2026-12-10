@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Flag, Timer, X } from "lucide-react";
-import type { QuizItem, TrackKey } from "@/lib/types";
+import type { ErrorTag, QuizItem, TrackKey } from "@/lib/types";
 import { QUIZ, TOPICS, TRACK_META, topicById } from "@/data/syllabus";
 import { useStore } from "@/lib/store";
 import { useHydrated } from "@/lib/hooks";
@@ -13,6 +13,10 @@ import { dueItems, reportUrl, topicStats, weakTopics } from "@/lib/practice";
 import { isVerified } from "@/lib/verified";
 import { Bar, ICON, Kbd } from "@/components/ui/bits";
 import { Md } from "@/components/ui/Md";
+import { benchmark, dailySet, inferTag, itemRating, placementSet, sectionOf, SECTIONS, START_RATING, TAGS } from "@/lib/apti";
+import { examById, examPool } from "@/data/exams";
+
+const topicSection = (id: string) => sectionOf(topicById(id));
 
 function correct(q: QuizItem, v: string | number | undefined) {
   if (v === undefined || v === "") return false;
@@ -22,9 +26,6 @@ function correct(q: QuizItem, v: string | number | undefined) {
 }
 
 const DIFF = ["", "Easy", "Medium", "Hard"];
-/** Benchmark when an item has none of its own. */
-const DEFAULT_SECS = [0, 60, 90, 150];
-const benchmark = (q: QuizItem) => q.secs ?? DEFAULT_SECS[q.d];
 const shown = (q: QuizItem, v: string | number | undefined) => (v === undefined || v === "" ? "" : q.options ? q.options[Number(v)] ?? String(v) : String(v));
 
 export function QuizRunner({ id }: { id: string }) {
@@ -36,6 +37,10 @@ export function QuizRunner({ id }: { id: string }) {
   const repeats = useStore((s) => s.repeats);
   const errors = useStore((s) => s.errors);
   const answerQuiz = useStore((s) => s.answerQuiz);
+  const rateApti = useStore((s) => s.rateApti);
+  const tagError = useStore((s) => s.tagError);
+  const setPlaced = useStore((s) => s.setPlaced);
+  const apti = useStore((s) => s.apti);
   const topic = topicById(id);
   const mixTrack = id.startsWith("mix-") ? id.slice(4) : null;
   const today = dayKey();
@@ -52,6 +57,12 @@ export function QuizRunner({ id }: { id: string }) {
       if (mode === "new") pool = pool.filter((q) => !quizStats[q.id]);
       if (mode === "wrong") pool = pool.filter((q) => quizStats[q.id] && !quizStats[q.id].ok);
       if (mode === "due") pool = dueItems(pool, repeats, today);
+    } else if (mixTrack === "apti-daily") {
+      pool = dailySet({ items: QUIZ, topicSection, apti: apti ?? { rating: {}, n: {}, hist: [] }, quiz: quizStats, repeats: repeats ?? {}, errors: errors ?? [], today, seed: hashDay(today) }).map((x) => x.q);
+    } else if (mixTrack === "apti-place") {
+      pool = placementSet(QUIZ, topicSection, seed);
+    } else if (mixTrack?.startsWith("exam-")) {
+      pool = examPool(mixTrack.slice(5), quizStats, seed, 20);
     } else if (mixTrack === "due") {
       pool = shuffled(dueItems(QUIZ, repeats, today), seed);
     } else if (mixTrack === "weak") {
@@ -79,12 +90,14 @@ export function QuizRunner({ id }: { id: string }) {
   const [checked, setChecked] = useState(false);
   const [results, setResults] = useState<boolean[]>([]);
   const [times, setTimes] = useState<number[]>([]);
+  const [tag, setTag] = useState<ErrorTag | null>(null);
+  const [ratingAtStart] = useState(() => ({ ...(useStore.getState().apti?.rating ?? {}) }));
   const [now, setNow] = useState(() => Date.now());
   const startedAt = useRef(Date.now());
   const inputRef = useRef<HTMLInputElement>(null);
   const q = items[i];
   const done = items.length > 0 && i >= items.length;
-  const order = useMemo(() => (q?.options ? shuffled(q.options.map((_, k) => k), seed + i) : []), [q, seed, i]);
+  const order = useMemo(() => (q?.options ? (q.keepOrder ? q.options.map((_, k) => k) : shuffled(q.options.map((_, k) => k), seed + i)) : []), [q, seed, i]);
 
   const check = (timeout = false) => {
     if (!q || checked) return;
@@ -94,7 +107,11 @@ export function QuizRunner({ id }: { id: string }) {
     setChecked(true);
     setResults((r) => [...r, ok]);
     setTimes((t) => [...t, secs]);
-    answerQuiz(q.id, ok, { secs, given: shown(q, value), topic: q.topic, from: "quiz", timeout });
+    const t = ok ? undefined : inferTag(q, value, secs, timeout);
+    setTag(t ?? null);
+    answerQuiz(q.id, ok, { secs, given: shown(q, value), topic: q.topic, from: "quiz", timeout, tag: t });
+    const sec = topicSection(q.topic);
+    if (sec) rateApti(sec, itemRating(q), ok, secs, benchmark(q));
   };
   // Per-question clock: starts when the question appears. In timed mode it counts down and times out.
   useEffect(() => {
@@ -116,6 +133,7 @@ export function QuizRunner({ id }: { id: string }) {
     setI((n) => n + 1);
     setValue(undefined);
     setChecked(false);
+    setTag(null);
   };
 
   useEffect(() => {
@@ -136,16 +154,23 @@ export function QuizRunner({ id }: { id: string }) {
     if (q && !q.options) inputRef.current?.focus();
   }, [q]);
 
+  const exam = mixTrack?.startsWith("exam-") ? examById(mixTrack.slice(5)) : undefined;
   const title = topic
     ? topic.title
-    : mixTrack === "all"
+    : mixTrack === "apti-daily"
+      ? "Today's 10"
+      : mixTrack === "apti-place"
+        ? "Find your level: 8 questions"
+        : exam
+          ? `Drill: ${exam.name}`
+          : mixTrack === "all"
       ? "Mixed quiz: all tracks"
       : mixTrack === "due"
         ? "Repeats due today"
         : mixTrack === "weak"
           ? "Weak topics only"
           : `Mixed quiz: ${TRACK_META.find((t) => t.id === mixTrack)?.label}`;
-  const back = topic ? `/learn/${topic.id}` : `/learn${mixTrack && mixTrack !== "all" ? `?track=${mixTrack}` : ""}`;
+  const back = topic ? `/learn/${topic.id}` : mixTrack?.startsWith("apti") || exam ? "/apti" : `/learn${mixTrack && mixTrack !== "all" ? `?track=${mixTrack}` : ""}`;
   const right = results.filter(Boolean).length;
 
   if (!hydrated) return null;
@@ -180,13 +205,14 @@ export function QuizRunner({ id }: { id: string }) {
             <div className="num text-2xl">{right}<span className="text-muted text-base">/{items.length}</span> <span className="text-base text-muted">({Math.round((right / items.length) * 100)}%)</span></div>
             <div className="text-xs text-muted mt-1 num">Time {fmtClock(Math.round(used))} against a benchmark of {fmtClock(bench)} ({Math.round(used / items.length)} s per question)</div>
             <div className="flex flex-wrap gap-2 mt-3">
-              <Link className="btn-accent" href={back}>Back to {topic ? "topic" : "syllabus"}</Link>
+              <Link className="btn-accent" href={back}>Back to {topic ? "topic" : back === "/apti" ? "Aptitude" : "syllabus"}</Link>
               {topic && missed.length > 0 && <a className="btn" href={`?mode=wrong`}>Redo the {missed.length} missed</a>}
               <a className="btn" href="">Try again</a>
               {!timed && <a className="btn" href="?timed=1">Retry timed</a>}
             </div>
           </div>
         </div>
+        <AptiSummary start={ratingAtStart} placement={mixTrack === "apti-place"} onPlaced={setPlaced} missed={missed} />
         {Object.keys(byTopic).length > 1 && (
           <div className="pane">
             <div className="pane-head">By topic</div>
@@ -288,9 +314,21 @@ export function QuizRunner({ id }: { id: string }) {
               <div className={cn("text-sm font-medium flex items-center gap-1.5", ok ? "text-accent" : "text-danger")}>
                 {ok ? <Check {...ICON} /> : <X {...ICON} />} {ok ? "Correct" : "Not quite"}
               </div>
+              {!ok && q.options && value !== undefined && q.why?.[Number(value)] && (
+                <p className="text-sm mt-2 leading-6 rounded border border-danger/40 bg-danger/5 px-2.5 py-1.5"><span className="font-medium">Why you got {q.options[Number(value)]}. </span>{q.why[Number(value)]}</p>
+              )}
+              {q.formula && <div className="text-sm mt-2 leading-6"><span className="font-medium">Formula. </span><Md source={q.formula} className="inline [&_p]:inline [&_p]:mb-0" /></div>}
               {q.fast && <p className="text-sm mt-2 leading-6"><span className="font-medium">Fastest method. </span>{q.fast}</p>}
               {q.trap && <p className="text-sm mt-2 leading-6"><span className="font-medium">Common wrong method. </span>{q.trap}</p>}
-              <p className="text-sm mt-2 leading-6">{q.explain}</p>
+              <div className="text-sm mt-2 leading-6"><span className="font-medium">Full solution. </span><Md source={q.explain} className="inline [&_p]:inline [&_p]:mb-0" /></div>
+              {!ok && topicSection(q.topic) && (
+                <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+                  <span className="text-muted mr-1">Why did you miss it?</span>
+                  {TAGS.map((t) => (
+                    <button key={t.id} className={cn("px-2 py-0.5 rounded border", tag === t.id ? "border-fg bg-inset text-fg" : "border-line text-muted hover:border-line-strong")} onClick={() => { setTag(t.id); tagError(q.id, t.id); }}>{t.label}</button>
+                  ))}
+                </div>
+              )}
               <div className="flex items-center gap-3 mt-2 text-2xs text-faint">
                 {q.src && <span>Pattern: {q.src}</span>}
                 <a className="ml-auto inline-flex items-center gap-1 hover:text-fg" target="_blank" rel="noreferrer" href={reportUrl(q.id, q.prompt, q.options ? q.options[q.answer] : String(q.answer))}><Flag {...ICON} size={12} /> Report wrong answer</a>
@@ -310,6 +348,43 @@ export function QuizRunner({ id }: { id: string }) {
           </span>
         </div>
       </div>
+    </div>
+  );
+}
+
+const hashDay = (d: string) => [...d].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+/** Rating movement for the session and, after misses, the fix plan for the reasons recorded. */
+function AptiSummary({ start, placement, onPlaced, missed }: { start: Record<string, number>; placement: boolean; onPlaced: () => void; missed: QuizItem[] }) {
+  const rating = useStore((s) => s.apti?.rating ?? {});
+  const errors = useStore((s) => s.errors);
+  useEffect(() => { if (placement) onPlaced(); }, [placement, onPlaced]);
+  const moved = SECTIONS.filter((x) => rating[x.id] !== undefined && rating[x.id] !== start[x.id]);
+  if (!moved.length) return null;
+  const ids = new Set(missed.map((m) => m.id));
+  const counts: Partial<Record<ErrorTag, number>> = {};
+  for (const e of errors ?? []) if (ids.has(e.item) && e.tag) { counts[e.tag] = (counts[e.tag] ?? 0) + 1; ids.delete(e.item); }
+  const plan = TAGS.filter((t) => counts[t.id]).sort((a, b) => (counts[b.id] ?? 0) - (counts[a.id] ?? 0));
+  return (
+    <div className="pane">
+      <div className="pane-head">{placement ? "Your starting rating" : "Rating this session"}</div>
+      <div className="grid grid-cols-3 divide-x divide-line">
+        {moved.map((x) => {
+          const d = (rating[x.id] ?? START_RATING) - (start[x.id] ?? START_RATING);
+          return (
+            <div key={x.id} className="p-3">
+              <div className="label">{x.label}</div>
+              <div className="num text-xl">{rating[x.id]} <span className={cn("text-sm", d >= 0 ? "text-accent" : "text-danger")}>{d >= 0 ? "▲" : "▼"} {Math.abs(d)}</span></div>
+            </div>
+          );
+        })}
+      </div>
+      {plan.length > 0 && (
+        <div className="border-t border-line p-3 text-sm space-y-1.5">
+          <div className="font-medium">Fix plan</div>
+          {plan.map((t) => <p key={t.id} className="leading-6"><span className="font-medium">{t.label} ({counts[t.id]}). </span><span className="text-muted">{t.fix}</span></p>)}
+        </div>
+      )}
     </div>
   );
 }
