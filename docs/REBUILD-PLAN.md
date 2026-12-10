@@ -46,3 +46,18 @@ P4 runs before the pandas and scikit-learn batches so ML theory is not the last 
 ## Open
 
 - Re-attach the BITS Placement Chronicles and confirm the academic year (the README says AY 2025-26). Until then, sources read "Practice", not "Reported".
+
+## Batch 12 (Dec 10 2026): Aptitude for OAs, CAT and GMAT
+
+Requested to clear campus OAs and prepare CAT and GMAT Focus Quant and DILR together. Topic map from the research report `Desktop/portfolio no ai slop/reports/Aptitude OA CAT GMAT syllabus.md` (CAT QA and DILR 2017–2025 frequency, GMAT Focus outline, vendor and recruiter patterns).
+
+- **31 new topics, 418 items** (406 verified in Python, 12 hand-written critical-reasoning items):
+  - Quant: number properties, base systems, integer solutions, functions, polynomials, maxima and minima, special series, races and circular tracks, quadrilaterals, trigonometry, set theory, statistics, probability and expected value, mental maths, approximation.
+  - Reasoning: input–output, coded inequalities, floor and box puzzles, cubes and dice, cryptarithmetic, statements and conclusions.
+  - CAT LR sets: routes and networks, distributions, selections, truth-tellers and liars, max–min.
+  - GMAT Data Insights: Data Sufficiency (fixed A–E order, answers balanced), Two-Part, Table Analysis, Graphics Interpretation, Multi-Source.
+- **Per-option diagnosis.** New MCQs carry `why` (the mistake behind each wrong option) and `formula`.
+- **Apti layer** (`/apti`, `src/lib/apti.ts`): Elo-style rating per section (quant, reasoning, DI/LR), an 8-question placement, a daily 10 (7 at ~75% expected, 2 redemptions, 1 stretch), repeats at 1/3/7/21 days with redemption, a mastery map with rusty decay, miss tagging (concept, careless, misread, trap, time) with a fix plan.
+- **Test patterns** (`src/data/exams.ts`, `/apti/exams/[id]`): CAT, GMAT Focus, eLitmus, AMCAT, TCS NQT, SHL, Mettl, Goldman Sachs, ZS, Deloitte, trading firms, founder's office. Each has a weighted topic focus, readiness and a "drill this pattern" set.
+- **Pattern mocks** (`PATTERN_SETS` in `src/data/oa.ts`): CAT QA and DILR sectionals (+3/−1, TITA free), GMAT Quant and DI, eLitmus-style, AMCAT-style, TCS NQT-style, a 15-minute checkpoint and a mental-maths sprint. Negative marking is shown as net marks in the review.
+- The first-generation aptitude topics (q-*, lr-series, lr-arrangement, lr-deduction, di-basics) stay on Learn but are left out of the rating and the mastery map.

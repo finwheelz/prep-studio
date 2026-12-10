@@ -62,7 +62,7 @@ export function OaRoom({ setId }: { setId: string }) {
     const items = shuffled(set.items, seed).map<Q>((item, i) => ({
       kind: "item",
       item,
-      order: item.options ? shuffled(item.options.map((_, k) => k), seed + i + 1) : [],
+      order: item.options ? (item.keepOrder ? item.options.map((_, k) => k) : shuffled(item.options.map((_, k) => k), seed + i + 1)) : [],
       sec: secOf(item.topic),
     }));
     const coding = set.codingIds.map<Q>((id) => ({ kind: "code", problem: problemById(id) as CodeProblem, sec: sections ? (codingSec < 0 ? sections.length - 1 : codingSec) : 0 }));
@@ -258,6 +258,29 @@ export function OaRoom({ setId }: { setId: string }) {
                 <div className="p-3 border-r border-line"><div className="label">Time used</div><div className="num text-2xl">{fmtClock(sections ? secUsed.reduce((a, b) => a + b, 0) : set.minutes * 60 - left)}</div></div>
                 <div className="p-3"><div className="label">Left the tab</div><div className={cn("num text-2xl", blur > 0 && "text-warn")}>{blur}×</div></div>
               </div>
+              {set.marking && (() => {
+                const m = set.marking;
+                let net = 0, wrongMcq = 0, blank = 0, attempted = 0;
+                qs.forEach((x, i) => {
+                  if (x.kind !== "item") return;
+                  const v = ans[x.item.id];
+                  if (v === undefined || v === "") { blank++; return; }
+                  attempted++;
+                  if (marks[i]) net += m.right;
+                  else if (x.item.options) { net -= m.wrong; wrongMcq++; }
+                });
+                const max = qs.filter((x) => x.kind === "item").length * m.right;
+                return (
+                  <div className="border-t border-line p-3 text-sm">
+                    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                      <span><span className="label mr-2">Marks</span><span className="num text-xl">{net}</span><span className="text-muted"> / {max}</span></span>
+                      <span className="text-muted">{attempted} attempted, {blank} left blank, {wrongMcq} wrong MCQs cost {wrongMcq * m.wrong}</span>
+                      <span className="text-muted">Accuracy on attempts: <span className="num">{attempted ? Math.round((score / attempted) * 100) : 0}%</span></span>
+                    </div>
+                    <p className="text-2xs text-faint mt-1">{m.note}</p>
+                  </div>
+                );
+              })()}
             </div>
             {bySection.length > 0 && (
               <div className="pane">

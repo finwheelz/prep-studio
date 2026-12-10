@@ -2,7 +2,8 @@
 
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import type { AnswerMeta, Attempt, CardState, Competency, OaResult, RepeatState, TriadSlot, UserProgress } from "./types";
+import type { AnswerMeta, AptiSection, Attempt, CardState, Competency, ErrorTag, OaResult, RepeatState, TriadSlot, UserProgress } from "./types";
+import { rate } from "./apti";
 import { addDays, dayKey } from "./utils";
 import { dailyFor } from "./daily";
 import { PROBLEMS } from "@/data/problems";
@@ -22,6 +23,12 @@ interface Actions {
   addOaResult: (r: OaResult) => void;
   /** Record one quiz answer. Correct answers count toward daily activity. */
   answerQuiz: (id: string, ok: boolean, meta?: AnswerMeta) => void;
+  /** Move the aptitude rating of a section after one answer. */
+  rateApti: (section: AptiSection, item: number, ok: boolean, secs: number, bench: number) => void;
+  /** Correct the reason recorded for a miss (the newest error for that item). */
+  tagError: (item: string, tag: ErrorTag) => void;
+  /** Mark the placement test as finished today. */
+  setPlaced: () => void;
   /** Grade a flashcard: 0 again, 1 hard, 2 good, 3 easy (SM-2). */
   gradeCard: (id: string, grade: 0 | 1 | 2 | 3) => void;
   toggleRead: (topicId: string) => void;
@@ -47,6 +54,8 @@ const emptyProgress: UserProgress = {
   read: {},
   errors: [],
   repeats: {},
+  apti: { rating: {}, n: {}, hist: [] },
+  redeemed: {},
 };
 
 export const useStore = create<State>()(
@@ -106,8 +115,10 @@ export const useStore = create<State>()(
             activity: ok ? { ...s.activity, [today]: (s.activity[today] ?? 0) + 0.1 } : s.activity,
             repeats: nextRepeat(s.repeats, id, ok, today),
           };
+          // Beating the last repeat redeems the item.
+          if (ok && s.repeats?.[id] && !patch.repeats![id] && s.repeats[id].due <= today) patch.redeemed = { ...(s.redeemed ?? {}), [id]: today };
           if (!ok) {
-            const e = { item: id, topic: meta.topic ?? "", at: Date.now(), given: meta.given ?? "", secs, from: meta.from ?? "quiz", ...(meta.timeout ? { timeout: true } : {}) } as const;
+            const e = { item: id, topic: meta.topic ?? "", at: Date.now(), given: meta.given ?? "", secs, from: meta.from ?? "quiz", ...(meta.timeout ? { timeout: true } : {}), ...(meta.tag ? { tag: meta.tag } : {}) } as const;
             patch.errors = [e, ...(s.errors ?? [])].slice(0, 3000);
           }
           return patch;
@@ -116,6 +127,16 @@ export const useStore = create<State>()(
         set((s) => ({ cards: { ...s.cards, [id]: sm2(s.cards[id], grade) }, activity: { ...s.activity, [dayKey()]: (s.activity[dayKey()] ?? 0) + 0.05 } })),
       toggleRead: (topicId) => set((s) => ({ read: { ...s.read, [topicId]: !s.read[topicId] } })),
 
+      rateApti: (section, item, ok, secs, bench) => set((s) => ({ apti: rate(s.apti ?? { rating: {}, n: {}, hist: [] }, section, item, ok, secs, bench) })),
+      tagError: (item, tag) =>
+        set((s) => {
+          const k = (s.errors ?? []).findIndex((e) => e.item === item);
+          if (k < 0) return {};
+          const errors = [...s.errors];
+          errors[k] = { ...errors[k], tag };
+          return { errors };
+        }),
+      setPlaced: () => set((s) => ({ apti: { ...(s.apti ?? { rating: {}, n: {}, hist: [] }), placed: dayKey() } })),
       addOaResult: (r) => set((s) => ({ oaResults: [r, ...s.oaResults].slice(0, 50) })),
       toggleTheme: () => set((s) => ({ theme: s.theme === "dark" ? "light" : "dark" })),
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
@@ -151,7 +172,7 @@ export function exportProgress(): string {
   return JSON.stringify({ app: BACKUP_APP, version: 1, exportedAt: new Date().toISOString(), progress }, null, 1);
 }
 
-const REPEAT_GAPS = [1, 3, 7] as const;
+const REPEAT_GAPS = [1, 3, 7, 21] as const;
 const plusDays = (day: string, n: number) => dayKey(addDays(new Date(`${day}T00:00:00`), n));
 
 /**
@@ -163,11 +184,11 @@ export function nextRepeat(all: Record<string, RepeatState> | undefined, id: str
   const r = cur[id];
   if (!ok) return { ...cur, [id]: { missed: today, step: 0, due: plusDays(today, REPEAT_GAPS[0]) } };
   if (!r || r.due > today) return cur;
-  if (r.step === 2) {
+  if (r.step >= REPEAT_GAPS.length - 1) {
     const { [id]: _, ...rest } = cur;
     return rest;
   }
-  const step = (r.step + 1) as 1 | 2;
+  const step = (r.step + 1) as 1 | 2 | 3;
   // If the repeat was done late, the next one is still at least a day away.
   const due = [plusDays(r.missed, REPEAT_GAPS[step]), plusDays(today, 1)].sort().pop()!;
   return { ...cur, [id]: { ...r, step, due } };

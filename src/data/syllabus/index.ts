@@ -75,6 +75,8 @@ import "./v2-m-i";
 import "./v2-sd-a";
 import "./v2-sd-b";
 import "./v2-sd-c";
+// Aptitude batch 3: CAT, GMAT Focus and placement-OA coverage (Dec 2026).
+import "./p3-apti";
 import type { TrackKey } from "@/lib/types";
 import { CARDS, QUIZ, TOPICS } from "./build";
 
