@@ -1,0 +1,617 @@
+{
+ "rows_raw": 1044848,
+ "void_lines": 6227,
+ "void_units": 405016,
+ "products": 200,
+ "weeks": 105,
+ "test_from": "2011-05-23",
+ "share_revenue": 0.4301151419881463,
+ "accuracy": {
+  "last 4 weeks": {
+   "wape": 0.45851002999413415,
+   "bias": -0.04259745835938202
+  },
+  "same weeks last year": {
+   "wape": 0.6390548502284144,
+   "bias": 0.264351887389205
+  },
+  "last 4 weeks x season": {
+   "wape": 0.480094121076634,
+   "bias": 0.050949048565173724
+  },
+  "boosted trees": {
+   "wape": 0.42703421025495014,
+   "bias": 0.026803907808872145
+  },
+  "trees for top 100, average for the rest": {
+   "wape": 0.4266991255551569,
+   "bias": -0.004642968848680978
+  },
+  "trees for top 150, average for the rest": {
+   "wape": 0.4224529985443765,
+   "bias": 0.010984835410021355
+  }
+ },
+ "bias_by_season": {
+  "last 4 weeks": {
+   "before September": 0.02927517163216664,
+   "from September": -0.11567634020042472
+  },
+  "same weeks last year": {
+   "before September": 0.22570606933027637,
+   "from September": 0.3036463054717349
+  },
+  "last 4 weeks x season": {
+   "before September": 0.0964108588574677,
+   "from September": 0.004724244171329772
+  },
+  "boosted trees": {
+   "before September": 0.05824044326745903,
+   "from September": -0.005160232929263708
+  },
+  "trees for top 100, average for the rest": {
+   "before September": 0.032645813778995114,
+   "from September": -0.0425575761194138
+  },
+  "trees for top 150, average for the rest": {
+   "before September": 0.04244927466388804,
+   "from September": -0.021007677438032002
+  }
+ },
+ "by_size": {
+  "last 4 weeks": [
+   0.40163843098562335,
+   0.47752599459465084,
+   0.5880108761252127,
+   0.7065966119285559
+  ],
+  "same weeks last year": [
+   0.5844659840396458,
+   0.6267776416995972,
+   0.764914756851863,
+   1.0204054302884213
+  ],
+  "last 4 weeks x season": [
+   0.4218358989545976,
+   0.5005543319141914,
+   0.6055096252721172,
+   0.7484821826703072
+  ],
+  "boosted trees": [
+   0.36761031600109795,
+   0.42732950932470176,
+   0.5549796029721797,
+   0.8000070041365935
+  ],
+  "trees for top 100, average for the rest": [
+   0.36761031600109795,
+   0.42732950932470176,
+   0.5880108761252127,
+   0.7065966119285559
+  ],
+  "trees for top 150, average for the rest": [
+   0.36761031600109795,
+   0.42732950932470176,
+   0.5549796029721797,
+   0.7065966119285559
+  ]
+ },
+ "by_week": [
+  {
+   "week": "2011-05-23",
+   "actual": 85867.0,
+   "last 4 weeks": 86531.25,
+   "same weeks last year": 93639.0,
+   "last 4 weeks x season": 82192.27821184849,
+   "boosted trees": 93864.61842496479,
+   "trees for top 100, average for the rest": 91171.23705015166,
+   "trees for top 150, average for the rest": 92858.33895759724
+  },
+  {
+   "week": "2011-05-30",
+   "actual": 79257.0,
+   "last 4 weeks": 99724.5,
+   "same weeks last year": 89774.0,
+   "last 4 weeks x season": 97385.96333613439,
+   "boosted trees": 94201.56847685298,
+   "trees for top 100, average for the rest": 93288.94010217136,
+   "trees for top 150, average for the rest": 93282.30081065831
+  },
+  {
+   "week": "2011-06-06",
+   "actual": 79603.0,
+   "last 4 weeks": 95931.0,
+   "same weeks last year": 96281.0,
+   "last 4 weeks x season": 113251.7647253566,
+   "boosted trees": 88074.62118839231,
+   "trees for top 100, average for the rest": 87656.86784258124,
+   "trees for top 150, average for the rest": 87210.3809510969
+  },
+  {
+   "week": "2011-06-13",
+   "actual": 69518.0,
+   "last 4 weeks": 89709.0,
+   "same weeks last year": 93412.0,
+   "last 4 weeks x season": 94598.31468436736,
+   "boosted trees": 96926.10495555196,
+   "trees for top 100, average for the rest": 96340.31881400646,
+   "trees for top 150, average for the rest": 96428.02928097118
+  },
+  {
+   "week": "2011-06-20",
+   "actual": 73157.0,
+   "last 4 weeks": 85943.25,
+   "same weeks last year": 95274.0,
+   "last 4 weeks x season": 90350.08552087127,
+   "boosted trees": 88450.89653761462,
+   "trees for top 100, average for the rest": 87287.7201423266,
+   "trees for top 150, average for the rest": 87335.96736992395
+  },
+  {
+   "week": "2011-06-27",
+   "actual": 72377.0,
+   "last 4 weeks": 74989.5,
+   "same weeks last year": 100573.0,
+   "last 4 weeks x season": 87151.52861748596,
+   "boosted trees": 84020.23033872183,
+   "trees for top 100, average for the rest": 82695.74365579567,
+   "trees for top 150, average for the rest": 82707.55706984882
+  },
+  {
+   "week": "2011-07-04",
+   "actual": 81447.0,
+   "last 4 weeks": 74751.0,
+   "same weeks last year": 93336.0,
+   "last 4 weeks x season": 67958.83032596468,
+   "boosted trees": 91010.42798151146,
+   "trees for top 100, average for the rest": 87730.31621898669,
+   "trees for top 150, average for the rest": 88895.8620436888
+  },
+  {
+   "week": "2011-07-11",
+   "actual": 76307.0,
+   "last 4 weeks": 76410.75,
+   "same weeks last year": 95150.0,
+   "last 4 weeks x season": 79153.24566632102,
+   "boosted trees": 86586.40209422614,
+   "trees for top 100, average for the rest": 82320.06325532783,
+   "trees for top 150, average for the rest": 83858.68144379804
+  },
+  {
+   "week": "2011-07-18",
+   "actual": 88038.0,
+   "last 4 weeks": 69829.5,
+   "same weeks last year": 93807.0,
+   "last 4 weeks x season": 69216.88771070587,
+   "boosted trees": 77182.81746833702,
+   "trees for top 100, average for the rest": 73682.36173678325,
+   "trees for top 150, average for the rest": 75528.67549716093
+  },
+  {
+   "week": "2011-07-25",
+   "actual": 91557.0,
+   "last 4 weeks": 76134.0,
+   "same weeks last year": 99051.0,
+   "last 4 weeks x season": 75069.35973301677,
+   "boosted trees": 78973.96119164451,
+   "trees for top 100, average for the rest": 76595.95142498304,
+   "trees for top 150, average for the rest": 77658.6799195
+  },
+  {
+   "week": "2011-08-01",
+   "actual": 93028.0,
+   "last 4 weeks": 81502.5,
+   "same weeks last year": 107125.0,
+   "last 4 weeks x season": 93723.27085798935,
+   "boosted trees": 81301.23330454096,
+   "trees for top 100, average for the rest": 80173.49201530775,
+   "trees for top 150, average for the rest": 80366.91397374104
+  },
+  {
+   "week": "2011-08-08",
+   "actual": 89667.0,
+   "last 4 weeks": 80990.25,
+   "same weeks last year": 106827.0,
+   "last 4 weeks x season": 92497.572476667,
+   "boosted trees": 83674.66838719856,
+   "trees for top 100, average for the rest": 80233.20596841005,
+   "trees for top 150, average for the rest": 82174.89310494681
+  },
+  {
+   "week": "2011-08-15",
+   "actual": 80871.0,
+   "last 4 weeks": 90519.0,
+   "same weeks last year": 117388.0,
+   "last 4 weeks x season": 106992.1423360696,
+   "boosted trees": 85288.08543075266,
+   "trees for top 100, average for the rest": 82823.37850639869,
+   "trees for top 150, average for the rest": 83862.64026273484
+  },
+  {
+   "week": "2011-08-22",
+   "actual": 80347.0,
+   "last 4 weeks": 90188.25,
+   "same weeks last year": 110397.0,
+   "last 4 weeks x season": 96199.58004463832,
+   "boosted trees": 82795.93401026593,
+   "trees for top 100, average for the rest": 80984.24334497559,
+   "trees for top 150, average for the rest": 81916.99320168782
+  },
+  {
+   "week": "2011-08-29",
+   "actual": 87167.0,
+   "last 4 weeks": 91010.25,
+   "same weeks last year": 113388.0,
+   "last 4 weeks x season": 100879.76388817608,
+   "boosted trees": 87387.80855406352,
+   "trees for top 100, average for the rest": 85320.00957166599,
+   "trees for top 150, average for the rest": 86258.62484902995
+  },
+  {
+   "week": "2011-09-05",
+   "actual": 106203.0,
+   "last 4 weeks": 85143.75,
+   "same weeks last year": 107587.0,
+   "last 4 weeks x season": 78293.68060897436,
+   "boosted trees": 95677.05484564933,
+   "trees for top 100, average for the rest": 90150.66171112983,
+   "trees for top 150, average for the rest": 93276.67326070531
+  },
+  {
+   "week": "2011-09-12",
+   "actual": 106035.0,
+   "last 4 weeks": 81780.75,
+   "same weeks last year": 119317.0,
+   "last 4 weeks x season": 87117.29294112921,
+   "boosted trees": 92789.73008881246,
+   "trees for top 100, average for the rest": 86994.47191511943,
+   "trees for top 150, average for the rest": 90901.65824452863
+  },
+  {
+   "week": "2011-09-19",
+   "actual": 112808.0,
+   "last 4 weeks": 86614.5,
+   "same weeks last year": 144069.0,
+   "last 4 weeks x season": 116629.8826127187,
+   "boosted trees": 105900.84998214182,
+   "trees for top 100, average for the rest": 99993.40819361332,
+   "trees for top 150, average for the rest": 103864.04491120008
+  },
+  {
+   "week": "2011-09-26",
+   "actual": 96091.0,
+   "last 4 weeks": 97545.75,
+   "same weeks last year": 153151.0,
+   "last 4 weeks x season": 127066.67651824444,
+   "boosted trees": 112648.36251133823,
+   "trees for top 100, average for the rest": 109172.29268577266,
+   "trees for top 150, average for the rest": 110713.30698410992
+  },
+  {
+   "week": "2011-10-03",
+   "actual": 98851.0,
+   "last 4 weeks": 100653.75,
+   "same weeks last year": 143431.0,
+   "last 4 weeks x season": 127247.80598652769,
+   "boosted trees": 106011.2511163454,
+   "trees for top 100, average for the rest": 105524.89671581023,
+   "trees for top 150, average for the rest": 105320.09058956984
+  },
+  {
+   "week": "2011-10-10",
+   "actual": 91713.0,
+   "last 4 weeks": 110960.25,
+   "same weeks last year": 120377.0,
+   "last 4 weeks x season": 101001.63342747607,
+   "boosted trees": 101568.48609399812,
+   "trees for top 100, average for the rest": 101575.93915336567,
+   "trees for top 150, average for the rest": 100218.16490175558
+  },
+  {
+   "week": "2011-10-17",
+   "actual": 102202.0,
+   "last 4 weeks": 104238.75,
+   "same weeks last year": 122695.0,
+   "last 4 weeks x season": 86772.3603598561,
+   "boosted trees": 100163.43762573673,
+   "trees for top 100, average for the rest": 97718.82230308696,
+   "trees for top 150, average for the rest": 97758.66684033192
+  },
+  {
+   "week": "2011-10-24",
+   "actual": 115405.0,
+   "last 4 weeks": 95139.75,
+   "same weeks last year": 153499.0,
+   "last 4 weeks x season": 104062.21052603453,
+   "boosted trees": 113129.4602417786,
+   "trees for top 100, average for the rest": 108518.70999208908,
+   "trees for top 150, average for the rest": 111391.89016338286
+  },
+  {
+   "week": "2011-10-31",
+   "actual": 125930.0,
+   "last 4 weeks": 100218.75,
+   "same weeks last year": 174949.0,
+   "last 4 weeks x season": 131787.72027983854,
+   "boosted trees": 123461.87628273299,
+   "trees for top 100, average for the rest": 117391.90465717766,
+   "trees for top 150, average for the rest": 121568.29397930054
+  },
+  {
+   "week": "2011-11-07",
+   "actual": 128060.0,
+   "last 4 weeks": 96284.25,
+   "same weeks last year": 172065.0,
+   "last 4 weeks x season": 126118.51986023327,
+   "boosted trees": 123084.87765078801,
+   "trees for top 100, average for the rest": 117791.2934107395,
+   "trees for top 150, average for the rest": 121824.85320414933
+  },
+  {
+   "week": "2011-11-14",
+   "actual": 124637.0,
+   "last 4 weeks": 109625.25,
+   "same weeks last year": 163580.0,
+   "last 4 weeks x season": 127543.79676206225,
+   "boosted trees": 127266.38759726813,
+   "trees for top 100, average for the rest": 121695.81355229158,
+   "trees for top 150, average for the rest": 125721.44807485669
+  }
+ ],
+ "gain_wide": [
+  0.0026098670619479633,
+  0.030800823404544722,
+  0.05822054602045451
+ ],
+ "weeks_better": [
+  20,
+  26
+ ],
+ "error_removed": [
+  48559.34509505711,
+  28936.567077626492,
+  10344.172594423308,
+  -11160.486840231923
+ ],
+ "units_vs_last_year": {
+  "chosen": -0.20408548009262062,
+  "shop": 0.02396190749977478
+ },
+ "gain_vs_simple": [
+  0.014411557911554055,
+  0.03047762517097889,
+  0.048311864978988525
+ ],
+ "policy": {
+  "last 4 weeks": [
+   {
+    "z": 0,
+    "fill": 0.7287328822450512,
+    "weeks_of_stock": 1.0233872366407861
+   },
+   {
+    "z": 0.5,
+    "fill": 0.8156293082888488,
+    "weeks_of_stock": 1.5526094247165227
+   },
+   {
+    "z": 1,
+    "fill": 0.8667373851275486,
+    "weeks_of_stock": 2.1878288500429752
+   },
+   {
+    "z": 1.5,
+    "fill": 0.9000416541728417,
+    "weeks_of_stock": 2.875080514750101
+   },
+   {
+    "z": 2,
+    "fill": 0.9220522909755434,
+    "weeks_of_stock": 3.5940706418985524
+   },
+   {
+    "z": 3,
+    "fill": 0.9461044201750585,
+    "weeks_of_stock": 5.0880255614470045
+   },
+   {
+    "z": 4,
+    "fill": 0.9592035301161319,
+    "weeks_of_stock": 6.612848471231337
+   }
+  ],
+  "same weeks last year": [
+   {
+    "z": 0,
+    "fill": 0.7993955923859846,
+    "weeks_of_stock": 1.8415164358957303
+   },
+   {
+    "z": 0.5,
+    "fill": 0.8855829148716474,
+    "weeks_of_stock": 2.6475032908937544
+   },
+   {
+    "z": 1,
+    "fill": 0.9289717867254194,
+    "weeks_of_stock": 3.579931344379538
+   },
+   {
+    "z": 1.5,
+    "fill": 0.9514551883801617,
+    "weeks_of_stock": 4.5747209347486155
+   },
+   {
+    "z": 2,
+    "fill": 0.9650090286718657,
+    "weeks_of_stock": 5.595220997325317
+   },
+   {
+    "z": 3,
+    "fill": 0.9799015240504242,
+    "weeks_of_stock": 7.670738778774449
+   },
+   {
+    "z": 4,
+    "fill": 0.987479123526823,
+    "weeks_of_stock": 9.768136550874306
+   }
+  ],
+  "last 4 weeks x season": [
+   {
+    "z": 0,
+    "fill": 0.7694435374497139,
+    "weeks_of_stock": 1.2539560797928964
+   },
+   {
+    "z": 0.5,
+    "fill": 0.8525918775334442,
+    "weeks_of_stock": 1.853606073532288
+   },
+   {
+    "z": 1,
+    "fill": 0.8978258352332829,
+    "weeks_of_stock": 2.567799468989408
+   },
+   {
+    "z": 1.5,
+    "fill": 0.9235797219554613,
+    "weeks_of_stock": 3.338369059021925
+   },
+   {
+    "z": 2,
+    "fill": 0.9400300274350558,
+    "weeks_of_stock": 4.137258222290686
+   },
+   {
+    "z": 3,
+    "fill": 0.9598677765973856,
+    "weeks_of_stock": 5.769929976852561
+   },
+   {
+    "z": 4,
+    "fill": 0.9710776314531099,
+    "weeks_of_stock": 7.4243231090944
+   }
+  ],
+  "boosted trees": [
+   {
+    "z": 0,
+    "fill": 0.7690823216650955,
+    "weeks_of_stock": 0.9957462354291708
+   },
+   {
+    "z": 0.5,
+    "fill": 0.8461493401505291,
+    "weeks_of_stock": 1.5484708214238003
+   },
+   {
+    "z": 1,
+    "fill": 0.890622102938063,
+    "weeks_of_stock": 2.1988663774928137
+   },
+   {
+    "z": 1.5,
+    "fill": 0.9189006642283941,
+    "weeks_of_stock": 2.8965037038822588
+   },
+   {
+    "z": 2,
+    "fill": 0.9388974029343312,
+    "weeks_of_stock": 3.619147238495221
+   },
+   {
+    "z": 3,
+    "fill": 0.9602996011336027,
+    "weeks_of_stock": 5.118027665165021
+   },
+   {
+    "z": 4,
+    "fill": 0.973227217324242,
+    "weeks_of_stock": 6.6391373102418845
+   }
+  ],
+  "trees for top 100, average for the rest": [
+   {
+    "z": 0,
+    "fill": 0.7589060816809792,
+    "weeks_of_stock": 0.9678475976894225
+   },
+   {
+    "z": 0.5,
+    "fill": 0.83854644327021,
+    "weeks_of_stock": 1.514668827122562
+   },
+   {
+    "z": 1,
+    "fill": 0.883724675639216,
+    "weeks_of_stock": 2.164132934971423
+   },
+   {
+    "z": 1.5,
+    "fill": 0.9125575651566308,
+    "weeks_of_stock": 2.861703459489639
+   },
+   {
+    "z": 2,
+    "fill": 0.9326541025721801,
+    "weeks_of_stock": 3.58540624209716
+   },
+   {
+    "z": 3,
+    "fill": 0.9536007733285261,
+    "weeks_of_stock": 5.0876357913996255
+   },
+   {
+    "z": 4,
+    "fill": 0.9664976369798886,
+    "weeks_of_stock": 6.611317496713284
+   }
+  ],
+  "trees for top 150, average for the rest": [
+   {
+    "z": 0,
+    "fill": 0.7652593457758221,
+    "weeks_of_stock": 0.9711497920066738
+   },
+   {
+    "z": 0.5,
+    "fill": 0.8437256966897304,
+    "weeks_of_stock": 1.5173997077416093
+   },
+   {
+    "z": 1,
+    "fill": 0.8890373667793757,
+    "weeks_of_stock": 2.1631392290833937
+   },
+   {
+    "z": 1.5,
+    "fill": 0.9178169873646267,
+    "weeks_of_stock": 2.8574508145924047
+   },
+   {
+    "z": 2,
+    "fill": 0.9380421355252818,
+    "weeks_of_stock": 3.5774559510648447
+   },
+   {
+    "z": 3,
+    "fill": 0.9596284580012185,
+    "weeks_of_stock": 5.071217611649937
+   },
+   {
+    "z": 4,
+    "fill": 0.972445635303178,
+    "weeks_of_stock": 6.588047027361256
+   }
+  ]
+ },
+ "stock_for_90": {
+  "last 4 weeks": 2.874220958289382,
+  "same weeks last year": 2.9573268481522503,
+  "last 4 weeks x season": 2.6328516015480883,
+  "boosted trees": 2.4302208288835967,
+  "trees for top 100, average for the rest": 2.5578911305972554,
+  "trees for top 150, average for the rest": 2.427613989277632
+ }
+}

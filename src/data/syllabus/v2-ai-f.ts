@@ -65,8 +65,8 @@ I prevent it with one feature definition shared by training and serving, usually
   sources: [S.debt, S.rules],
 });
 Q({ id: "ai-sk-1", d: 1, secs: 30, prompt: "A feature differs between serving logs and recomputation in 1,800 of 10,000 requests. Skew rate?", answer: 0.18, tol: 0.002, explain: "1,800/10,000.", py: "answer = 1800/10000" });
-Q({ id: "ai-sk-2", d: 2, secs: 60, prompt: "Bureau data arrives 3 days after application. For an application on day 100, what is the latest bureau-data day a point-in-time join may use?", answer: 97, tol: 0.5, explain: "Only data available at decision time: dated ≤ 100 − 3.", py: "answer = 100 - 3" });
-Q({ id: "ai-sk-3", d: 1, secs: 30, prompt: "Best single fix for two separately coded feature pipelines drifting apart?", options: ["Retrain more often", "One shared feature definition used by both training and serving", "Bigger model", "More validation data"], answer: 1, explain: "Remove the duplication that causes the skew.", py: "answer = 1" });
+Q({ id: "ai-sk-2", d: 2, secs: 60, prompt: "Bureau data for a day reaches you at the start of the third day after it. You build a training row for an application made at noon on day 100. What is the latest day whose bureau data the row may use?", answer: 97, tol: 0.5, explain: "Data for day 97 arrives at the start of day 100, in time. Data for day 98 arrives on day 101. Using it would leak the future.", py: "answer = 100 - 3" });
+Q({ id: "ai-sk-3", d: 1, secs: 30, prompt: "Best single fix for two separately coded feature pipelines drifting apart?", options: ["Train the model again each week on new data", "Define each feature once and use this in both", "Compare the two outputs once before the launch", "Add both versions of each feature to the model"], answer: 1, why: ["The two versions would still differ.", null, "They agree on that day and drift apart later.", "Then it has two values that don't agree."], explain: "Remove the duplication that causes the skew.", py: "answer = 1" });
 C("ai-sk-c1", "Avoiding skew", "Shared feature definitions, point-in-time joins with lags, train on logged serving features.");
 
 L("ai-inference-modes", M, "Batch, online and streaming inference", "Choosing when predictions are computed, and sizing each mode.", {
@@ -235,7 +235,7 @@ That gives lineage: from any prediction, which carries its model version, back t
 });
 Q({ id: "ai-tr-1", d: 1, secs: 30, prompt: "Grid of 4 × 3 × 5 configurations at 12 minutes each, 6 parallel workers. Wall time in hours?", answer: 2, tol: 0.01, explain: "60 × 12 = 720 minutes / 6 = 120 minutes.", py: "answer = 4*3*5*12/6/60" });
 Q({ id: "ai-tr-2", d: 2, secs: 60, prompt: "Five seeds give AUC 0.801, 0.797, 0.804, 0.799, 0.800. Sample standard deviation? (4 decimals)", answer: 0.0026, tol: 0.0002, explain: "ddof = 1: ≈ 0.0026.", py: "import numpy as np\nanswer = float(np.std([0.801,0.797,0.804,0.799,0.800], ddof=1))", packages: ["numpy"] });
-Q({ id: "ai-tr-3", d: 1, secs: 30, prompt: "Which record lets you rerun a training job exactly?", options: ["Model file only", "Metrics dashboard", "Code commit + data snapshot + parameters + environment + seed", "The final AUC"], answer: 2, explain: "All inputs to training must be pinned.", py: "answer = 2" });
+Q({ id: "ai-tr-3", d: 1, secs: 30, prompt: "Which record lets you rerun a training job exactly?", options: ["The trained model with its settings and its test score", "The notebook with all its outputs, saved after the run", "Code version, data version, settings, environment and seed", "Code version and settings, with the date of the run"], answer: 2, why: ["You can use this model again, but you can't train it again.", "Data and library versions are missing.", null, "The data and the libraries may have changed since then."], explain: "All inputs to training must be pinned.", py: "answer = 2" });
 C("ai-tr-c1", "Reproducible run", "Code commit, data snapshot ID, params, seed, environment, metrics, artefacts.");
 
 L("ai-drift-monitoring", M, "Drift detection and monitoring without labels", "Data drift, concept drift, PSI, and estimating performance before outcomes arrive.", {
@@ -292,7 +292,7 @@ Since defaults take months, I'd use proxies like early DPD and first-payment def
 });
 Q({ id: "ai-dr-1", d: 2, secs: 60, prompt: "PSI for expected bin shares (0.25, 0.25, 0.25, 0.25) and actual (0.20, 0.25, 0.25, 0.30)? (4 decimals)", answer: 0.0203, tol: 0.0002, explain: "(−0.05)ln(0.8) + 0.05 ln(1.2) = 0.0112 + 0.0091.", py: "import numpy as np\ne = np.array([.25,.25,.25,.25]); a = np.array([.2,.25,.25,.3])\nanswer = float(np.sum((a-e)*np.log(a/e)))", packages: ["numpy"] });
 Q({ id: "ai-dr-2", d: 2, secs: 60, prompt: "PSI for expected (0.25 each) and actual (0.10, 0.20, 0.30, 0.40)? (3 decimals)", answer: 0.228, tol: 0.002, explain: "Σ (a − e) ln(a/e) ≈ 0.228: moderate shift.", py: "import numpy as np\ne = np.full(4, .25); a = np.array([.1,.2,.3,.4])\nanswer = float(np.sum((a-e)*np.log(a/e)))", packages: ["numpy"] });
-Q({ id: "ai-dr-3", d: 1, secs: 30, prompt: "A calibrated model's predicted default probabilities this month average 4.2%. Expected default rate for this month's bookings (if calibration holds)?", answer: 0.042, tol: 0.0005, explain: "Calibrated → mean predicted PD estimates the default rate.", py: "answer = 0.042" });
+ Q({ id: "ai-dr-3", d: 1, secs: 30, prompt: "A calibrated model gives this month's loans an average default probability of 4.2%. What default rate, in %, should you expect if calibration holds?", answer: 4.2, tol: 0.05, explain: "For a calibrated model, the average predicted probability estimates the default rate.", py: "answer = 4.2" });
 C("ai-dr-c1", "PSI", "Σ (actual − expected) · ln(actual/expected); <0.1 stable, 0.1–0.25 moderate, >0.25 major.");
 
 L("ai-retraining-feedback", M, "Retraining pipelines and feedback loops", "When to retrain, champion–challenger promotion, and how a model's own decisions bias its future training data.", {
@@ -346,7 +346,7 @@ The feedback loops worry me most. We only see repayment for people we approved, 
   sources: [S.debt, S.rules],
 });
 Q({ id: "ai-rt-1", d: 1, secs: 30, prompt: "10,000 applicants/month, 60% approved. Applicants per month with no observed outcome?", answer: 4000, tol: 0.5, explain: "40% of 10,000.", py: "answer = 10000*0.4" });
-Q({ id: "ai-rt-2", d: 1, secs: 30, prompt: "2% of declined applicants are approved for exploration. Labelled declines per year?", answer: 960, tol: 0.5, explain: "4,000 × 0.02 × 12 = 960.", py: "answer = 4000*0.02*12" });
+Q({ id: "ai-rt-2", d: 1, secs: 30, prompt: "A lender declines 4,000 applicants a month and approves a random 2% of them anyway, to see how they repay. How many such labelled cases does it collect in a year?", answer: 960, tol: 0.5, explain: "4,000 × 0.02 × 12 = 960.", py: "answer = 4000*0.02*12" });
 Q({ id: "ai-rt-3", d: 2, secs: 45, prompt: "High-risk accounts roll forward 30% untreated and 18% with intensive follow-up (all were treated). By how many percentage points does a treatment-blind retrain underestimate their untreated risk?", answer: 12, tol: 0.05, explain: "30 − 18 = 12 points.", py: "answer = 30-18" });
 C("ai-rt-c1", "Feedback loops", "Approved-only labels (reject inference), treatment effects, exposure loops → explore, log decisions/treatments.");
 

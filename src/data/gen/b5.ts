@@ -7,6 +7,7 @@
  */
 import { build, int, pick, type GenQ, type Rng, type Tpl } from "./quant";
 
+const ord = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 const r2 = (x: number) => Math.round(x * 100) / 100;
 function shuffle<T>(a: T[], r: Rng): T[] {
   const b = [...a];
@@ -289,7 +290,7 @@ const ORDER: Tpl[] = [
     key: "total", d: 1, secs: 30, fast: "Total = rank from left + rank from right − 1.", trap: "Forgetting the − 1 (the person is counted twice).",
     make: (r) => {
       const l = int(r, 5, 30), rr = int(r, 5, 30), name = pick(r, MALE);
-      return { prompt: `In a row of students, ${name} is ${l}th from the left and ${rr}th from the right. How many students are in the row?`, answer: l + rr - 1, tol: 0,
+      return { prompt: `In a row of students, ${name} is ${ord(l)} from the left and ${ord(rr)} from the right. How many students are in the row?`, answer: l + rr - 1, tol: 0,
         explain: `${l} + ${rr} − 1 = ${l + rr - 1}.`, py: `answer = next(n for n in range(1, 200) if n - ${l} + 1 == ${rr})` };
     },
   },
@@ -300,8 +301,8 @@ const ORDER: Tpl[] = [
       const pb = n - qb + 1;
       if (Math.abs(pa - pb) < 2) return null;
       const [a, b] = shuffle(FEMALE, r);
-      return { prompt: `In a row of ${n} girls, ${a} is ${pa}th from the left and ${b} is ${qb}th from the right. How many girls stand between them?`, answer: Math.abs(pa - pb) - 1, tol: 0,
-        explain: `${b} is ${pb}th from the left. Between ${pa} and ${pb}: ${Math.abs(pa - pb) - 1}.`,
+      return { prompt: `In a row of ${n} girls, ${a} is ${ord(pa)} from the left and ${b} is ${ord(qb)} from the right. How many girls stand between them?`, answer: Math.abs(pa - pb) - 1, tol: 0,
+        explain: `${b} is ${ord(pb)} from the left. Between ${pa} and ${pb}: ${Math.abs(pa - pb) - 1}.`,
         py: `row = list(range(1, ${n} + 1))\na = row[${pa} - 1]\nb = row[-${qb}]\nanswer = abs(row.index(a) - row.index(b)) - 1` };
     },
   },
@@ -310,8 +311,8 @@ const ORDER: Tpl[] = [
     make: (r) => {
       const p = int(r, 3, 15), q = int(r, 3, 15), p2 = int(r, p + 2, p + 15);
       const [a, b] = shuffle(MALE, r);
-      return { prompt: `In a row, ${a} is ${p}th from the left and ${b} is ${q}th from the right. They swap places, and ${a} is now ${p2}th from the left. How many people are in the row?`, answer: p2 + q - 1, tol: 0,
-        explain: `${a} now stands where ${b} was: ${p2}th from the left and ${q}th from the right, so ${p2} + ${q} − 1 = ${p2 + q - 1}.`,
+      return { prompt: `In a row, ${a} is ${ord(p)} from the left and ${b} is ${ord(q)} from the right. They swap places, and ${a} is now ${ord(p2)} from the left. How many people are in the row?`, answer: p2 + q - 1, tol: 0,
+        explain: `${a} now stands where ${b} was: ${ord(p2)} from the left and ${ord(q)} from the right, so ${p2} + ${q} − 1 = ${p2 + q - 1}.`,
         py: `answer = next(n for n in range(1, 200) if n - ${q} + 1 == ${p2})` };
     },
   },
@@ -613,7 +614,7 @@ const CASE: Tpl[] = [
     make: (r) => {
       const n = int(r, 8, 30) * 100, g = pick(r, [30, 35, 40, 45, 55, 60]), a = pick(r, [10, 15, 20, 25, 30]), b = pick(r, [20, 25, 30, 35, 40]);
       const girls = (n * g) / 100, boys = n - girls, play = (girls * a) / 100 + (boys * b) / 100;
-      if (!Number.isInteger(play)) return null;
+      if (!Number.isInteger((girls * a) / 100) || !Number.isInteger((boys * b) / 100)) return null; // whole people in both groups
       return { prompt: `A college has ${n.toLocaleString("en-IN")} students, of whom ${g}% are girls. ${a}% of the girls and ${b}% of the boys play cricket. How many students play cricket?`,
         answer: play, tol: 0, explain: `Girls ${girls} × ${a}% = ${(girls * a) / 100}; boys ${boys} × ${b}% = ${(boys * b) / 100}; total ${play}.`,
         py: `n = ${n}\ngirls = n * ${g} // 100\nboys = n - girls\nanswer = girls * ${a} / 100 + boys * ${b} / 100` };

@@ -210,7 +210,7 @@ const SA_OPTS = ["Only assumption I is implicit", "Only assumption II is implici
 const sa = (n: number, statement: string, a1: string, a2: string, answer: number, explain: string) =>
   Item({
     id: `p2-sa-${String(n).padStart(2, "0")}`, topic: SA, d: 2, secs: 45,
-    prompt: `**Statement:** ${statement}\n\n1. ${a1}\n2. ${a2}`, options: SA_OPTS, answer, explain,
+    prompt: `**Statement:** ${statement}\n\n**I.** ${a1}\n\n**II.** ${a2}`, options: SA_OPTS, answer, explain,
     fast: "Negate each assumption: if the statement then loses its point, the assumption is implicit.",
     trap: "Accepting extreme assumptions (only, all, never) or ones that just restate the statement.",
     src: "Hand-written practice, judgement-based; not machine-checked (Nov 2026)",
@@ -218,7 +218,7 @@ const sa = (n: number, statement: string, a1: string, a2: string, answer: number
 sa(1, "Notice in an office: \"In case of fire, use the stairs. Do not use the lift.\"", "The lift may not be safe to use during a fire.", "People are able to use the stairs during a fire.", 4, "The notice makes sense only if the lift may be unsafe and the stairs are usable: both are implicit.");
 sa(2, "Advertisement: \"Use BrightSmile toothpaste for stronger teeth.\"", "People want stronger teeth.", "No other toothpaste exists.", 0, "Ads assume their audience wants the benefit; claiming no other toothpaste exists is extreme and unnecessary.");
 sa(3, "The government has decided to raise the minimum age for buying cigarettes to 21.", "Everyone over 21 smokes.", "Raising the age limit will reduce smoking among young people.", 1, "The decision assumes it will have its intended effect (II). I is extreme and unrelated.");
-sa(4, "\"If you want a good job, take this certification course.\"", "The certification course helps people get good jobs.", "People want good jobs.", 4, "Advice assumes the goal is wanted and that the action helps reach it: both implicit.");
+sa(4, "An advertisement: \"Want a good job? Take our certification course.\"", "The certification course helps people get good jobs.", "Some people who see the advertisement want good jobs.", 4, "Advice assumes the goal is wanted and that the action helps reach it: both implicit.");
 sa(5, "Train services between two towns are suspended until further notice because of flooding.", "Passengers will never travel between the two towns again.", "Flooding can make train travel unsafe.", 1, "The suspension assumes flooding makes travel unsafe (II); 'never again' is extreme.");
 sa(6, "\"Let us hold the meeting online so that members from all cities can join.\"", "Members in all cities have internet access.", "Online meetings are cheaper than in-person meetings.", 0, "The stated purpose depends on internet access (I). Cost is not part of the reasoning.");
 sa(7, "\"Read The Daily Post to stay informed.\"", "Only The Daily Post publishes news.", "People do not read any other newspaper.", 3, "Both assumptions are extreme; the advice needs neither.");

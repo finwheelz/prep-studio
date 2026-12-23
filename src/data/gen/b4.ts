@@ -102,7 +102,7 @@ const QUAD: Tpl[] = [
       if (p === 0 || q === 0) return null;
       const b = -(p + q), c = p * q;
       return {
-        prompt: `α and β are the roots of x² ${b < 0 ? "−" : "+"} ${Math.abs(b)}x ${c < 0 ? "−" : "+"} ${Math.abs(c)} = 0. What is α² + β²?`,
+        prompt: `α and β are the roots of x² ${b < 0 ? "−" : "+"} ${Math.abs(b) === 1 ? "" : Math.abs(b)}x ${c < 0 ? "−" : "+"} ${Math.abs(c)} = 0. What is α² + β²?`,
         answer: p * p + q * q, tol: 0,
         explain: `α + β = ${p + q}, αβ = ${c}. α² + β² = ${(p + q) ** 2} − 2(${c}) = ${p * p + q * q}.`,
         py: `${PY_ROOTS(1, b, c)}\nanswer = round((r1 ** 2 + r2 ** 2).real, 9)`,

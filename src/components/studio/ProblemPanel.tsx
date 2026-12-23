@@ -10,7 +10,7 @@ import { useStore } from "@/lib/store";
 import { useHydrated } from "@/lib/hooks";
 import { categoryById, TRACKS } from "@/data/taxonomy";
 import { KIND_LABEL } from "@/data/problems";
-import { DifficultyBadge, ICON, SourceTag, StatusDot, Tag } from "@/components/ui/bits";
+import { DifficultyBadge, ICON, StatusDot, Tag } from "@/components/ui/bits";
 import { Md } from "@/components/ui/Md";
 import { cn } from "@/lib/utils";
 
@@ -119,7 +119,6 @@ export function ProblemPanel({ problem, extraTabs = [], solution }: { problem: P
         </h1>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-2">
           <DifficultyBadge d={problem.difficulty} />
-          <SourceTag source={problem.source} />
           {problem.tracks.map((t) => (
             <Tag key={t}>{TRACKS.find((x) => x.id === t)?.label}</Tag>
           ))}
@@ -192,11 +191,6 @@ export function ProblemPanel({ problem, extraTabs = [], solution }: { problem: P
           <section>
             <div className="label mb-1.5">Why interviewers ask this</div>
             <p className="text-sm leading-6">{problem.context.why}</p>
-            {problem.source.kind === "reported" && (
-              <div className="mt-2">
-                <SourceTag source={problem.source} withRound />
-              </div>
-            )}
           </section>
           {problem.context.traps.length > 0 && (
           <section>

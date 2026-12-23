@@ -26,7 +26,6 @@ const mk = (s: Spec): PythonProblem => ({
   competency: "python_stats",
   category: s.cat,
   difficulty: s.d,
-  source: { kind: "practice" },
   tracks: [],
   tags: s.tags,
   targetMin: MIN[s.d],

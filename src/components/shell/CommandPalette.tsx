@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CornerDownLeft, Search } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { PROBLEMS, KIND_LABEL } from "@/data/problems";
-import { CATEGORIES, COMPANIES, PILLARS, TRACKS, categoryById, companyById } from "@/data/taxonomy";
+import { CATEGORIES, PILLARS, TRACKS, categoryById } from "@/data/taxonomy";
 import { OA_SETS } from "@/data/oa";
 import { TOPICS, TRACK_META, ACTIVE_TRACKS } from "@/data/syllabus";
 import { cn } from "@/lib/utils";
@@ -14,7 +14,7 @@ import { ICON, Kbd, StatusDot } from "@/components/ui/bits";
 
 interface Item {
   id: string;
-  group: "Go to" | "Topics" | "Problems" | "Tracks" | "Companies" | "Assessments" | "Actions";
+  group: "Go to" | "Topics" | "Problems" | "Tracks" | "Assessments" | "Actions";
   /** Long text searched only for matches, used to show a snippet. */
   body?: string;
   label: string;
@@ -47,7 +47,9 @@ export function CommandPalette() {
         run: go(`/problems?pillar=${p.id}`),
       })),
       { id: "go-drill", group: "Go to", label: "Daily Drill & OA Simulator", keywords: "triad streak timed assessment", run: go("/drill") },
+      { id: "go-speak", group: "Go to", label: "Listening, speaking and writing", keywords: "versant dictation essay communication english voice", run: go("/drill/speak") },
       { id: "go-learn", group: "Go to", label: "Learn: syllabus", keywords: "notes topics study", run: go("/learn") },
+      { id: "go-projects", group: "Go to", label: "Projects: finished, on public data", keywords: "resume project scorecard forecast experiment funnel returns prd cohort retention elasticity market sizing cash model win-back", run: go("/projects") },
       { id: "go-revise", group: "Go to", label: "Revise: flashcards", keywords: "spaced repetition cards", run: go("/revise") },
       ...ACTIVE_TRACKS.map<Item>((t) => ({ id: `mix-${t.id}`, group: "Go to", label: `Mixed quiz: ${t.label}`, keywords: "quiz questions practice", run: go(`/quiz/mix-${t.id}`) })),
       ...TOPICS.map<Item>((t) => ({
@@ -64,19 +66,11 @@ export function CommandPalette() {
         group: "Problems",
         label: p.title,
         hint: `${KIND_LABEL[p.kind]} · ${p.difficulty}`,
-        keywords: [p.tags.join(" "), categoryById(p.category)?.label, p.source.kind === "reported" ? companyById(p.source.companyId)?.name : "", p.kind].join(" "),
+        keywords: [p.tags.join(" "), categoryById(p.category)?.label, p.kind].join(" "),
         problemId: p.id,
         run: go(`/p/${p.id}`),
       })),
-      ...TRACKS.map<Item>((t) => ({ id: `t-${t.id}`, group: "Tracks", label: t.label, hint: t.blurb, keywords: "track company", run: go(`/problems?track=${t.id}`) })),
-      ...COMPANIES.map<Item>((c) => ({
-        id: `c-${c.id}`,
-        group: "Companies",
-        label: c.name,
-        hint: c.roles.join(", "),
-        keywords: c.tested.join(" "),
-        run: go(`/problems?company=${c.id}`),
-      })),
+      ...TRACKS.map<Item>((t) => ({ id: `t-${t.id}`, group: "Tracks", label: t.label, hint: t.blurb, keywords: "track", run: go(`/problems?track=${t.id}`) })),
       ...OA_SETS.map<Item>((s) => ({ id: s.id, group: "Assessments", label: s.title, hint: `${s.minutes} min`, keywords: "oa timed test", run: go(`/drill/oa/${s.id}`) })),
       ...CATEGORIES.map<Item>((c) => ({ id: `cat-${c.id}`, group: "Go to", label: `Topic: ${c.label}`, keywords: c.id, run: go(`/problems?category=${encodeURIComponent(c.id)}`) })),
       { id: "act-theme", group: "Actions", label: "Toggle light / dark theme", keywords: "appearance", run: toggleTheme },

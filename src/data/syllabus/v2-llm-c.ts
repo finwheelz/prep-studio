@@ -71,7 +71,7 @@ The cache is 2 × layers × KV heads × head dimension × bytes per token: for a
   sources: [S.mqa, S.gqa],
 });
 Q({ id: "llm-kv-1", d: 2, secs: 60, prompt: "KV cache per token in KiB for 32 layers, 32 KV heads, head dim 128, fp16 (2 bytes)?", answer: 512, tol: 0.5, explain: "2 × 32 × 32 × 128 × 2 = 524,288 bytes = 512 KiB.", py: "answer = 2*32*32*128*2/1024" });
-Q({ id: "llm-kv-2", d: 2, secs: 60, prompt: "Same model, one sequence of 4,096 tokens. KV cache in GB (10⁹ bytes)? (2 decimals)", answer: 2.15, tol: 0.01, explain: "524,288 × 4,096 = 2.147e9 bytes.", py: "answer = 2*32*32*128*2*4096/1e9" });
+Q({ id: "llm-kv-2", d: 2, secs: 60, prompt: "A model has 32 layers, 32 KV heads and head dimension 128, in fp16 (2 bytes). For one sequence of 4,096 tokens, how large is the KV cache in GB (10⁹ bytes)? (2 decimals)", answer: 2.15, tol: 0.01, explain: "524,288 × 4,096 = 2.147e9 bytes.", py: "answer = 2*32*32*128*2*4096/1e9" });
 Q({ id: "llm-kv-3", d: 1, secs: 30, prompt: "32 query heads share 8 KV heads (GQA). By what factor does the KV cache shrink versus full multi-head attention?", answer: 4, tol: 0.05, explain: "32/8.", py: "answer = 32/8" });
 Q({ id: "llm-kv-4", d: 2, secs: 60, prompt: "Decoding a 7B fp16 model reads ~14 GB per step. With 2 TB/s memory bandwidth and batch size 1, approximate upper bound on tokens per second?", answer: 143, tol: 2, explain: "2,000/14 ≈ 143 steps/s; batching shares each read across sequences.", py: "answer = 2000/14" });
 C("llm-kv-c1", "KV cache size", "2 × layers × KV heads × head_dim × bytes × tokens × batch.");
@@ -135,7 +135,7 @@ The trade-offs: every expert must be in memory, so serving memory is like the fu
   sources: [S.switch],
 });
 Q({ id: "llm-moe-1", d: 2, secs: 60, prompt: "2B shared parameters plus 8 experts of 5B each, top-2 routing. Active parameters per token, in billions?", answer: 12, tol: 0.05, explain: "2 + 2 × 5.", py: "answer = 2 + 2*5" });
-Q({ id: "llm-moe-2", d: 1, secs: 30, prompt: "Same model: total parameters in billions?", answer: 42, tol: 0.05, explain: "2 + 8 × 5.", py: "answer = 2 + 8*5" });
+Q({ id: "llm-moe-2", d: 1, secs: 30, prompt: "A mixture-of-experts model has 2B shared parameters plus 8 experts of 5B each, with top-2 routing. How many parameters does it have in total, in billions?", answer: 42, tol: 0.05, explain: "2 + 8 × 5.", py: "answer = 2 + 8*5" });
 Q({ id: "llm-moe-3", d: 2, secs: 60, prompt: "Router logits (2, 1, 0.5, 0), top-2 routing with softmax renormalised over the chosen two. Weight on the top expert? (3 decimals)", answer: 0.731, tol: 0.002, explain: "softmax(2, 1) = (0.731, 0.269).", py: "import numpy as np\nz = np.array([2,1,0.5,0.])\nt = np.sort(z)[-2:][::-1]\nw = np.exp(t)/np.exp(t).sum()\nanswer = float(w[0])", packages: ["numpy"] });
 Q({ id: "llm-moe-4", d: 2, secs: 45, prompt: "1,000 tokens, 8 experts, top-1 routing, capacity factor 1.25. Maximum tokens per expert? (2 decimals)", answer: 156.25, tol: 0.01, explain: "1000/8 × 1.25.", py: "answer = 1000/8*1.25" });
 C("llm-moe-c1", "MoE trade-off", "Compute ∝ active params; memory ∝ total params; needs load balancing.");
@@ -207,7 +207,7 @@ The result is a base model that continues text; instruction tuning and preferenc
 Q({ id: "llm-nt-1", d: 1, secs: 30, prompt: "Initial loss of a model predicting uniformly over 32,000 tokens? (2 decimals, nats)", answer: 10.37, tol: 0.01, explain: "ln 32000.", py: "import math\nanswer = math.log(32000)" });
 Q({ id: "llm-nt-2", d: 2, secs: 60, prompt: "Batches of 512 sequences × 2,048 tokens. Steps to train on 10¹² tokens? (nearest thousand)", answer: 953674, tol: 1000, explain: "1e12/1,048,576 ≈ 953,674.", py: "answer = 1e12/(512*2048)" });
 Q({ id: "llm-nt-3", d: 2, secs: 60, prompt: "Training FLOPs ≈ 6ND for N = 7 × 10⁹ parameters and D = 2 × 10¹² tokens. Answer in units of 10²² FLOPs.", answer: 8.4, tol: 0.01, explain: "6 × 7e9 × 2e12 = 8.4e22.", py: "answer = 6*7e9*2e12/1e22" });
-Q({ id: "llm-nt-4", d: 3, secs: 90, prompt: "That run on GPUs sustaining 0.4 × 10¹⁵ FLOP/s each. GPU-hours needed? (nearest thousand)", answer: 58333, tol: 1000, explain: "8.4e22 / 4e14 = 2.1e8 s = 58,333 GPU-hours.", py: "answer = 8.4e22/(0.4e15)/3600" });
+Q({ id: "llm-nt-4", d: 3, secs: 90, prompt: "Training takes about 6ND FLOPs, with N = 7 × 10⁹ parameters and D = 2 × 10¹² tokens. The GPUs sustain 0.4 × 10¹⁵ FLOP/s each. How many GPU-hours are needed? (nearest thousand)", answer: 58333, tol: 1000, explain: "8.4e22 / 4e14 = 2.1e8 s = 58,333 GPU-hours.", py: "answer = 8.4e22/(0.4e15)/3600" });
 C("llm-nt-c1", "Training compute", "≈ 6 × parameters × tokens FLOPs (2 forward + 4 backward).");
 
 L("llm-pretraining-data", PT, "Pre-training data: deduplication, filtering and mixtures", "Where pre-training text comes from and how it's cleaned, deduplicated, mixed and checked for contamination.", {
@@ -273,7 +273,7 @@ The same principles apply when I build smaller datasets for continued pre-traini
 Q({ id: "llm-pd-1", d: 1, secs: 30, prompt: "Jaccard similarity of shingle sets {a, b, c, d} and {b, c, d, e}?", answer: 0.6, tol: 0.002, explain: "3 shared / 5 total.", py: "A, B = set('abcd'), set('bcde')\nanswer = len(A & B)/len(A | B)" });
 Q({ id: "llm-pd-2", d: 2, secs: 45, prompt: "With 128 MinHash functions and true Jaccard 0.6, expected number of matching signature entries? (1 decimal)", answer: 76.8, tol: 0.05, explain: "Each entry matches with probability J: 128 × 0.6.", py: "answer = 128*0.6" });
 Q({ id: "llm-pd-3", d: 3, secs: 90, prompt: "LSH with 16 bands of 8 rows. Probability two documents with Jaccard 0.9 become a candidate pair: 1 − (1 − J⁸)¹⁶? (3 decimals)", answer: 1, tol: 0.002, explain: "0.9⁸ = 0.43; 1 − 0.57¹⁶ ≈ 0.99988 ≈ 1.000.", py: "J = 0.9\nanswer = 1 - (1 - J**8)**16" });
-Q({ id: "llm-pd-4", d: 2, secs: 60, prompt: "Same banding, Jaccard 0.5. Candidate probability? (3 decimals)", answer: 0.061, tol: 0.002, explain: "0.5⁸ = 0.0039; 1 − (1 − 0.0039)¹⁶ ≈ 0.061: the banding creates a sharp threshold.", py: "J = 0.5\nanswer = 1 - (1 - J**8)**16" });
+Q({ id: "llm-pd-4", d: 2, secs: 60, prompt: "LSH uses 16 bands of 8 rows. What is the probability that two documents with Jaccard similarity 0.5 become a candidate pair, 1 − (1 − J⁸)¹⁶? (3 decimals)", answer: 0.061, tol: 0.002, explain: "0.5⁸ = 0.0039; 1 − (1 − 0.0039)¹⁶ ≈ 0.061: the banding creates a sharp threshold.", py: "J = 0.5\nanswer = 1 - (1 - J**8)**16" });
 C("llm-pd-c1", "MinHash", "P(min-hash values equal) = Jaccard similarity of shingle sets.");
 
 L("llm-scaling-laws", PT, "Scaling laws: Kaplan vs Chinchilla", "How loss falls with parameters, data and compute, and how to split a compute budget between them.", {
@@ -333,7 +333,7 @@ For a 10²³ FLOP budget that suggests roughly a 29B model on about 580B tokens.
 });
 Q({ id: "llm-sl-1", d: 2, secs: 90, prompt: "Compute budget 10²³ FLOPs, C ≈ 6ND and D ≈ 20N. Compute-optimal parameters, in billions? (1 decimal)", answer: 28.9, tol: 0.1, explain: "N = √(C/120) = 2.89e10.", py: "import math\nanswer = math.sqrt(1e23/120)/1e9" });
 Q({ id: "llm-sl-2", d: 1, secs: 30, prompt: "Chinchilla: 70B parameters trained on 1.4T tokens. Tokens per parameter?", answer: 20, tol: 0.05, explain: "1.4e12/7e10.", py: "answer = 1.4e12/70e9" });
-Q({ id: "llm-sl-3", d: 2, secs: 60, prompt: "Training compute for Chinchilla (6ND), in units of 10²³ FLOPs? (2 decimals)", answer: 5.88, tol: 0.01, explain: "6 × 7e10 × 1.4e12 = 5.88e23.", py: "answer = 6*70e9*1.4e12/1e23" });
+Q({ id: "llm-sl-3", d: 2, secs: 60, prompt: "Training compute is about 6ND. A model has N = 70 billion parameters and is trained on D = 1.4 trillion tokens. What is its training compute, in units of 10²³ FLOPs? (2 decimals)", answer: 5.88, tol: 0.01, explain: "6 × 7e10 × 1.4e12 = 5.88e23.", py: "answer = 6*70e9*1.4e12/1e23" });
 Q({ id: "llm-sl-4", d: 2, secs: 60, prompt: "An 8B model trained on 15T tokens. How many times the Chinchilla-optimal token count (20 per parameter)? (1 decimal)", answer: 93.8, tol: 0.1, explain: "15e12/(20 × 8e9) = 93.75.", py: "answer = 15e12/(20*8e9)" });
 C("llm-sl-c1", "Chinchilla rule", "≈ 20 tokens per parameter for compute-optimal training; C ≈ 6ND.");
 
@@ -405,7 +405,7 @@ To fit it, I'd shard optimiser state, gradients and parameters across GPUs with 
   sources: [S.mixed, S.zero],
 });
 Q({ id: "llm-ts-1", d: 1, secs: 30, prompt: "Mixed-precision Adam at ~16 bytes per parameter. Memory for a 7B model's weights, gradients and optimiser state, in GB?", answer: 112, tol: 0.5, explain: "7e9 × 16 bytes.", py: "answer = 7e9*16/1e9" });
-Q({ id: "llm-ts-2", d: 1, secs: 30, prompt: "That state sharded with ZeRO-3 across 8 GPUs. GB per GPU?", answer: 14, tol: 0.05, explain: "112/8.", py: "answer = 7e9*16/8/1e9" });
+Q({ id: "llm-ts-2", d: 1, secs: 30, prompt: "Mixed-precision Adam needs about 16 bytes per parameter for weights, gradients and optimiser state. A 7B model's training state is sharded evenly with ZeRO-3 across 8 GPUs. How many GB per GPU?", answer: 14, tol: 0.05, explain: "112/8.", py: "answer = 7e9*16/8/1e9" });
 Q({ id: "llm-ts-3", d: 2, secs: 45, prompt: "Global batch 1,024 sequences, micro-batch 8 per GPU, 16 GPUs data-parallel. Gradient-accumulation steps?", answer: 8, tol: 0.5, explain: "1024/(8 × 16).", py: "answer = 1024/(8*16)" });
 Q({ id: "llm-ts-4", d: 2, secs: 60, prompt: "Which 16-bit format usually needs loss scaling to avoid gradient underflow?", options: ["bf16", "fp16", "Both", "Neither"], answer: 1, explain: "fp16's 5-bit exponent has a narrow range; bf16 keeps fp32's 8-bit exponent.", py: "import numpy as np\nanswer = 1 if np.float16(1e-8) == 0 else 0", packages: ["numpy"] });
 C("llm-ts-c1", "Training memory (mixed-precision Adam)", "≈ 16 bytes/param: 2 weights + 2 grads + 4 master + 8 Adam moments, plus activations.");

@@ -16,7 +16,7 @@ const BASE = "import numpy as np\nimport pandas as pd\n";
 const RAISES = "def _raises(f, exc):\n    try:\n        f()\n    except exc:\n        return True\n    return False\n";
 const P = (s: Spec): PythonProblem => ({
   id: s.id, kind: "python", title: s.title, pillar: "ml", competency: "ml_llm", category: s.cat, difficulty: s.difficulty,
-  source: { kind: "practice" }, tracks: [], tags: ["scikit-learn", ...s.tags], targetMin: s.targetMin, statement: s.statement, constraints: s.constraints,
+  tracks: [], tags: ["scikit-learn", ...s.tags], targetMin: s.targetMin, statement: s.statement, constraints: s.constraints,
   starter: s.starter, solution: s.solution, setup: BASE + (s.fixtures ?? ""), packages: ["scikit-learn", "pandas"],
   tests: s.tests.map(([name, call, expected, hidden], i) => ({ id: `t${i + 1}`, name, call, expected, hidden: !!hidden })),
   hints: s.hints, context: { why: s.why, traps: s.traps, followUps: s.followUps },

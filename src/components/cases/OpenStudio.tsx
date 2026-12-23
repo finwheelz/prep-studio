@@ -7,7 +7,7 @@ import { useHotkey, useHydrated } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import { ProblemPanel } from "@/components/studio/ProblemPanel";
 import { SplitLayout } from "@/components/studio/SplitLayout";
-import { ModelAnswer, NoteArea } from "./shared";
+import { ModelAnswer, NoteArea, NumberChecks, SampleAnswers } from "./shared";
 
 /** Structured free-response with a self-graded rubric. Used for metric and product-execution questions. */
 export function OpenStudio({ problem }: { problem: OpenProblem }) {
@@ -33,7 +33,7 @@ export function OpenStudio({ problem }: { problem: OpenProblem }) {
   const right = (
     <div className="h-full flex flex-col bg-panel">
       <div className="shrink-0 h-10 border-b border-line flex items-center gap-3 px-4 text-xs">
-        <span className="label">Product framework</span>
+        <span className="label">{problem.category === "product/case" ? "Written case" : "Product framework"}</span>
         <span className="text-muted">Write each section, then compare</span>
         <span className="ml-auto num text-muted">{hydrated ? written : 0}/{problem.sections.length} sections written</span>
       </div>
@@ -49,6 +49,7 @@ export function OpenStudio({ problem }: { problem: OpenProblem }) {
               </div>
               <p className="text-xs text-muted mb-1.5 ml-4">{s.prompt}</p>
               <div className="ml-4 space-y-2">
+                {s.checks && <NumberChecks checks={s.checks} storageKey={`${problem.id}:${s.id}:n`} />}
                 <NoteArea noteKey={key} label={s.title} rows={3} placeholder="Your answer. Saved in this browser." />
                 <ModelAnswer text={s.model} hasDraft={has} />
               </div>
@@ -83,6 +84,8 @@ export function OpenStudio({ problem }: { problem: OpenProblem }) {
             )}
           </div>
         </section>
+
+        {problem.samples && (written === problem.sections.length || done ? <SampleAnswers samples={problem.samples} rubric={problem.rubric} /> : <p className="text-xs text-muted">Three sample answers, from strong to weak, open here when every section is written.</p>)}
       </div>
     </div>
   );

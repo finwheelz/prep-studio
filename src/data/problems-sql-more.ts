@@ -36,7 +36,6 @@ const mk = (s: Spec): SqlProblem => ({
   competency: "sql",
   category: s.cat,
   difficulty: s.d,
-  source: { kind: "practice" },
   tracks: [],
   tags: s.tags,
   targetMin: MIN[s.d],

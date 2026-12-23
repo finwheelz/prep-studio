@@ -18,7 +18,7 @@ const RAISES = "def _raises(f, exc):\n    try:\n        f()\n    except exc:\n  
 const NOTE = "PyTorch doesn't run in the browser, so write it in numpy.";
 const P = (s: Spec): PythonProblem => ({
   id: s.id, kind: "python", title: s.title, pillar: "ml", competency: "ml_llm", category: s.cat, difficulty: s.difficulty,
-  source: { kind: "practice" }, tracks: [], tags: [s.lib, "numpy", ...s.tags], targetMin: s.targetMin, statement: s.statement,
+  tracks: [], tags: [s.lib, "numpy", ...s.tags], targetMin: s.targetMin, statement: s.statement,
   constraints: [s.lib === "PyTorch" ? NOTE : "Keras doesn't run in the browser, so write it in numpy.", ...(s.constraints ?? [])],
   starter: `import numpy as np\n\ndef ${s.sig}:\n    pass\n`, solution: s.solution, setup: "import numpy as np\n" + (s.fixtures ?? ""), packages: ["numpy"],
   tests: s.tests.map(([name, call, expected, hidden], i) => ({ id: `t${i + 1}`, name, call, expected, hidden: !!hidden })),

@@ -4,7 +4,7 @@ import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, type ReactNode } from "react";
-import { BookOpen, Boxes, Code2, Gauge, Map as MapIcon, Flame, Layers, LayoutDashboard, Moon, PanelLeft, Search, Sun, Timer } from "lucide-react";
+import { BookOpen, Boxes, BriefcaseBusiness, Code2, Gauge, Map as MapIcon, Flame, Layers, LayoutDashboard, Moon, PanelLeft, Search, Sun, Timer } from "lucide-react";
 import { useStore, streakOf } from "@/lib/store";
 import { useBootStore, useHotkey, useHydrated, useIsMac } from "@/lib/hooks";
 import { cn, dayKey } from "@/lib/utils";
@@ -18,6 +18,7 @@ const NAV = [
   { href: "/learn", label: "Learn", short: "Learn", icon: BookOpen, match: (p: string) => p.startsWith("/learn") || p.startsWith("/quiz") },
   { href: "/roadmap", label: "Roadmaps", short: "Roadmap", icon: MapIcon, match: (p: string) => p.startsWith("/roadmap") || p.startsWith("/mock") },
   { href: "/problems", label: "Practise", short: "Practise", icon: Code2, match: (p: string) => p.startsWith("/problems") || p.startsWith("/p/") },
+  { href: "/projects", label: "Projects", short: "Projects", icon: BriefcaseBusiness, match: (p: string) => p.startsWith("/projects") },
   { href: "/revise", label: "Revise", short: "Revise", icon: Layers, match: (p: string) => p.startsWith("/revise") },
   { href: "/drill", label: "Drill & OA", short: "Drill", icon: Timer, match: (p: string) => p.startsWith("/drill") },
 ] as const;
@@ -70,7 +71,7 @@ function NavLinks({ collapsed }: { collapsed: boolean }) {
 function MobileNav() {
   const pathname = usePathname();
   return (
-    <nav className="md:hidden shrink-0 grid grid-cols-6 border-t border-line bg-panel pb-[env(safe-area-inset-bottom)]" aria-label="Primary">
+    <nav className="md:hidden shrink-0 grid grid-flow-col auto-cols-fr border-t border-line bg-panel pb-[env(safe-area-inset-bottom)]" aria-label="Primary">
       {NAV.map((n) => {
         const active = n.match(pathname);
         const Icon = n.icon;
@@ -79,7 +80,7 @@ function MobileNav() {
             key={n.href}
             href={n.href}
             aria-current={active ? "page" : undefined}
-            className={cn("flex flex-col items-center justify-center gap-0.5 h-13 text-2xs transition-colors", active ? "text-fg" : "text-faint hover:text-fg")}
+            className={cn("flex flex-col items-center justify-center gap-0.5 h-13 text-[10px] tracking-tight transition-colors", active ? "text-fg" : "text-faint hover:text-fg")}
           >
             <Icon {...ICON} size={18} />
             {n.short}

@@ -14,7 +14,7 @@ interface Spec {
 const BASE = "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport matplotlib.colors as mcolors\n\ndef _new_ax():\n    return plt.subplots()[1]\n";
 const P = (s: Spec): PythonProblem => ({
   id: s.id, kind: "python", title: s.title, pillar: "data", competency: "python_stats", category: s.cat, difficulty: s.difficulty,
-  source: { kind: "practice" }, tracks: [], tags: [s.sns ? "seaborn" : "matplotlib", ...s.tags], targetMin: s.targetMin, statement: s.statement,
+  tracks: [], tags: [s.sns ? "seaborn" : "matplotlib", ...s.tags], targetMin: s.targetMin, statement: s.statement,
   constraints: s.constraints, starter: s.starter, solution: s.solution,
   setup: (s.sns ? BASE.replace("import matplotlib.colors", "import seaborn as sns\nimport matplotlib.colors") : BASE) + (s.fixtures ? "\n" + s.fixtures : ""),
   packages: s.sns ? ["seaborn"] : ["pandas", "matplotlib"],

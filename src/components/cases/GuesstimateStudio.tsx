@@ -9,7 +9,8 @@ import { cn, fmtInt } from "@/lib/utils";
 import { ICON } from "@/components/ui/bits";
 import { ProblemPanel } from "@/components/studio/ProblemPanel";
 import { SplitLayout } from "@/components/studio/SplitLayout";
-import { Clarifications, NoteArea } from "./shared";
+import { totalOf } from "@/data/problems-guess";
+import { Clarifications, NoteArea, SampleAnswers } from "./shared";
 
 interface Row {
   segment: string;
@@ -36,7 +37,71 @@ export function evalFactors(s: string): number | null {
   return Number.isFinite(out) ? out : null;
 }
 
+/** Multipliers can be tiny (÷ 365, rupees to crore), so two decimals are not always enough. */
+const fmtMult = (n: number) => (n !== 0 && Math.abs(n) < 0.1 ? String(Number(n.toPrecision(3))) : n.toFixed(2));
+
 const EMPTY: Build = { rows: [{ segment: "", factors: "" }, { segment: "", factors: "" }], multiplier: "1" };
+
+/** Second route, sensitivity, marking scheme and graded answers. Older problems don't have them. */
+function Extras({ problem }: { problem: GuesstimateProblem }) {
+  const hydrated = useHydrated();
+  const raw = useStore((s) => s.notes[`${problem.id}:rubric`]);
+  const setNote = useStore((s) => s.setNote);
+  const mine: number[] = hydrated && raw ? JSON.parse(raw) : [];
+  const { second, swings, rubric, samples, sources, then } = problem;
+  const flip = (i: number) => setNote(`${problem.id}:rubric`, JSON.stringify(mine.includes(i) ? mine.filter((x) => x !== i) : [...mine, i]));
+  return (
+    <>
+      {second && (
+        <div className="p-3 border-t border-line">
+          <div className="label mb-1">{second.title}</div>
+          <p className="text-sm leading-6">{second.text} <span className="num font-medium">{fmtInt(second.factors.reduce((a, b) => a * b, 1))} {problem.unit}</span>.</p>
+        </div>
+      )}
+      {then && (
+        <p className="p-3 border-t border-line text-sm leading-6">{then.text} <span className="num font-medium">{fmtInt(totalOf(problem) / then.divide)} {then.unit}</span> <span className="num text-muted">({fmtInt(problem.range[0] / then.divide)} to {fmtInt(problem.range[1] / then.divide)})</span>.</p>
+      )}
+      {swings && (
+        <div className="border-t border-line overflow-x-auto">
+          <table className="dt">
+            <thead><tr><th>If one assumption changes</th><th className="text-right">Low</th><th className="text-right">High</th></tr></thead>
+            <tbody>
+              {swings.map((s) => (
+                <tr key={s.what}>
+                  <td className="!whitespace-normal">{s.what}{s.why && <span className="block text-xs text-muted">{s.why}</span>}</td>
+                  <td className="num text-right"><span className="text-muted">{s.low} →</span> {fmtInt(totalOf(problem, [[s, 0]]))}</td>
+                  <td className="num text-right"><span className="text-muted">{s.high} →</span> {fmtInt(totalOf(problem, [[s, 1]]))}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="p-3 text-xs text-muted">The range above moves the two strongest assumptions together.</p>
+        </div>
+      )}
+      {rubric && (
+        <div className="p-3 border-t border-line">
+          <div className="label mb-1">Mark your written answer <span className="num">{mine.length}/{rubric.length}</span></div>
+          <ul>
+            {rubric.map((r, i) => (
+              <li key={r}>
+                <label className="flex items-start gap-2 py-1 text-sm cursor-pointer">
+                  <input type="checkbox" className="mt-1 accent-[rgb(var(--fg))]" checked={mine.includes(i)} onChange={() => flip(i)} />
+                  <span>{r}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {samples && rubric && (
+        <div className="p-3 border-t border-line"><SampleAnswers samples={samples} rubric={rubric} /></div>
+      )}
+      {sources && (
+        <p className="p-3 border-t border-line text-xs text-muted">Sources: {sources.map((s, i) => <span key={s.url}>{i > 0 && " · "}<a className="underline underline-offset-2 hover:text-fg" href={s.url} target="_blank" rel="noreferrer">{s.label}</a></span>)}</p>
+      )}
+    </>
+  );
+}
 
 export function GuesstimateStudio({ problem }: { problem: GuesstimateProblem }) {
   const hydrated = useHydrated();
@@ -109,7 +174,7 @@ export function GuesstimateStudio({ problem }: { problem: GuesstimateProblem }) 
                 <tr>
                   <td className="text-muted">Multiplier <span className="text-faint">(shifts, unit conversion)</span></td>
                   <td className="!p-0"><input aria-label="Multiplier" value={build.multiplier} onChange={(e) => save({ ...build, multiplier: e.target.value })} className="w-full h-7 bg-transparent px-2.5 font-mono outline-none focus:bg-inset" /></td>
-                  <td className="num text-right">× {mult.toFixed(2)}</td><td />
+                  <td className="num text-right">× {fmtMult(mult)}</td><td />
                 </tr>
                 <tr className="[&>td]:bg-inset">
                   <td className="font-medium text-fg">Your estimate</td><td className="text-muted">{problem.unit}</td><td className="num text-right text-base text-fg">{fmtInt(total)}</td><td />
@@ -123,7 +188,9 @@ export function GuesstimateStudio({ problem }: { problem: GuesstimateProblem }) 
         </section>
 
         <section>
-          <div className="label mb-1.5">3 · Sanity check</div>
+          <div className="label mb-1.5">3 · {problem.rubric ? "Your written answer" : "Sanity check"}</div>
+          {problem.rubric && <NoteArea noteKey={`${problem.id}:answer`} label="Written answer" rows={10} placeholder="Scope, formula in words, assumptions with reasons, calculation, final sentence." />}
+          {problem.rubric && <div className="label mt-3 mb-1.5">4 · Second route</div>}
           <NoteArea noteKey={`${problem.id}:sanity`} label="Sanity check" rows={2} placeholder="Cross-check with a second method or a per-unit ratio. Which assumption swings the answer most?" />
         </section>
 
@@ -151,12 +218,13 @@ export function GuesstimateStudio({ problem }: { problem: GuesstimateProblem }) 
                     <tr key={r.segment}><td>{r.segment}</td><td className="!whitespace-normal text-muted">{r.assumption}</td><td className="num text-right">{fmtInt(r.value)}</td></tr>
                   ))}
                   {problem.modelMultiplier && (
-                    <tr><td className="text-muted">Multiplier</td><td className="!whitespace-normal text-muted">{problem.modelMultiplier.label}</td><td className="num text-right">× {problem.modelMultiplier.value.toFixed(2)}</td></tr>
+                    <tr><td className="text-muted">Multiplier</td><td className="!whitespace-normal text-muted">{problem.modelMultiplier.label}</td><td className="num text-right">× {fmtMult(problem.modelMultiplier.value)}</td></tr>
                   )}
                   <tr className="[&>td]:bg-inset"><td className="font-medium">Model estimate</td><td className="text-muted">{problem.unit}</td><td className="num text-right text-fg">{fmtInt(modelTotal)}</td></tr>
                 </tbody>
               </table>
               <p className="p-3 text-sm leading-6 border-t border-line">{problem.sanity}</p>
+              <Extras problem={problem} />
             </div>
           )}
         </section>

@@ -71,8 +71,8 @@ For JSON extraction I'd use temperature zero with constrained decoding or a stru
 });
 Q({ id: "llm-dec-1", d: 2, secs: 60, prompt: "Logits (2, 1, 0), temperature 0.5. Probability of the top token? (3 decimals)", answer: 0.867, tol: 0.002, explain: "softmax(4, 2, 0) → 54.6/(54.6 + 7.39 + 1).", py: "import numpy as np\nz = np.array([2,1,0.])/0.5\np = np.exp(z)/np.exp(z).sum()\nanswer = float(p[0])", packages: ["numpy"] });
 Q({ id: "llm-dec-2", d: 1, secs: 45, prompt: "Probabilities (0.5, 0.3, 0.15, 0.05), top-p = 0.9. How many tokens are in the nucleus?", answer: 3, tol: 0.5, explain: "Cumulative 0.5, 0.8, 0.95: three tokens needed to reach 0.9.", py: "import numpy as np\np = np.array([0.5,0.3,0.15,0.05])\nanswer = int(np.searchsorted(np.cumsum(p), 0.9) + 1)", packages: ["numpy"] });
-Q({ id: "llm-dec-3", d: 2, secs: 45, prompt: "Same distribution with top-p = 0.9. Renormalised probability of the top token? (3 decimals)", answer: 0.526, tol: 0.002, explain: "0.5/0.95.", py: "answer = 0.5/(0.5+0.3+0.15)" });
-Q({ id: "llm-dec-4", d: 1, secs: 30, prompt: "Same distribution with top-k = 2. Renormalised probability of the second token? (3 decimals)", answer: 0.375, tol: 0.002, explain: "0.3/0.8.", py: "answer = 0.3/(0.5+0.3)" });
+Q({ id: "llm-dec-3", d: 2, secs: 45, prompt: "Next-token probabilities are (0.5, 0.3, 0.15, 0.05). With top-p = 0.9, what is the renormalised probability of the top token? (3 decimals)", answer: 0.526, tol: 0.002, explain: "0.5/0.95.", py: "answer = 0.5/(0.5+0.3+0.15)" });
+Q({ id: "llm-dec-4", d: 1, secs: 30, prompt: "Next-token probabilities are (0.5, 0.3, 0.15, 0.05). With top-k = 2, what is the renormalised probability of the second token? (3 decimals)", answer: 0.375, tol: 0.002, explain: "0.3/0.8.", py: "answer = 0.3/(0.5+0.3)" });
 C("llm-dec-c1", "Decoding defaults", "Extraction/JSON: T = 0 + constraints. Creative: T ≈ 0.8, top-p ≈ 0.9. Translation: beam.");
 
 L("llm-icl-cot", GD, "In-context learning and chain-of-thought", "Few-shot prompting, step-by-step reasoning, self-consistency and when they help.", {
@@ -134,9 +134,9 @@ I'd start with prompting because it's fast to iterate, and evaluate variants on 
   sources: [S.gpt3, S.cot, S.selfcons],
 });
 Q({ id: "llm-icl-1", d: 2, secs: 90, prompt: "Each sampled answer is independently correct with probability 0.6. Probability the majority of 5 samples is correct? (3 decimals)", answer: 0.683, tol: 0.002, explain: "Σ_{k=3}^{5} C(5,k) 0.6^k 0.4^(5−k) = 0.6826.", py: "from scipy.stats import binom\nanswer = float(binom.sf(2, 5, 0.6))", packages: ["scipy"] });
-Q({ id: "llm-icl-2", d: 2, secs: 60, prompt: "Same setup with per-sample accuracy 0.4. Majority-of-5 accuracy? (3 decimals)", answer: 0.317, tol: 0.002, explain: "Voting amplifies whichever side is more likely: below 0.5 it gets worse.", py: "from scipy.stats import binom\nanswer = float(binom.sf(2, 5, 0.4))", packages: ["scipy"] });
+Q({ id: "llm-icl-2", d: 2, secs: 60, prompt: "Each sampled answer is independently right with probability 0.4. What is the probability that the majority of 5 samples is right? (3 decimals)", answer: 0.317, tol: 0.002, explain: "Voting amplifies whichever side is more likely: below 0.5 it gets worse.", py: "from scipy.stats import binom\nanswer = float(binom.sf(2, 5, 0.4))", packages: ["scipy"] });
 Q({ id: "llm-icl-3", d: 1, secs: 30, prompt: "A prompt carries 8 examples of 150 tokens each. Extra input tokens per call?", answer: 1200, tol: 0.5, explain: "8 × 150.", py: "answer = 8*150" });
-Q({ id: "llm-icl-4", d: 1, secs: 30, prompt: "Chain-of-thought prompting gives the largest gains on…", options: ["single-fact lookups", "multi-step maths and logic problems", "sentiment of short reviews", "spelling correction"], answer: 1, explain: "Benefits concentrate on tasks that need several dependent steps.", py: "answer = 1" });
+Q({ id: "llm-icl-4", d: 1, secs: 30, prompt: "Chain-of-thought prompting gives the largest gains on…", options: ["looking up a single fact, such as a capital city", "maths and logic problems with several steps", "deciding if a short review is positive", "translating a short sentence word by word"], answer: 1, why: ["There are no steps to write down.", null, "One look is enough, and models do this well without steps.", "The gain here is small."], explain: "Benefits concentrate on tasks that need several dependent steps.", py: "answer = 1" });
 C("llm-icl-c1", "Self-consistency", "Sample several CoT paths at T > 0; majority-vote the final answer.");
 
 L("llm-hallucination", GD, "Hallucination and calibration", "Why LLMs produce fluent falsehoods, the types of hallucination, and how to reduce and measure them.", {
@@ -265,7 +265,7 @@ I'd run all three models with the prompts I'd actually ship, score deterministic
   sources: [S.mmlu, S.gpt3],
 });
 Q({ id: "llm-bench-1", d: 2, secs: 60, prompt: "10 samples per problem, 3 pass. Unbiased pass@5 = 1 − C(7,5)/C(10,5)? (3 decimals)", answer: 0.917, tol: 0.002, explain: "1 − 21/252 = 0.917.", py: "import math\nn, c, k = 10, 3, 5\nanswer = 1 - math.comb(n-c, k)/math.comb(n, k)" });
-Q({ id: "llm-bench-2", d: 1, secs: 20, prompt: "Same: pass@1?", answer: 0.3, tol: 0.002, explain: "c/n.", py: "import math\nanswer = 1 - math.comb(7,1)/math.comb(10,1)" });
+Q({ id: "llm-bench-2", d: 1, secs: 20, prompt: "A model gives 10 samples for a problem and 3 pass. What is the unbiased estimate of pass@1?", answer: 0.3, tol: 0.002, explain: "c/n.", py: "import math\nanswer = 1 - math.comb(7,1)/math.comb(10,1)" });
 Q({ id: "llm-bench-3", d: 2, secs: 45, prompt: "A 500-question benchmark at 70% accuracy. Standard error in percentage points? (2 decimals)", answer: 2.05, tol: 0.01, explain: "√(0.7 × 0.3/500) = 0.0205.", py: "answer = 100*(0.7*0.3/500)**0.5" });
 Q({ id: "llm-bench-4", d: 1, secs: 20, prompt: "Expected accuracy of random guessing on a 4-option multiple-choice benchmark?", answer: 0.25, tol: 0.002, explain: "1/4.", py: "answer = 1/4" });
 C("llm-bench-c1", "pass@k", "1 − C(n − c, k)/C(n, k) from n samples with c correct.");

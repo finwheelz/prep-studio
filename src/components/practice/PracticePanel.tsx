@@ -1,5 +1,6 @@
 "use client";
 
+import { wordsForFigs } from "@/lib/fig";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { QUIZ, topicById } from "@/data/syllabus";
@@ -80,8 +81,8 @@ export function PracticePanel() {
                   {e.timeout && <span className="text-warn">timed out</span>}
                   <span className="ml-auto">{e.from === "oa" ? "mock" : "quiz"}</span>
                 </div>
-                <div className="mt-1 text-fg line-clamp-2">{q?.prompt ?? e.item}</div>
-                <div className="mt-0.5 text-muted">You: <span className="num">{e.given || "blank"}</span>{q && <> · Answer: <span className="num text-fg">{q.options ? q.options[q.answer] : q.answer}</span></>}</div>
+                <div className="mt-1 text-fg line-clamp-2">{q ? wordsForFigs(q.prompt) : e.item}</div>
+                <div className="mt-0.5 text-muted">You: <span className="num">{e.given ? wordsForFigs(e.given) : "blank"}</span>{q && <> · Answer: <span className="num text-fg">{q.options ? wordsForFigs(q.options[q.answer]) : q.answer}</span></>}</div>
               </div>
             );
           })}

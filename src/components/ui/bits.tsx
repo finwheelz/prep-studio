@@ -3,8 +3,7 @@
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import { Check, Circle, CircleDot } from "lucide-react";
 import type { ReactNode } from "react";
-import type { AttemptStatus, Difficulty, Source } from "@/lib/types";
-import { companyById } from "@/data/taxonomy";
+import type { AttemptStatus, Difficulty } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export const ICON = { strokeWidth: 1.5, size: 14 } as const;
@@ -29,18 +28,6 @@ export function Tag({ children, className, title }: { children: ReactNode; class
     <span title={title} className={cn("inline-flex items-center h-5 px-1.5 rounded-sm border border-line bg-inset text-2xs text-muted whitespace-nowrap", className)}>
       {children}
     </span>
-  );
-}
-
-/** "Reported: Company" only when a student reported the question; otherwise "Practice". */
-export function SourceTag({ source, withRound = false }: { source: Source; withRound?: boolean }) {
-  if (source.kind === "practice") return <Tag title="Written for this bank, modelled on reported question patterns">Practice</Tag>;
-  const c = companyById(source.companyId);
-  return (
-    <Tag className="border-line-strong text-fg" title={`Reported in the Placement Chronicles${source.round ? `: ${source.round}` : ""}`}>
-      Reported · {c?.name ?? source.companyId}
-      {withRound && source.round ? <span className="text-muted ml-1">({source.round})</span> : null}
-    </Tag>
   );
 }
 

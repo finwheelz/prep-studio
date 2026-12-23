@@ -6,11 +6,11 @@ import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import type { Difficulty } from "@/lib/types";
 import { PROBLEMS, KIND_LABEL } from "@/data/problems";
-import { CATEGORIES, COMPANIES, PILLARS, TRACKS, categoryById, companyById, pillarById } from "@/data/taxonomy";
+import { CATEGORIES, PILLARS, TRACKS, categoryById, pillarById } from "@/data/taxonomy";
 import { useStore } from "@/lib/store";
 import { useHydrated } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
-import { DifficultyBadge, Empty, ICON, SourceTag, StatusDot } from "@/components/ui/bits";
+import { DifficultyBadge, Empty, ICON, StatusDot } from "@/components/ui/bits";
 
 const DIFFS: Difficulty[] = ["Easy", "Medium", "Hard"];
 const STATUS = [
@@ -37,7 +37,6 @@ export function ProblemList() {
   const f = {
     pillar: params.get("pillar"),
     track: params.get("track"),
-    company: params.get("company"),
     category: params.get("category"),
     difficulty: params.get("difficulty"),
     status: params.get("status"),
@@ -56,12 +55,11 @@ export function ProblemList() {
     () =>
       PROBLEMS.filter((p) => {
         if (f.q) {
-          const hay = `${p.title} ${categoryById(p.category)?.label ?? ""} ${KIND_LABEL[p.kind]} ${p.source.kind === "reported" ? companyById(p.source.companyId)?.name ?? "" : ""}`.toLowerCase();
+          const hay = `${p.title} ${categoryById(p.category)?.label ?? ""} ${KIND_LABEL[p.kind]}`.toLowerCase();
           if (!f.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
         }
         if (f.pillar && p.pillar !== f.pillar) return false;
         if (f.track && !p.tracks.includes(f.track as never)) return false;
-        if (f.company && !(p.source.kind === "reported" && p.source.companyId === f.company)) return false;
         if (f.category && p.category !== f.category) return false;
         if (f.difficulty && p.difficulty !== f.difficulty) return false;
         if (f.status && hydrated) {
@@ -71,11 +69,10 @@ export function ProblemList() {
         return true;
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [f.pillar, f.track, f.company, f.category, f.difficulty, f.status, f.q, attempts, hydrated],
+    [f.pillar, f.track, f.category, f.difficulty, f.status, f.q, attempts, hydrated],
   );
 
   const pillar = f.pillar ? pillarById(f.pillar) : null;
-  const company = f.company ? companyById(f.company) : null;
   const cats = CATEGORIES.filter((c) => !f.pillar || c.pillar === f.pillar);
   const solved = hydrated ? rows.filter((p) => attempts[p.id]?.status === "solved").length : 0;
   const anyFilter = Object.values(f).some(Boolean);
@@ -84,32 +81,15 @@ export function ProblemList() {
     <div className="max-w-[1200px] mx-auto p-4 space-y-3">
       <header className="flex flex-wrap items-end gap-x-4 gap-y-1">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">{pillar?.label ?? company?.name ?? "All problems"}</h1>
+          <h1 className="text-xl font-semibold tracking-tight">{pillar?.label ?? "All problems"}</h1>
           <p className="text-xs text-muted mt-0.5">
-            {pillar ? `${pillar.blurb} Workspace: ${pillar.modality.toLowerCase()}.` : company ? `${company.roles.join(", ")} · questions students reported from this company` : "Every problem across the three practice pillars."}
+            {pillar ? `${pillar.blurb} Workspace: ${pillar.modality.toLowerCase()}.` : "Every problem across the three practice pillars."}
           </p>
         </div>
         <div className="ml-auto text-xs text-muted num">
           {solved}/{rows.length} solved
         </div>
       </header>
-
-      {company && (
-        <div className="pane grid md:grid-cols-[1fr_1fr_auto] text-xs">
-          <div className="p-3 border-b md:border-b-0 md:border-r border-line">
-            <div className="label mb-1">Process ({company.cycle})</div>
-            <ol className="space-y-0.5">{company.process.map((s, i) => <li key={i}><span className="num text-faint mr-1.5">{i + 1}</span>{s}</li>)}</ol>
-          </div>
-          <div className="p-3 border-b md:border-b-0 md:border-r border-line">
-            <div className="label mb-1">What was tested</div>
-            <ul className="space-y-0.5">{company.tested.map((s) => <li key={s}>{s}</li>)}</ul>
-          </div>
-          <div className="p-3">
-            <div className="label mb-1">CGPA cut-off</div>
-            <div className="num text-lg">{company.cgpaCut ?? "None"}</div>
-          </div>
-        </div>
-      )}
 
       <div className="pane p-2.5 space-y-2">
         <label className="flex items-center gap-2 h-8 rounded border border-line bg-bg px-2 focus-within:border-line-strong">
@@ -121,7 +101,7 @@ export function ProblemList() {
               setQuery(e.target.value);
               set("q", e.target.value.trim() || null);
             }}
-            placeholder="Search by title, topic, language or company…"
+            placeholder="Search by title, topic or language…"
             aria-label="Search problems"
             className="flex-1 min-w-0 bg-transparent text-sm outline-none placeholder:text-faint"
           />
@@ -160,12 +140,6 @@ export function ProblemList() {
             <Pill key={c.id} active={f.category === c.id} onClick={() => set("category", c.id)}>{c.label}</Pill>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="label w-16" title="Only companies with a question reported in the Placement Chronicles">Reported</span>
-          {COMPANIES.filter((c) => PROBLEMS.some((p) => p.source.kind === "reported" && p.source.companyId === c.id)).map((c) => (
-            <Pill key={c.id} active={f.company === c.id} onClick={() => set("company", c.id)}>{c.name}</Pill>
-          ))}
-        </div>
       </div>
 
       <div className="pane overflow-x-auto">
@@ -180,7 +154,6 @@ export function ProblemList() {
                 <th>Type</th>
                 <th>Topic</th>
                 <th>Difficulty</th>
-                <th>Source</th>
                 <th className="text-right">Target</th>
                 <th className="text-right" title="Your passing submissions / all your graded submissions">Your pass rate</th>
               </tr>
@@ -197,7 +170,6 @@ export function ProblemList() {
                     <td className="text-muted">{KIND_LABEL[p.kind]}</td>
                     <td className="text-muted">{categoryById(p.category)?.label}</td>
                     <td><DifficultyBadge d={p.difficulty} /></td>
-                    <td><SourceTag source={p.source} /></td>
                     <td className="num text-right text-muted">{p.targetMin}m</td>
                     <td className="num text-right">{a?.submits ? <>{Math.round((a.passes / a.submits) * 100)}% <span className="text-faint">({a.passes}/{a.submits})</span></> : <span className="text-faint">—</span>}</td>
                   </tr>

@@ -1,0 +1,318 @@
+{
+ "rows_raw": 1044848,
+ "lapsed": {
+  "2010-12-01": {
+   "n": 1373,
+   "back": 0.14493809176984704
+  },
+  "2011-03-01": {
+   "n": 2580,
+   "back": 0.23992248062015503
+  },
+  "2011-06-01": {
+   "n": 2367,
+   "back": 0.20278833967046894
+  },
+  "2011-09-01": {
+   "n": 2405,
+   "back": 0.34760914760914763
+  }
+ },
+ "n": 8725,
+ "customers": 4091,
+ "on_several_dates": 0.7291615741872403,
+ "back_in_30_days": 0.1033810888252149,
+ "segments": [
+  {
+   "recency": "3-6 months",
+   "loyal": "1 order",
+   "n": 1169,
+   "back": 0.1360136869118905,
+   "spend": 423.4972830188679,
+   "breakeven_lift": 0.01166969605807094,
+   "used_by_natural_at_5pts": 0.7312025753046677,
+   "cost_per_extra_at_5pts": 47.202737382378096,
+   "profit_per_100_at_3pts": 292.183052710751,
+   "profit_per_100_at_5pts": 610.9808791258454
+  },
+  {
+   "recency": "3-6 months",
+   "loyal": "2-4 orders",
+   "n": 1822,
+   "back": 0.31119648737650935,
+   "spend": 451.01219576719575,
+   "breakeven_lift": 0.02119637013712945,
+   "used_by_natural_at_5pts": 0.8615711897887859,
+   "cost_per_extra_at_5pts": 82.23929747530187,
+   "profit_per_100_at_3pts": 150.01814754412555,
+   "profit_per_100_at_5pts": 490.82790415788236
+  },
+  {
+   "recency": "3-6 months",
+   "loyal": "5+ orders",
+   "n": 816,
+   "back": 0.5441176470588235,
+   "spend": 687.0412184684684,
+   "breakeven_lift": 0.02243507014688693,
+   "used_by_natural_at_5pts": 0.9158415841584158,
+   "cost_per_extra_at_5pts": 128.8235294117647,
+   "profit_per_100_at_3pts": 200.33181510333858,
+   "profit_per_100_at_5pts": 729.9647898781135
+  },
+  {
+   "recency": "6-9 months",
+   "loyal": "1 order",
+   "n": 1158,
+   "back": 0.10276338514680483,
+   "spend": 360.77112605042015,
+   "breakeven_lift": 0.011374071003641444,
+   "used_by_natural_at_5pts": 0.672696438665913,
+   "cost_per_extra_at_5pts": 40.552677029360964,
+   "profit_per_100_at_3pts": 250.1619661136993,
+   "profit_per_100_at_5pts": 518.7788669540355
+  },
+  {
+   "recency": "6-9 months",
+   "loyal": "2-4 orders",
+   "n": 1218,
+   "back": 0.23399014778325122,
+   "spend": 450.4518596491228,
+   "breakeven_lift": 0.016687560610115948,
+   "used_by_natural_at_5pts": 0.8239375542064181,
+   "cost_per_extra_at_5pts": 66.79802955665023,
+   "profit_per_100_at_3pts": 226.55208379569612,
+   "profit_per_100_at_5pts": 566.9135715149945
+  },
+  {
+   "recency": "6-9 months",
+   "loyal": "5+ orders",
+   "n": 298,
+   "back": 0.3389261744966443,
+   "spend": 594.9776237623763,
+   "breakeven_lift": 0.017058835219239572,
+   "used_by_natural_at_5pts": 0.8714408973252804,
+   "cost_per_extra_at_5pts": 87.78523489932887,
+   "profit_per_100_at_3pts": 295.0469740182072,
+   "profit_per_100_at_5pts": 751.0290730281083
+  },
+  {
+   "recency": "9-12 months",
+   "loyal": "1 order",
+   "n": 1235,
+   "back": 0.1522267206477733,
+   "spend": 421.6669680851065,
+   "breakeven_lift": 0.012745371868498055,
+   "used_by_natural_at_5pts": 0.7527527527527527,
+   "cost_per_extra_at_5pts": 50.445344129554655,
+   "profit_per_100_at_3pts": 273.77364105435447,
+   "profit_per_100_at_5pts": 591.1072155224397
+  },
+  {
+   "recency": "9-12 months",
+   "loyal": "2-4 orders",
+   "n": 862,
+   "back": 0.2633410672853828,
+   "spend": 457.05402643171806,
+   "breakeven_lift": 0.018130896144703753,
+   "used_by_natural_at_5pts": 0.8404294705664569,
+   "cost_per_extra_at_5pts": 72.66821345707656,
+   "profit_per_100_at_3pts": 205.12376443267888,
+   "profit_per_100_at_5pts": 550.7669855780533
+  },
+  {
+   "recency": "9-12 months",
+   "loyal": "5+ orders",
+   "n": 147,
+   "back": 0.29931972789115646,
+   "spend": 538.5532954545456,
+   "breakeven_lift": 0.017005037791743397,
+   "used_by_natural_at_5pts": 0.8568646543330087,
+   "cost_per_extra_at_5pts": 79.86394557823128,
+   "profit_per_100_at_3pts": 266.94422665429823,
+   "profit_per_100_at_5pts": 677.786863017935
+  }
+ ],
+ "overall": {
+  "n": 8725,
+  "back": 0.24458452722063037,
+  "spend": 497.59084044048734,
+  "breakeven_lift": 0.01558348691999919,
+  "used_by_natural_at_5pts": 0.8302694290438672,
+  "cost_per_extra_at_5pts": 68.91690544412607,
+  "profit_per_100_at_3pts": 272.52448130795443,
+  "profit_per_100_at_5pts": 650.5971536603444
+ },
+ "at_median": {
+  "spend": 345.78999999999996,
+  "breakeven_lift": 0.022957739270288224
+ },
+ "by_loyal": {
+  "1 order": {
+   "n": 3562,
+   "back": 0.1308253790005615,
+   "spend": 405.7451931330472,
+   "breakeven_lift": 0.01187312290882777,
+   "used_by_natural_at_5pts": 0.7234901412824095,
+   "cost_per_extra_at_5pts": 46.165075800112305,
+   "profit_per_100_at_3pts": 276.06885275909514,
+   "profit_per_100_at_5pts": 580.665007265533
+  },
+  "2-4 orders": {
+   "n": 3902,
+   "back": 0.27652485904664276,
+   "spend": 452.7460518999073,
+   "breakeven_lift": 0.0190840369885547,
+   "used_by_natural_at_5pts": 0.8468723020171102,
+   "cost_per_extra_at_5pts": 75.30497180932855,
+   "profit_per_100_at_3pts": 186.77040323324601,
+   "profit_per_100_at_5pts": 528.9672447531719
+  },
+  "5+ orders": {
+   "n": 1261,
+   "back": 0.46708961141950833,
+   "spend": 661.655755517827,
+   "breakeven_lift": 0.02030491387763121,
+   "used_by_natural_at_5pts": 0.9033049612759757,
+   "cost_per_extra_at_5pts": 113.41792228390166,
+   "profit_per_100_at_3pts": 246.89729520188396,
+   "profit_per_100_at_5pts": 756.2218996161455
+  }
+ },
+ "by_recency": {
+  "3-6 months": {
+   "n": 3807,
+   "back": 0.3073286052009456,
+   "spend": 532.178194017094,
+   "breakeven_lift": 0.017613563113327686,
+   "used_by_natural_at_5pts": 0.8600727753886868,
+   "cost_per_extra_at_5pts": 81.46572104018911,
+   "profit_per_100_at_3pts": 251.28522761956714,
+   "profit_per_100_at_5pts": 657.0277828332426
+  },
+  "6-9 months": {
+   "n": 2674,
+   "back": 0.1888556469708302,
+   "spend": 455.737805940594,
+   "breakeven_lift": 0.013863169408199823,
+   "used_by_natural_at_5pts": 0.7906685454830124,
+   "cost_per_extra_at_5pts": 57.771129394166046,
+   "profit_per_100_at_3pts": 278.0297201578826,
+   "profit_per_100_at_5pts": 622.6199649103579
+  },
+  "9-12 months": {
+   "n": 2244,
+   "back": 0.20454545454545456,
+   "spend": 445.9379215686273,
+   "breakeven_lift": 0.015117754988484382,
+   "used_by_natural_at_5pts": 0.8035714285714285,
+   "cost_per_extra_at_5pts": 60.909090909090914,
+   "profit_per_100_at_3pts": 250.58005133689818,
+   "profit_per_100_at_5pts": 587.3303885918001
+  }
+ },
+ "stable": {
+  "1 order": [
+   0.0754017305315204,
+   0.14246323529411764,
+   0.08690614136732329,
+   0.21820448877805487
+  ],
+  "2-4 orders": [
+   0.21951219512195122,
+   0.2686817800167926,
+   0.23297491039426524,
+   0.35448776065276516
+  ],
+  "5+ orders": [
+   0.4166666666666667,
+   0.47840531561461797,
+   0.37371134020618557,
+   0.54
+  ]
+ },
+ "sensitivity": {
+  "margin 30%, voucher 5": {
+   "1 order": 0.009887694612572707,
+   "2-4 orders": 0.014390531930528177,
+   "5+ orders": 0.014653726221157098
+  },
+  "margin 30%, voucher 10": {
+   "1 order": 0.016185071647808677,
+   "2-4 orders": 0.025950958295733628,
+   "5+ orders": 0.027432285992157697
+  },
+  "margin 30%, voucher 15": {
+   "1 order": 0.023072513065903907,
+   "2-4 orders": 0.038468184966464154,
+   "5+ orders": 0.04090723746473899
+  },
+  "margin 40%, voucher 5": {
+   "1 order": 0.007337196456285289,
+   "2-4 orders": 0.010690750587703397,
+   "5+ orders": 0.01091975243613039
+  },
+  "margin 40%, voucher 10": {
+   "1 order": 0.01187312290882777,
+   "2-4 orders": 0.0190840369885547,
+   "5+ orders": 0.02030491387763121
+  },
+  "margin 40%, voucher 15": {
+   "1 order": 0.016716991361505444,
+   "2-4 orders": 0.027982643449792417,
+   "5+ orders": 0.03006598955842774
+  },
+  "margin 50%, voucher 5": {
+   "1 order": 0.005832676757818745,
+   "2-4 orders": 0.00850430754675063,
+   "5+ orders": 0.00870228808105716
+  },
+  "margin 50%, voucher 10": {
+   "1 order": 0.009375379510597975,
+   "2-4 orders": 0.015090830181492532,
+   "5+ orders": 0.0161173528632096
+  },
+  "margin 50%, voucher 15": {
+   "1 order": 0.013106651688483585,
+   "2-4 orders": 0.021988959399200297,
+   "5+ orders": 0.023767199477629952
+  }
+ },
+ "shows": {
+  "one round": 0.068,
+  "four rounds": 0.034
+ },
+ "needed_for_breakeven": 12179,
+ "today": {
+  "2-4 orders": 623,
+  "5+ orders": 377,
+  "1 order": 376
+ },
+ "test": {
+  "1 order": {
+   "3 points": 2167,
+   "5 points": 822,
+   "8 points": 344,
+   "10 points": 229
+  },
+  "2-4 orders": {
+   "3 points": 3595,
+   "5 points": 1318,
+   "8 points": 527,
+   "10 points": 341
+  },
+  "5+ orders": {
+   "3 points": 4347,
+   "5 points": 1564,
+   "8 points": 609,
+   "10 points": 388
+  },
+  "everyone": {
+   "3 points": 3345,
+   "5 points": 1232,
+   "8 points": 495,
+   "10 points": 322
+  }
+ },
+ "cost_if_no_effect_september": 5752.707626672213,
+ "cost_if_no_effect": 4663.581131954242
+}

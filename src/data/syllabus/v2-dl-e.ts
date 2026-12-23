@@ -65,7 +65,7 @@ Compared with a CNN it has almost no built-in assumptions about images, so atten
 });
 Q({ id: "dl-vit-1", d: 1, secs: 30, prompt: "224×224 image with 16×16 patches. Number of patch tokens?", answer: 196, tol: 0.5, explain: "(224/16)² = 14² = 196.", py: "answer = (224//16)**2" });
 Q({ id: "dl-vit-2", d: 2, secs: 45, prompt: "Patch-embedding parameters for 16×16 RGB patches projected to d = 768, with bias?", answer: 590592, tol: 0.5, explain: "16·16·3·768 + 768 = 590,592.", py: "answer = 16*16*3*768 + 768" });
-Q({ id: "dl-vit-3", d: 2, secs: 60, prompt: "Going from 224 to 384 resolution at patch size 16, by what factor does the attention score count grow? (2 decimals)", answer: 8.64, tol: 0.01, explain: "Patches 196 → 576; (576/196)² = 8.64.", py: "a = (224//16)**2; b = (384//16)**2\nanswer = (b/a)**2" });
+Q({ id: "dl-vit-3", d: 2, secs: 60, prompt: "A vision transformer with 16-pixel patches goes from 224 × 224 to 384 × 384 images. Counting patch tokens only (no class token), by what factor does the number of attention scores grow? (2 decimals)", answer: 8.64, tol: 0.01, explain: "Patches 196 → 576; (576/196)² = 8.64.", py: "a = (224//16)**2; b = (384//16)**2\nanswer = (b/a)**2" });
 Q({ id: "dl-vit-4", d: 1, secs: 30, prompt: "Trained only on a mid-sized dataset from scratch, a ViT typically…", options: ["beats a comparable ResNet easily", "underperforms a comparable CNN", "performs identically", "cannot be trained"], answer: 1, explain: "Weak inductive bias needs more data or pretraining.", py: "answer = 1" });
 C("dl-vit-c1", "ViT tokens", "N = (H/P)(W/P) patches + [CLS]; patch embedding = stride-P conv.");
 
@@ -201,7 +201,7 @@ Because the tumour is a tiny fraction of the pixels, I'd train with cross-entrop
   sources: [D.unet, D.d2l],
 });
 Q({ id: "dl-seg-1", d: 1, secs: 30, prompt: "TP = 80, FP = 20, FN = 20 pixels. Dice coefficient?", answer: 0.8, tol: 0.002, explain: "2·80/(160 + 20 + 20) = 0.8.", py: "tp, fp, fn = 80, 20, 20\nanswer = 2*tp/(2*tp+fp+fn)" });
-Q({ id: "dl-seg-2", d: 1, secs: 30, prompt: "Same counts. IoU? (3 decimals)", answer: 0.667, tol: 0.002, explain: "80/120.", py: "tp, fp, fn = 80, 20, 20\nanswer = tp/(tp+fp+fn)" });
+Q({ id: "dl-seg-2", d: 1, secs: 30, prompt: "TP = 80, FP = 20, FN = 20 pixels. IoU? (3 decimals)", answer: 0.667, tol: 0.002, explain: "80/120.", py: "tp, fp, fn = 80, 20, 20\nanswer = tp/(tp+fp+fn)" });
 Q({ id: "dl-seg-3", d: 2, secs: 45, prompt: "A model has IoU 0.5 on a class. Its Dice score? (3 decimals)", answer: 0.667, tol: 0.002, explain: "Dice = 2·IoU/(1 + IoU) = 1/1.5.", py: "i = 0.5\nanswer = 2*i/(1+i)" });
 Q({ id: "dl-seg-4", d: 2, secs: 45, prompt: "10,000-pixel image, 100 tumour pixels, model predicts all background. Pixel accuracy?", answer: 0.99, tol: 0.002, explain: "9,900/10,000 correct, yet tumour Dice/IoU = 0.", py: "answer = (10000-100)/10000" });
 C("dl-seg-c1", "Dice vs IoU", "Dice = 2TP/(2TP + FP + FN) = 2·IoU/(1 + IoU).");
@@ -266,8 +266,8 @@ Adversarial examples are inputs changed by an imperceptible amount that flip the
 });
 Q({ id: "dl-adv-1", d: 1, secs: 30, prompt: "FGSM with ε = 0.1 on x = (0.5, 0.5) when the loss gradient has signs (+, −). First component of x′?", answer: 0.6, tol: 0.002, explain: "0.5 + 0.1·(+1) = 0.6 (second becomes 0.4).", py: "import numpy as np\nx = np.array([.5,.5]); g = np.array([2.0,-3.0])\nanswer = float((x + 0.1*np.sign(g))[0])", packages: ["numpy"] });
 Q({ id: "dl-adv-2", d: 2, secs: 60, prompt: "Linear score wᵀx with 1,000 inputs, each |w_i| = 0.01. Perturbation δ = 0.01·sign(w). Change in score?", answer: 0.1, tol: 0.002, explain: "ε‖w‖₁ = 0.01 × 1000 × 0.01 = 0.1.", py: "import numpy as np\nw = np.full(1000, 0.01)*np.where(np.arange(1000)%2, 1, -1)\nanswer = float(w @ (0.01*np.sign(w)))", packages: ["numpy"] });
-Q({ id: "dl-adv-3", d: 2, secs: 60, prompt: "Same per-input change (0.01, aligned) but 150,000 inputs with |w_i| = 0.01. Change in score?", answer: 15, tol: 0.02, explain: "0.01 × 150,000 × 0.01 = 15: dimension amplifies tiny perturbations.", py: "answer = 0.01*150000*0.01" });
-Q({ id: "dl-adv-4", d: 1, secs: 30, prompt: "Grad-CAM weights each feature map of the last conv layer by…", options: ["its mean activation", "the average gradient of the class score w.r.t. that map", "a random value", "the input pixel gradient"], answer: 1, explain: "α_k = spatial mean of ∂y^c/∂A^k.", py: "answer = 1" });
+Q({ id: "dl-adv-3", d: 2, secs: 60, prompt: "A linear score wᵀx has 150,000 inputs, each with |w_i| = 0.01. Every input changes by 0.01 in the direction of sign(w_i). How much does the score change?", answer: 15, tol: 0.02, explain: "0.01 × 150,000 × 0.01 = 15: dimension amplifies tiny perturbations.", py: "answer = 0.01*150000*0.01" });
+Q({ id: "dl-adv-4", d: 1, secs: 30, prompt: "Grad-CAM weights each feature map of the last conv layer by…", options: ["the average activation of the map over all its positions", "the average gradient of the class score with respect to the map", "the largest gradient of the loss with respect to the input pixels", "the weight of the map in the last fully connected layer"], answer: 1, why: ["This says how active a map is, but not for which class.", null, "This is a saliency map on the input.", "This is CAM, which needs a special last layer."], explain: "α_k = spatial mean of ∂y^c/∂A^k.", py: "answer = 1" });
 C("dl-adv-c1", "FGSM", "x′ = x + ε·sign(∇ₓL); linear score shifts by ε‖w‖₁.");
 
 L("dl-cv-practice", CV, "Computer vision practice", "Five interview scenarios on ViTs, detection, segmentation and robustness.", {

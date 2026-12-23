@@ -77,10 +77,27 @@ import "./v2-sd-b";
 import "./v2-sd-c";
 // Aptitude batch 3: CAT, GMAT Focus and placement-OA coverage (Dec 2026).
 import "./p3-apti";
+// Skills-first question bank (Dec 2026): lessons here, questions from content/*.mts through bank.json.
+import "./b1-business";
+import "./b2-gaps";
+import "./b3-verbal";
+import "./b4-guess";
+import "./b5-finance";
+import "./b6-data";
+import "./b7-more";
+import "./bank-items";
 import type { TrackKey } from "@/lib/types";
-import { CARDS, QUIZ, TOPICS } from "./build";
+import { proofOf } from "@/lib/verified";
+import { CARDS, QUIZ as BUILT, TOPICS } from "./build";
+import walks from "../walks.json";
 
-export { CARDS, QUIZ, TOPICS };
+/** Logic questions get a worked solution derived from their clues (scripts/walks). */
+const WALKS = walks as Record<string, string>;
+const ALL_QUIZ = BUILT.map((q) => (WALKS[q.id] ? { ...q, explain: WALKS[q.id] } : q));
+
+/** Only questions with a current proof reach the site. ALL_QUIZ also holds the quarantined ones, for the scripts. */
+export const QUIZ = ALL_QUIZ.filter((q) => proofOf(q));
+export { ALL_QUIZ, CARDS, TOPICS };
 
 export const TRACK_META: { id: TrackKey; label: string; blurb: string; v2?: boolean }[] = [
   { id: "python", label: "Python", blurb: "Core Python, pandas, numpy, plotting and the libraries non-core coding rounds use", v2: true },

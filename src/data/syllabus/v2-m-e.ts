@@ -71,8 +71,8 @@ Drop the 40 and the mean falls to 4.67 while the median moves only to 4. That is
 });
 const ORD = "import numpy as np\nx=np.array([2,3,3,5,7,8,40.])\n";
 Q({ id: "m-des-1", d: 1, secs: 30, prompt: "Orders: 2, 3, 3, 5, 7, 8, 40. Mean? (2 decimals)", answer: 9.71, tol: 0.01, explain: "68/7.", py: ORD + "answer = float(x.mean())", packages: NP });
-Q({ id: "m-des-2", d: 1, secs: 30, prompt: "Same data. Median?", answer: 5, tol: 0.01, explain: "4th of 7 sorted values.", py: ORD + "answer = float(np.median(x))", packages: NP });
-Q({ id: "m-des-3", d: 2, secs: 45, prompt: "Same data. IQR using linear interpolation (numpy default)?", answer: 4.5, tol: 0.01, explain: "Q1 = 3, Q3 = 7.5.", py: ORD + "q1,q3=np.percentile(x,[25,75])\nanswer = float(q3-q1)", packages: NP });
+Q({ id: "m-des-2", d: 1, secs: 30, prompt: "Orders: 2, 3, 3, 5, 7, 8, 40. Median?", answer: 5, tol: 0.01, explain: "4th of 7 sorted values.", py: ORD + "answer = float(np.median(x))", packages: NP });
+Q({ id: "m-des-3", d: 2, secs: 45, prompt: "Orders: 2, 3, 3, 5, 7, 8, 40. IQR using linear interpolation (numpy default)?", answer: 4.5, tol: 0.01, explain: "Q1 = 3, Q3 = 7.5.", py: ORD + "q1,q3=np.percentile(x,[25,75])\nanswer = float(q3-q1)", packages: NP });
 Q({ id: "m-des-4", d: 2, secs: 45, prompt: "Data 2, 4, 4, 4, 5, 5, 7, 9. Sample variance (divide by n − 1)? (2 decimals)", answer: 4.57, tol: 0.01, explain: "Sum of squares 32; 32/7.", py: "import numpy as np\nanswer = float(np.var([2,4,4,4,5,5,7,9],ddof=1))", packages: NP });
 Q({ id: "m-des-5", d: 1, secs: 30, prompt: "A distribution has mean 9.7 and median 5. It is most likely:", options: ["Symmetric", "Right-skewed", "Left-skewed", "Uniform"], answer: 1, explain: "A long right tail pulls the mean above the median.", py: ORD + "answer = 1 if x.mean()>np.median(x) else 2", packages: NP });
 C("m-des-c1", "ddof defaults", "numpy var/std: ddof=0; pandas: ddof=1.");
@@ -540,7 +540,7 @@ Expected for (A, converted): $100 \\times 75/200 = 37.5$. $\\chi^2 = 4.8$, df 1,
   sources: [MS.scipy, SRM],
 });
 Q({ id: "m-chi-1", d: 2, secs: 60, prompt: "60 die rolls give counts 5, 8, 9, 8, 10, 20. Chi-square goodness-of-fit statistic against a fair die?", answer: 13.4, tol: 0.01, explain: "Σ(O − 10)²/10 = 134/10.", py: "from scipy import stats\nanswer = float(stats.chisquare([5,8,9,8,10,20]).statistic)", packages: SP });
-Q({ id: "m-chi-2", d: 2, secs: 45, prompt: "Same die data. p-value? (3 decimals)", answer: 0.02, tol: 0.002, explain: "χ² = 13.4 on 5 df: p = 0.0199.", py: "from scipy import stats\nanswer = float(stats.chisquare([5,8,9,8,10,20]).pvalue)", packages: SP });
+Q({ id: "m-chi-2", d: 2, secs: 45, prompt: "60 die rolls give counts 5, 8, 9, 8, 10, 20. What is the p-value of the chi-square test against a fair die? (3 decimals)", answer: 0.02, tol: 0.002, explain: "χ² = 13.4 on 5 df: p = 0.0199.", py: "from scipy import stats\nanswer = float(stats.chisquare([5,8,9,8,10,20]).pvalue)", packages: SP });
 Q({ id: "m-chi-3", d: 2, secs: 60, prompt: "Table A: 30 converted, 70 not; B: 45 converted, 55 not. Chi-square statistic without continuity correction?", answer: 4.8, tol: 0.01, explain: "Expected 37.5/62.5 per row; Σ(O − E)²/E = 4.8.", py: "from scipy import stats\nanswer = float(stats.chi2_contingency([[30,70],[45,55]],correction=False)[0])", packages: SP });
 Q({ id: "m-chi-4", d: 1, secs: 30, prompt: "Degrees of freedom for a chi-square test of independence on a 3 × 4 table?", answer: 6, tol: 0.5, explain: "(3 − 1)(4 − 1).", py: "import numpy as np\nfrom scipy import stats\nanswer = int(stats.chi2_contingency(np.arange(1,13).reshape(3,4)+10)[2])", packages: SP });
 Q({ id: "m-chi-5", d: 2, secs: 45, prompt: "A 50/50 A/B test has 10,200 and 9,800 users. SRM chi-square p-value? (4 decimals)", answer: 0.0047, tol: 0.0002, explain: "χ² = 8 on 1 df.", py: "from scipy import stats\nanswer = float(stats.chisquare([10200,9800]).pvalue)", packages: SP });

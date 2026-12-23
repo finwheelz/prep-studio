@@ -45,7 +45,6 @@ P4 runs before the pandas and scikit-learn batches so ML theory is not the last 
 
 ## Open
 
-- Re-attach the BITS Placement Chronicles and confirm the academic year (the README says AY 2025-26). Until then, sources read "Practice", not "Reported".
 
 ## Batch 12 (Dec 10 2026): Aptitude for OAs, CAT and GMAT
 

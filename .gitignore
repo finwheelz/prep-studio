@@ -4,3 +4,4 @@ public/pyodide
 next-env.d.ts
 out
 *.tsbuildinfo
+scripts/walks/in.json

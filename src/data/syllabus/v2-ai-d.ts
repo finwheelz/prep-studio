@@ -130,7 +130,7 @@ On the execution side, arguments are validated, permissions and approvals for wr
   sources: [S.bea, S.mcp],
 });
 Q({ id: "ai-tc-1", d: 1, secs: 45, prompt: "20 tool definitions of 150 tokens each, sent on each of 8 steps. Total definition tokens per run?", answer: 24000, tol: 0.5, explain: "20 × 150 × 8.", py: "answer = 20*150*8" });
-Q({ id: "ai-tc-2", d: 2, secs: 45, prompt: "Same runs, 50,000 per month at $0.50 per million input tokens. Monthly cost of definitions in dollars?", answer: 600, tol: 0.5, explain: "24,000 × 50,000 × 0.5/1e6 = $600.", py: "answer = 24000*50000*0.5/1e6" });
+Q({ id: "ai-tc-2", d: 2, secs: 45, prompt: "An agent sends 20 tool definitions of 150 tokens each on every one of its 8 steps. It makes 50,000 runs a month, and input tokens cost $0.50 per million. What do the definitions cost per month, in dollars?", answer: 600, tol: 0.5, explain: "24,000 × 50,000 × 0.5/1e6 = $600.", py: "answer = 24000*50000*0.5/1e6" });
 Q({ id: "ai-tc-3", d: 1, secs: 30, prompt: "Three independent lookups take 300, 450 and 200 ms. Latency if issued in parallel?", answer: 450, tol: 0.5, explain: "Max, not sum.", py: "answer = max(300, 450, 200)" });
 Q({ id: "ai-tc-4", d: 1, secs: 30, prompt: "Tool-selection eval: 176 of 200 correct. Accuracy?", answer: 0.88, tol: 0.002, explain: "176/200.", py: "answer = 176/200" });
 C("ai-tc-c1", "Good tools", "Distinct, described like a brief, typed params with examples, helpful errors, permissions in code.");
@@ -236,9 +236,9 @@ Long-term memory lives outside the context, in a database or vector store, holdi
   terms: [["Compaction", "Summarising older context to free space."], ["Scratchpad", "Structured, updated task state in context."], ["Long-term memory", "Persistent store retrieved across sessions."]],
   sources: [S.bea, S.lim],
 });
-Q({ id: "ai-mem-1", d: 2, secs: 60, prompt: "Base context 5,000 tokens; each step adds 1,500. Total input tokens over 10 steps?", answer: 117500, tol: 0.5, explain: "10 × 5,000 + 1,500 × (0 + 1 + … + 9) = 50,000 + 67,500.", py: "answer = sum(5000 + 1500*i for i in range(10))" });
-Q({ id: "ai-mem-2", d: 2, secs: 60, prompt: "Same setup, 20 steps. Ratio of 20-step to 10-step input tokens? (2 decimals)", answer: 3.28, tol: 0.01, explain: "385,000/117,500 = 3.28.", py: "t = lambda n: sum(5000 + 1500*i for i in range(n))\nanswer = t(20)/t(10)" });
-Q({ id: "ai-mem-3", d: 2, secs: 60, prompt: "Trimming tool results cuts per-step growth to 400 tokens. 20-step total input tokens?", answer: 176000, tol: 0.5, explain: "20 × 5,000 + 400 × 190 = 176,000.", py: "answer = sum(5000 + 400*i for i in range(20))" });
+Q({ id: "ai-mem-1", d: 2, secs: 60, prompt: "An agent's first step reads a 5,000-token context, and every later step reads 1,500 tokens more than the step before. How many input tokens do 10 steps use in total?", answer: 117500, tol: 0.5, explain: "10 × 5,000 + 1,500 × (0 + 1 + … + 9) = 50,000 + 67,500.", py: "answer = sum(5000 + 1500*i for i in range(10))" });
+Q({ id: "ai-mem-2", d: 2, secs: 60, prompt: "An agent's context starts at 5,000 tokens and grows by 1,500 each step; the whole context is sent every step. What is the ratio of total input tokens over 20 steps to the total over 10 steps? (2 decimals)", answer: 3.28, tol: 0.01, explain: "385,000/117,500 = 3.28.", py: "t = lambda n: sum(5000 + 1500*i for i in range(n))\nanswer = t(20)/t(10)" });
+Q({ id: "ai-mem-3", d: 2, secs: 60, prompt: "An agent's first step reads a 5,000-token context, and every later step reads 400 tokens more than the step before. How many input tokens do 20 steps use in total?", answer: 176000, tol: 0.5, explain: "20 × 5,000 + 400 × 190 = 176,000.", py: "answer = sum(5000 + 400*i for i in range(20))" });
 C("ai-mem-c1", "Agent token growth", "Total input ≈ n·base + growth·n(n − 1)/2: quadratic in steps.");
 
 L("ai-mcp", M, "MCP: the Model Context Protocol", "A standard way to connect AI applications to tools and data: hosts, clients, servers, tools, resources and prompts.", {
@@ -298,7 +298,7 @@ It doesn't remove the security work: users must consent to data access and tool 
   sources: [S.mcp],
 });
 Q({ id: "ai-mcp-1", d: 1, secs: 30, prompt: "5 AI apps and 3 backend systems. Point-to-point integrations needed?", answer: 15, tol: 0.5, explain: "5 × 3.", py: "answer = 5*3" });
-Q({ id: "ai-mcp-2", d: 1, secs: 30, prompt: "With MCP: components needed (one client per app, one server per system)?", answer: 8, tol: 0.5, explain: "5 + 3.", py: "answer = 5+3" });
+Q({ id: "ai-mcp-2", d: 1, secs: 30, prompt: "5 AI apps must reach 3 backend systems. With MCP, each app adds support for the protocol once, and each system gets one server. How many pieces of integration work is that?", answer: 8, tol: 0.5, explain: "5 + 3.", py: "answer = 5+3" });
 Q({ id: "ai-mcp-3", d: 1, secs: 30, prompt: "A server exposes 30 tools at 120 tokens each; you present only 8. Tokens saved per model call?", answer: 2640, tol: 0.5, explain: "(30 − 8) × 120 = 2,640.", py: "answer = (30-8)*120" });
 Q({ id: "ai-mcp-4", d: 1, secs: 30, prompt: "Which MCP primitive is an action the model can invoke?", options: ["Resource", "Tool", "Prompt", "Transport"], answer: 1, explain: "Tools are model-invoked functions; resources are data; prompts are user-invoked templates.", py: "answer = 1" });
 C("ai-mcp-c1", "MCP primitives", "Tools (model actions), resources (data), prompts (templates); hosts/clients ↔ servers over JSON-RPC.");
@@ -355,7 +355,7 @@ Then I layer controls outside the model: least-privilege tools and data scopes, 
 });
 Q({ id: "ai-as-1", d: 1, secs: 45, prompt: "10,000 actions/day, 0.2% wrong, ₹5,000 per wrong action. Expected loss per day in rupees?", answer: 100000, tol: 0.5, explain: "10,000 × 0.002 × 5,000 = ₹1,00,000.", py: "answer = 10000*0.002*5000" });
 Q({ id: "ai-as-2", d: 1, secs: 45, prompt: "5% of the 10,000 daily actions need approval at 2 minutes each. Reviewer hours per day? (2 decimals)", answer: 16.67, tol: 0.01, explain: "500 × 2 = 1,000 minutes = 16.67 hours.", py: "answer = 10000*0.05*2/60" });
-Q({ id: "ai-as-3", d: 1, secs: 30, prompt: "An agent reads untrusted emails and can send SMS. Which change most reliably prevents data exfiltration via injected instructions?", options: ["A stronger system prompt", "Removing customer-data access or outbound messaging from that agent, enforced in code", "Lower temperature", "A bigger model"], answer: 1, explain: "Break the private data / untrusted content / outbound channel combination with code-level controls.", py: "answer = 1" });
+Q({ id: "ai-as-3", d: 1, secs: 30, prompt: "An agent reads untrusted emails and can send SMS. Which change most reliably prevents data exfiltration via injected instructions?", options: ["Tell it in the system prompt to ignore instructions in emails", "Take away its access to customer data or its right to send, in code", "Use a larger model that recognises attacks more often", "Block emails with words such as \"ignore\" or \"password\""], answer: 1, why: ["This can be talked round. It is no safe barrier.", null, "More often isn't always.", "An attacker can write the same thing in other words."], explain: "Break the private data / untrusted content / outbound channel combination with code-level controls.", py: "answer = 1" });
 C("ai-as-c1", "Dangerous agent combination", "Private data + untrusted content + exfiltration channel. Remove one leg per task.");
 
 L("ai-agents-practice", M, "Agents practice", "Interview scenarios on agent design, tools, memory and safety.", {

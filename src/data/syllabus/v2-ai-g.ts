@@ -69,7 +69,7 @@ Outputs are non-deterministic and open-ended, so evaluation uses checks and vali
   sources: [S.tests, S.debt],
 });
 Q({ id: "ai-lo-1", d: 1, secs: 30, prompt: "3 prompt versions × 2 model versions × 2 index versions. Possible configurations?", answer: 12, tol: 0.5, explain: "3 × 2 × 2.", py: "answer = 3*2*2" });
-Q({ id: "ai-lo-2", d: 1, secs: 30, prompt: "Tokens per conversation rise from 4,000 to 5,200 at constant traffic. Cost increase?", answer: 0.3, tol: 0.002, explain: "5,200/4,000 − 1 = 30%.", py: "answer = 5200/4000 - 1" });
+Q({ id: "ai-lo-2", d: 1, secs: 30, prompt: "Tokens per conversation rise from 4,000 to 5,200. Traffic and the price per token stay the same. By what percentage does the cost rise?", answer: 30, tol: 0.2, explain: "5,200/4,000 − 1 = 30%.", py: "answer = (5200/4000 - 1)*100" });
 Q({ id: "ai-lo-3", d: 2, secs: 60, prompt: "A case passes with probability 0.7 per sample. Probability that a single eval run gets it wrong (fails)?", answer: 0.3, tol: 0.002, explain: "1 − 0.7: single runs are noisy; sample several times.", py: "answer = 1 - 0.7" });
 C("ai-lo-c1", "Version everything", "Model version, prompt, tools, index, decoding params: log all per request.");
 
@@ -123,7 +123,7 @@ That lets me answer 'why did it quote the wrong EMI' by opening the trace and se
 });
 Q({ id: "ai-trc-1", d: 2, secs: 60, prompt: "Sequential spans 300, 120, 650, 900 and 250 ms, plus two parallel tool calls of 200 and 350 ms. Total latency in ms?", answer: 2570, tol: 0.5, explain: "300 + 120 + max(200, 350) + 650 + 900 + 250.", py: "answer = 300 + 120 + max(200,350) + 650 + 900 + 250" });
 Q({ id: "ai-trc-2", d: 1, secs: 30, prompt: "10,00,000 requests/day, 40 KB per full trace, full payloads kept for 10%. Payload storage per day in GB?", answer: 4, tol: 0.01, explain: "1e6 × 40 KB × 0.1 = 4e9 bytes.", py: "answer = 1e6*40e3*0.1/1e9" });
-Q({ id: "ai-trc-3", d: 1, secs: 30, prompt: "In the latency example (2,570 ms total), what fraction is LLM time (TTFT 650 + generation 900)? (3 decimals)", answer: 0.603, tol: 0.002, explain: "1,550/2,570 = 0.603.", py: "answer = 1550/2570" });
+Q({ id: "ai-trc-3", d: 1, secs: 30, prompt: "A request takes 2,570 ms in total. The model needs 650 ms to its first token and 900 ms to generate the rest. What fraction of the time is spent in the model? (3 decimals)", answer: 0.603, tol: 0.002, explain: "1,550/2,570 = 0.603.", py: "answer = 1550/2570" });
 C("ai-trc-c1", "Trace contents", "Span timing, tokens, versions, retrieved IDs, tool args/results, errors; PII redacted.");
 
 L("ai-guardrails", M, "Guardrails and prompt injection", "Input and output checks, jailbreaks and injections, and measuring guardrail trade-offs.", {
@@ -181,7 +181,7 @@ Each guardrail is a classifier, so I measure its recall and false-block rate on 
   sources: [S.owasp, S.inj, S.claude],
 });
 Q({ id: "ai-gd-1", d: 2, secs: 60, prompt: "1,00,000 replies; 0.5% truly leak PII; guardrail recall 0.95, false-block rate 1.5% on good replies. Total replies blocked? (nearest whole number)", answer: 1968, tol: 1, explain: "475 + 0.015 × 99,500 = 475 + 1,492.5 = 1,967.5.", py: "answer = 100000*0.005*0.95 + 100000*0.995*0.015" });
-Q({ id: "ai-gd-2", d: 2, secs: 60, prompt: "Same guardrail: what fraction of blocked replies actually leaked PII? (2 decimals)", answer: 0.24, tol: 0.005, explain: "475/1,967.5 = 0.241.", py: "tp = 100000*0.005*0.95\nfp = 100000*0.995*0.015\nanswer = tp/(tp+fp)" });
+Q({ id: "ai-gd-2", d: 2, secs: 60, prompt: "0.5% of replies truly leak PII. A guardrail blocks 95% of those and wrongly blocks 1.5% of the good replies. What fraction of blocked replies actually leaked PII? (2 decimals)", answer: 0.24, tol: 0.005, explain: "475/1,967.5 = 0.241.", py: "tp = 100000*0.005*0.95\nfp = 100000*0.995*0.015\nanswer = tp/(tp+fp)" });
 Q({ id: "ai-gd-3", d: 1, secs: 30, prompt: "Two independent checks each catch 90% of bad outputs. Combined recall?", answer: 0.99, tol: 0.002, explain: "1 − 0.1².", py: "answer = 1 - 0.1**2" });
 C("ai-gd-c1", "Guardrails are classifiers", "Measure recall and false-block rate; set thresholds by error costs.");
 
@@ -349,7 +349,7 @@ Only approved vendors under contracts covering data use, retention and region ar
 });
 Q({ id: "ai-pg-1", d: 1, secs: 30, prompt: "A redactor catches 970 of 1,000 PII instances. Miss rate?", answer: 0.03, tol: 0.0005, explain: "30/1,000.", py: "answer = 30/1000" });
 Q({ id: "ai-pg-2", d: 2, secs: 45, prompt: "50,000 transcripts/day, ~6 PII instances each, 3% miss rate. Unredacted instances per day?", answer: 9000, tol: 0.5, explain: "50,000 × 6 × 0.03.", py: "answer = 50000*6*0.03" });
-Q({ id: "ai-pg-3", d: 2, secs: 45, prompt: "Add an independent second detector with 90% recall. New daily unredacted instances?", answer: 900, tol: 0.5, explain: "Miss rate 0.03 × 0.1 = 0.003 → 900.", py: "answer = 50000*6*0.03*0.1" });
+Q({ id: "ai-pg-3", d: 2, secs: 45, prompt: "A PII detector lets 9,000 instances a day through. You add a second, independent detector that catches 90% of what reaches it. How many instances a day still get through?", answer: 900, tol: 0.5, explain: "9,000 × (1 − 0.9) = 900.", py: "answer = 9000*(1-0.9)" });
 C("ai-pg-c1", "Privacy controls", "Minimise → redact/tokenise → approved vendors → retention & access → anonymised evals.");
 
 L("ai-llmops-practice", M, "LLMOps practice", "Interview scenarios on operating LLM applications in production.", {

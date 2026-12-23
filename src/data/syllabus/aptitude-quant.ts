@@ -33,7 +33,7 @@ N(2, "Number of factors of 360?", 24, 0, "360 = 2³·3²·5 → (3+1)(2+1)(1+1).
 N(2, "Trailing zeros in 100!?", 24, 0, "⌊100/5⌋ + ⌊100/25⌋ = 20 + 4.");
 N(2, "Remainder when 2^10 is divided by 7?", 2, 0, "2³ ≡ 1 (mod 7), so 2^10 = (2³)³·2 ≡ 2.");
 N(3, "Three bells ring every 12, 18 and 30 minutes. They ring together at 9:00. After how many minutes will they next ring together?", 180, 0, "LCM(12, 18, 30) = 180.");
-N(3, "Largest number that divides 43, 91 and 183 leaving the same remainder?", 4, 0, "Differences 48, 92, 140; HCF = 4.");
+N(3, "What is the largest number that leaves the same remainder when it divides 56, 110 and 200?", 18, 0, "The differences 54, 90 and 144 must all be multiples of it. Their HCF is 18, and each number leaves 2.");
 Q(2, "Which is divisible by 11?", ["4,531", "5,082", "7,345", "9,123"], 1, "5082: (5 + 8) − (0 + 2) = 11, a multiple of 11. The alternating differences for the others are 1, 3 and 7.");
 N(1, "Sum of the first 20 natural numbers?", 210, 0, "20 × 21 / 2.");
 C("HCF × LCM", "For two numbers, HCF × LCM = product of the numbers.");
@@ -62,7 +62,7 @@ Using them: 37.5% = 3/8, 62.5% = 5/8, 87.5% = 7/8, 16.67% up means × 7/6.
 
 **Mixture of percentages.** Overall percentage is the weighted average of the group percentages, weighted by group size.
 `, { resources: [IBX, GFGQ] });
-N(1, "A price rises 20% and then falls 20%. Net change in %?", -4, 0.01, "1.2 × 0.8 = 0.96.");
+N(1, "A price rises 20% and then falls 20%. By what percentage is it now below where it started?", 4, 0.01, "1.2 × 0.8 = 0.96, which is 4% lower.");
 N(1, "What is 37.5% of 640?", 240, 0, "3/8 of 640.");
 N(2, "A's salary is 25% more than B's. By what % is B's less than A's?", 20, 0.01, "25/125.");
 N(2, "The price of sugar rises 25%. By what % must consumption fall to keep expenditure the same?", 20, 0.01, "p/(100 + p) = 25/125.");
@@ -70,7 +70,7 @@ N(2, "A town of 50,000 grows 10% a year. Population after 2 years?", 60500, 0, "
 N(2, "Successive discounts of 20% and 10% equal a single discount of what %?", 28, 0.01, "0.8 × 0.9 = 0.72.");
 N(2, "In an election between two candidates the winner gets 60% of valid votes and wins by 1,200 votes. Total valid votes?", 6000, 0, "60% − 40% = 20% = 1,200.");
 N(3, "A number is increased by 20% and then decreased by 25%. The result is 540. The original number?", 600, 0, "x × 1.2 × 0.75 = 0.9x = 540.");
-Q(2, "Conversion rate goes from 4% to 5%. This is…", ["a 1% increase", "a 1 percentage-point and 25% increase", "a 20% increase", "a 5% increase"], 1, "Difference 1 point; relative change 1/4.");
+Q(2, "Conversion rate goes from 4% to 5%. This is…", ["an increase of 1%, or 25 percentage points", "an increase of 1 percentage point, or 25%", "an increase of 1 percentage point, or 20%", "an increase of 5 percentage points, or 25%"], 1, "Difference 1 point; relative change 1/4.", ["The two words are swapped. The difference is 1 point, the ratio is 1 ÷ 4.", null, "You divided by the new rate. Divide by the old one: 1 ÷ 4.", "The new rate is 5%, but it rose by only 1 point."]);
 N(3, "A student scores 30% and fails by 12 marks; another scores 40% and gets 8 more than the pass mark. Maximum marks?", 200, 0, "10% of max = 20 marks.");
 N(2, "Express 5/8 as a percentage.", 62.5, 0.01, "5 × 12.5.");
 C("Successive % change a then b", "a + b + ab/100");
@@ -181,11 +181,11 @@ Average = sum / count, so **sum = average × count**. Most questions are solved 
 `, { resources: [IBX] });
 N(1, "The average of five numbers is 18. Their sum?", 90, 0, "18 × 5.");
 N(2, "The average age of 10 students is 15. A teacher joins and the average becomes 16. The teacher's age?", 26, 0, "16 × 11 − 15 × 10.");
-N(2, "The average weight of 8 people rises by 2.5 kg when a 65 kg person is replaced. Weight of the new person?", 85, 0, "65 + 8 × 2.5.");
+N(2, "A class of 12 averages 48 marks. A student who scored 30 leaves and a new one joins, and the average rises by 2. What did the new student score?", 54, 0, "The total rises by 12 × 2 = 24, so the new score is 30 + 24.");
 N(2, "Class A: 30 students, average 70. Class B: 20 students, average 80. Combined average?", 74, 0.01, "(2100 + 1600) / 50.");
 N(2, "A car travels 120 km at 60 km/h and returns at 40 km/h. Average speed (km/h)?", 48, 0.01, "2 × 60 × 40 / 100.");
 N(2, "Average of the first 10 odd numbers?", 10, 0, "Their sum is 10² = 100.");
-N(3, "The average of 11 results is 50. The first six average 49 and the last six average 52. The sixth result?", 56, 0, "6 × 49 + 6 × 52 − 11 × 50 = 606 − 550.");
+N(3, "A shop's sales averaged ₹40 thousand a day over 9 days. The first 5 days averaged ₹38 thousand and the last 5 averaged ₹43 thousand. What were sales on day 5, in ₹ thousand?", 45, 0, "Day 5 is in both groups: 5 × 38 + 5 × 43 − 9 × 40 = 405 − 360.");
 N(2, "A batsman averages 40 over 10 innings. How many runs must he score in the 11th to raise his average to 42?", 62, 0, "42 × 11 − 400.");
 N(1, "Median of 7, 3, 9, 5, 11?", 7, 0, "Sorted: 3, 5, 7, 9, 11.");
 N(2, "A man walks for 2 hours at 4 km/h and 2 hours at 6 km/h. Average speed (km/h)?", 5, 0.01, "Equal times: arithmetic mean.");
@@ -222,7 +222,7 @@ N(2, "Walking at 4/5 of his usual speed, a man is 10 minutes late. His usual tim
 N(2, "A and B start 300 km apart and drive towards each other at 60 and 40 km/h. Hours until they meet?", 3, 0.01, "300 / 100.");
 N(3, "In a 100 m race A beats B by 20 m and B beats C by 10 m. By how many metres does A beat C?", 28, 0.01, "When A runs 100, B runs 80, C runs 80 × 0.9 = 72.");
 N(2, "Angle between the hands of a clock at 3:15 (degrees)?", 7.5, 0.01, "|90 − 82.5|.");
-N(3, "A and B run round a 400 m track in the same direction at 6 m/s and 4 m/s. After how many seconds do they first meet?", 200, 0, "400 / (6 − 4).");
+N(3, "A and B start together from the same point and run round a 400 m track in the same direction at 6 m/s and 4 m/s. After how many seconds do they next meet?", 200, 0, "400 / (6 − 4).");
 N(3, "At 40 km/h a man reaches 10 minutes late; at 60 km/h he is 10 minutes early. Distance (km)?", 40, 0.01, "d/40 − d/60 = 1/3 h → d = 40.");
 N(2, "A man rows 6 km/h in still water; the stream is 2 km/h. Hours to go 16 km upstream?", 4, 0.01, "Upstream speed 4 km/h.");
 C("km/h ↔ m/s", "× 5/18 to get m/s; × 18/5 to get km/h.");
@@ -254,7 +254,7 @@ Work in **rates**. If A finishes a job in a days, A's rate is 1/a of the job per
 `, { resources: [IBX] });
 N(1, "A does a job in 12 days and B in 18 days. Days working together?", 7.2, 0.01, "1/12 + 1/18 = 5/36.");
 N(2, "A and B together finish in 12 days; A alone takes 20 days. Days for B alone?", 30, 0, "1/12 − 1/20 = 1/30.");
-N(2, "A is twice as efficient as B and together they finish in 14 days. Days for A alone?", 21, 0, "Rates 2 and 1 units; total 42 units; A needs 21 days.");
+N(2, "Machine A works three times as fast as machine B. Together they finish an order in 12 hours. How many hours would A need alone?", 16, 0, "Rates 3 and 1: the order is 4 × 12 = 48 units, and A does 3 an hour.");
 N(2, "Pipe A fills a tank in 6 hours; a leak empties it in 12 hours. Hours to fill with both?", 12, 0.01, "1/6 − 1/12 = 1/12.");
 N(2, "15 men can do a job in 20 days. How many men are needed to finish it in 12 days?", 25, 0, "300 man-days / 12.");
 N(3, "A and B can do a job in 10 and 15 days. They work together for 2 days, then A leaves. How many more days does B need?", 10, 0.01, "Done 2 × 1/6 = 1/3; remaining 2/3 at 1/15 per day.");
@@ -347,7 +347,7 @@ N(3, "A and B independently solve a problem with probabilities 1/2 and 1/3. P(th
 Q(2, "A card is drawn from a pack. P(king or heart)?", ["17/52", "4/13", "1/4", "15/52"], 1, "4 + 13 − 1 = 16 of 52 = 4/13.");
 N(3, "Expected number of rolls of a fair die until the first six?", 6, 0.001, "1/p.");
 Q(3, "Monty Hall: you pick a door, the host opens another showing a goat. Switching wins with probability…", ["1/3", "1/2", "2/3", "3/4"], 2, "Your first pick is right 1/3 of the time; switching wins otherwise.");
-N(3, "A family has two children and at least one is a boy. P(both are boys)? (3 decimals)", 0.333, 0.002, "Of BB, BG, GB only one is BB.");
+N(3, "Boys and girls are equally likely. One family is picked at random from all two-child families that have at least one boy. What is the probability that both children are boys? (3 decimals)", 0.333, 0.002, "The equally likely cases are BB, BG and GB. Only one is BB.");
 C("P(A or B)", "P(A) + P(B) − P(A and B)");
 C("Bayes' theorem", "P(A | B) = P(B | A) P(A) / P(B)");
 C("Ways to roll a sum with two dice", "7 has 6 ways; counts fall by one each step away from 7 (6 and 8: 5, 5 and 9: 4, …).");

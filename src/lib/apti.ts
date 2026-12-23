@@ -43,7 +43,7 @@ export function sectionOf(t: Pick<Topic, "id" | "track" | "module"> | undefined)
 }
 
 export const START_RATING = 1200;
-/** Item ratings by difficulty. An average fresher OA item sits near 1200; CAT's hard items near 1500. */
+/** Item ratings by difficulty. Starting estimates by difficulty label; not measured from real candidates. */
 export const ITEM_RATING = [0, 1000, 1250, 1500] as const;
 export const itemRating = (q: Pick<QuizItem, "d">) => ITEM_RATING[q.d];
 export const DEFAULT_SECS = [0, 60, 90, 150] as const;
@@ -71,13 +71,13 @@ export function rate(state: AptiState, s: AptiSection, item: number, ok: boolean
   };
 }
 
-/** Rating bands, named the way a student reads them. */
+/** Rating bands. The rating is a practice estimate with no response data behind it, so bands name the level of question, never a percentile. */
 export function band(r: number) {
   if (r < 1100) return "Building basics";
-  if (r < 1250) return "Fresher OA level";
-  if (r < 1400) return "Clears most OAs";
-  if (r < 1550) return "CAT 90+ percentile pace";
-  return "CAT 99 / GMAT 705+ pace";
+  if (r < 1250) return "Easy questions mostly right";
+  if (r < 1400) return "Medium questions mostly right";
+  if (r < 1550) return "Ready for more hard questions";
+  return "Hard questions mostly right";
 }
 
 // ───────────────────────── Mastery ─────────────────────────

@@ -10,7 +10,6 @@ export const CASE_PROBLEMS: CaseProblem[] = [
     competency: "product",
     category: "product/rca",
     difficulty: "Medium",
-    source: { kind: "practice" },
     tracks: ["ecommerce", "apm"],
     tags: ["rca", "funnel", "segmentation", "payments"],
     targetMin: 20,
@@ -164,13 +163,12 @@ Work the four steps on the right. In the tree, open a branch, read the data cut 
     competency: "product",
     category: "product/rca",
     difficulty: "Hard",
-    source: { kind: "reported", companyId: "eternal", round: "Associate Program Manager, technical round 1" },
     tracks: ["ecommerce", "apm"],
     tags: ["rca", "revenue tree", "supply", "cohorts"],
     targetMin: 25,
     statement: `"Sales dropped 10% from the prior quarter. Why did this happen? How would you solve it?"
 
-This was reported as an interview question. The data below is constructed for practice; in the room you would get it only by asking.`,
+The data below is made up for practice. In an interview you would get it only by asking.`,
     scenario: {
       headline: "Gross order value down 10% QoQ",
       metric: "Sales (GOV) = ordering users × orders per user × average order value",
@@ -309,7 +307,7 @@ This was reported as an interview question. The data below is constructed for pr
     ],
     hints: ["Break sales into users × frequency × order value before listing causes.", "One city only: what is local? Restaurants and riders.", "Count churn by orders lost, not by restaurants lost."],
     context: {
-      why: "Reported in an Associate Program Manager round, followed by variations of the same question. The student noted that logic mattered more than numbers and that interviewers stress-tested every answer.",
+      why: "Interviewers often follow up with variations of the same question. The logic matters more than the numbers, so be ready to defend every step.",
       traps: [
         "Starting with competitors or discounts before decomposing the metric.",
         "Treating 'restaurants left' as small because it is 4% of listings.",
@@ -332,7 +330,6 @@ This was reported as an interview question. The data below is constructed for pr
     competency: "product",
     category: "product/guesstimate",
     difficulty: "Medium",
-    source: { kind: "reported", companyId: "eternal", round: "Associate Program Manager, technical round 1" },
     tracks: ["ecommerce", "apm"],
     tags: ["supply-side", "capacity model"],
     targetMin: 12,
@@ -358,7 +355,7 @@ Build your own estimate first: add one row per role, enter the factors that mult
     range: [28, 55],
     hints: ["Size for the peak hour, not the average hour.", "Turn orders into minutes of work, then minutes into people.", "Do not forget the second shift and weekly offs."],
     context: {
-      why: "Reported in the same round as two demand-side guesstimates. A staffing question is a supply-side capacity model: the interviewer wants to see you size for the peak and include non-picking roles.",
+      why: "A staffing question is a supply-side capacity model: the interviewer wants to see you size for the peak and include non-picking roles.",
       traps: ["Dividing daily orders evenly across hours.", "Counting only pickers.", "Forgetting shifts and leave cover.", "Including riders after being told to exclude them."],
       followUps: ["Orders double during a cricket final. What breaks first?", "How would you cut headcount by 15% without hurting delivery time?", "Which of your assumptions matters most?"],
     },
@@ -371,7 +368,6 @@ Build your own estimate first: add one row per role, enter the factors that mult
     competency: "product",
     category: "product/guesstimate",
     difficulty: "Medium",
-    source: { kind: "reported", companyId: "indus", round: "Interview 2" },
     tracks: ["consulting"],
     tags: ["demand-side", "segmentation"],
     targetMin: 12,
@@ -398,7 +394,7 @@ Clarify the scope, segment the hospital by where gloves get used, and build the 
     range: [3000, 9000],
     hints: ["Segment by where a glove gets put on: wards, ICU, outpatients, theatres, lab, support staff.", "Occupancy is not 100%.", "End with a per-bed sanity check."],
     context: {
-      why: "Reported as a 25-minute interview round on its own. Guesstimates appeared at more companies than any other interview item, and panels score the approach, not the number.",
+      why: "A guesstimate can fill a whole interview round. Panels score the approach, not the number.",
       traps: ["Not asking gloves vs pairs.", "Forgetting non-clinical users.", "Giving one number with no sanity check."],
       followUps: ["Which assumption would you verify first if you had one phone call?", "How would this change for a 50-bed nursing home?", "Estimate the annual spend."],
     },
@@ -413,7 +409,6 @@ Clarify the scope, segment the hospital by where gloves get used, and build the 
     competency: "product",
     category: "product/metrics",
     difficulty: "Medium",
-    source: { kind: "reported", companyId: "eternal", round: "Associate Program Manager, technical round 2" },
     tracks: ["apm", "ecommerce"],
     tags: ["north star", "input metrics", "guardrails"],
     targetMin: 15,
@@ -456,7 +451,7 @@ Write your answer section by section, then reveal the model and score yourself a
       "Answer took under 5 minutes to say aloud",
     ],
     context: {
-      why: "Reported alongside two growth-under-constraint questions on the same product. The panel is checking that you choose a metric tied to real value and can defend it against obvious alternatives.",
+      why: "The panel is checking that you choose a metric tied to real value and can defend it against obvious alternatives.",
       traps: ["Picking revenue or GMV by default.", "A metric the team can inflate without helping users.", "No guardrail.", "Ignoring the restaurant side."],
       followUps: [
         "Increase sales of a single-outlet restaurant on the product with no discounts and no new outlets.",
@@ -473,7 +468,6 @@ Write your answer section by section, then reveal the model and score yourself a
     competency: "product",
     category: "product/metrics",
     difficulty: "Hard",
-    source: { kind: "reported", companyId: "eternal", round: "Associate Program Manager, technical round 2" },
     tracks: ["apm", "ecommerce"],
     tags: ["product execution", "targeting", "success metrics"],
     targetMin: 20,
@@ -516,7 +510,7 @@ How would you use that slot to increase South Indian food sales?`,
       "Proposed an experiment",
     ],
     context: {
-      why: "Reported as a round-2 execution question. The constraint (tiny slot, user already fed) is the test: generic 'show an ad with a discount' answers miss it.",
+      why: "The constraint (tiny slot, user already fed) is the test: generic 'show an ad with a discount' answers miss it.",
       traps: ["Optimising click-through rate.", "Ignoring that the user just ate.", "Not checking cannibalisation.", "Assuming the fall is a demand problem."],
       followUps: ["The test shows South Indian orders up 6% but total orders flat. Ship?", "Restaurants want to pay for the slot. How do you price it?", "What would you put there if supply were the problem?"],
     },

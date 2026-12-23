@@ -8,9 +8,9 @@ import type { ErrorTag, QuizItem, TrackKey } from "@/lib/types";
 import { QUIZ, TOPICS, TRACK_META, topicById } from "@/data/syllabus";
 import { useStore } from "@/lib/store";
 import { useHydrated } from "@/lib/hooks";
-import { cn, dayKey, fmtClock, shuffled } from "@/lib/utils";
+import { cn, dayKey, fmtClock, optionOrder, shuffled } from "@/lib/utils";
 import { dueItems, reportUrl, topicStats, weakTopics } from "@/lib/practice";
-import { isVerified } from "@/lib/verified";
+import { LEVELS, proofOf } from "@/lib/verified";
 import { Bar, ICON, Kbd } from "@/components/ui/bits";
 import { Md } from "@/components/ui/Md";
 import { benchmark, dailySet, inferTag, itemRating, placementSet, sectionOf, SECTIONS, START_RATING, TAGS } from "@/lib/apti";
@@ -97,7 +97,8 @@ export function QuizRunner({ id }: { id: string }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const q = items[i];
   const done = items.length > 0 && i >= items.length;
-  const order = useMemo(() => (q?.options ? (q.keepOrder ? q.options.map((_, k) => k) : shuffled(q.options.map((_, k) => k), seed + i)) : []), [q, seed, i]);
+  const proof = useMemo(() => (q ? proofOf(q) : null), [q]);
+  const order = useMemo(() => (q?.options ? optionOrder(q.options, seed + i, q.keepOrder) : []), [q, seed, i]);
 
   const check = (timeout = false) => {
     if (!q || checked) return;
@@ -231,10 +232,10 @@ export function QuizRunner({ id }: { id: string }) {
             {missed.map((m) => (
               <div key={m.id} className="p-3 text-sm">
                 <Md source={m.prompt} className="[&_p]:mb-1" />
-                <div className="text-xs mt-1">Answer: <span className="num text-fg font-medium">{m.options ? m.options[m.answer] : m.answer}</span></div>
+                <div className="text-xs mt-1">Answer: {m.options ? <Md source={m.options[m.answer]} className="inline [&_p]:inline text-fg font-medium" /> : <span className="num text-fg font-medium">{m.answer}</span>}</div>
                 {m.fast && <div className="text-xs mt-1 leading-5"><span className="text-fg">Fastest: </span><span className="text-muted">{m.fast}</span></div>}
                 {m.trap && <div className="text-xs mt-1 leading-5"><span className="text-fg">Trap: </span><span className="text-muted">{m.trap}</span></div>}
-                <div className="text-xs text-muted mt-1 leading-5">{m.explain}</div>
+                <Md source={m.explain} className="mt-1 text-xs text-muted leading-5 [&_p]:mb-1" />
               </div>
             ))}
           </div>
@@ -261,11 +262,12 @@ export function QuizRunner({ id }: { id: string }) {
       <div className={cn("pane mt-3", checked && (ok ? "border-accent/60" : "border-danger/60"))}>
         <div className="pane-head">
           <span>{DIFF[q.d]}</span>
-          {!isVerified(q) && <span className="text-warn" title="No verification script has computed or proved this answer yet">[UNVERIFIED]</span>}
+          {checked && proof && <span className="text-faint" title={LEVELS[proof.level].long}>{LEVELS[proof.level].short}</span>}
           {!topic && <span className="truncate">· {topicById(q.topic)?.title}</span>}
           <span className="ml-auto">{q.options ? "Choose one" : "Numeric answer"}</span>
         </div>
         <div className="p-4">
+          {q.stim && <div className="mb-4 rounded border border-line bg-inset/40 p-3"><div className="label mb-1.5">{q.stim.title}</div><Md source={q.stim.body} /></div>}
           <Md source={q.prompt} className="[&_p]:text-base [&_p]:leading-7 [&_p]:mb-0" />
           {q.options ? (
             <div className="mt-4 grid gap-1.5" role="radiogroup" aria-label="Options">
@@ -315,12 +317,12 @@ export function QuizRunner({ id }: { id: string }) {
                 {ok ? <Check {...ICON} /> : <X {...ICON} />} {ok ? "Correct" : "Not quite"}
               </div>
               {!ok && q.options && value !== undefined && q.why?.[Number(value)] && (
-                <p className="text-sm mt-2 leading-6 rounded border border-danger/40 bg-danger/5 px-2.5 py-1.5"><span className="font-medium">Why you got {q.options[Number(value)]}. </span>{q.why[Number(value)]}</p>
+                <p className="text-sm mt-2 leading-6 rounded border border-danger/40 bg-danger/5 px-2.5 py-1.5"><span className="font-medium">{q.options[Number(value)].startsWith("```") ? "Why not this figure?" : <>Why you got <Md source={q.options[Number(value)]} className="inline [&_p]:inline" />.</>} </span>{q.why[Number(value)]}</p>
               )}
               {q.formula && <div className="text-sm mt-2 leading-6"><span className="font-medium">Formula. </span><Md source={q.formula} className="inline [&_p]:inline [&_p]:mb-0" /></div>}
               {q.fast && <p className="text-sm mt-2 leading-6"><span className="font-medium">Fastest method. </span>{q.fast}</p>}
               {q.trap && <p className="text-sm mt-2 leading-6"><span className="font-medium">Common wrong method. </span>{q.trap}</p>}
-              <div className="text-sm mt-2 leading-6"><span className="font-medium">Full solution. </span><Md source={q.explain} className="inline [&_p]:inline [&_p]:mb-0" /></div>
+              <div className="text-sm mt-2 leading-6"><span className="font-medium">Full solution. </span><Md source={q.explain} className={q.explain.includes("\n\n") ? "mt-1 [&_p]:mb-1.5" : "inline [&_p]:inline [&_p]:mb-0"} /></div>
               {!ok && topicSection(q.topic) && (
                 <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
                   <span className="text-muted mr-1">Why did you miss it?</span>

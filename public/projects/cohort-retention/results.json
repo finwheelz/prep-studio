@@ -1,0 +1,2245 @@
+{
+ "rows_raw": 1044848,
+ "duplicates": 11812,
+ "1_reconcile": [
+  {
+   "lines": 1003214,
+   "orders": 39516,
+   "revenue": 19642692.15,
+   "pct_revenue_without_customer": 13.1
+  }
+ ],
+ "2_cohorts": [
+  {
+   "m0": 0,
+   "k": 0,
+   "customers": 951,
+   "pct": 100.0
+  },
+  {
+   "m0": 0,
+   "k": 1,
+   "customers": 333,
+   "pct": 35.0
+  },
+  {
+   "m0": 0,
+   "k": 2,
+   "customers": 317,
+   "pct": 33.3
+  },
+  {
+   "m0": 0,
+   "k": 3,
+   "customers": 404,
+   "pct": 42.5
+  },
+  {
+   "m0": 0,
+   "k": 4,
+   "customers": 360,
+   "pct": 37.9
+  },
+  {
+   "m0": 0,
+   "k": 5,
+   "customers": 342,
+   "pct": 36.0
+  },
+  {
+   "m0": 0,
+   "k": 6,
+   "customers": 358,
+   "pct": 37.6
+  },
+  {
+   "m0": 0,
+   "k": 7,
+   "customers": 327,
+   "pct": 34.4
+  },
+  {
+   "m0": 0,
+   "k": 8,
+   "customers": 321,
+   "pct": 33.8
+  },
+  {
+   "m0": 0,
+   "k": 9,
+   "customers": 344,
+   "pct": 36.2
+  },
+  {
+   "m0": 0,
+   "k": 10,
+   "customers": 401,
+   "pct": 42.2
+  },
+  {
+   "m0": 0,
+   "k": 11,
+   "customers": 472,
+   "pct": 49.6
+  },
+  {
+   "m0": 0,
+   "k": 12,
+   "customers": 358,
+   "pct": 37.6
+  },
+  {
+   "m0": 0,
+   "k": 13,
+   "customers": 268,
+   "pct": 28.2
+  },
+  {
+   "m0": 0,
+   "k": 14,
+   "customers": 232,
+   "pct": 24.4
+  },
+  {
+   "m0": 0,
+   "k": 15,
+   "customers": 288,
+   "pct": 30.3
+  },
+  {
+   "m0": 0,
+   "k": 16,
+   "customers": 250,
+   "pct": 26.3
+  },
+  {
+   "m0": 0,
+   "k": 17,
+   "customers": 288,
+   "pct": 30.3
+  },
+  {
+   "m0": 0,
+   "k": 18,
+   "customers": 270,
+   "pct": 28.4
+  },
+  {
+   "m0": 0,
+   "k": 19,
+   "customers": 246,
+   "pct": 25.9
+  },
+  {
+   "m0": 0,
+   "k": 20,
+   "customers": 242,
+   "pct": 25.4
+  },
+  {
+   "m0": 0,
+   "k": 21,
+   "customers": 298,
+   "pct": 31.3
+  },
+  {
+   "m0": 0,
+   "k": 22,
+   "customers": 289,
+   "pct": 30.4
+  },
+  {
+   "m0": 0,
+   "k": 23,
+   "customers": 386,
+   "pct": 40.6
+  },
+  {
+   "m0": 0,
+   "k": 24,
+   "customers": 187,
+   "pct": 19.7
+  },
+  {
+   "m0": 1,
+   "k": 0,
+   "customers": 368,
+   "pct": 100.0
+  },
+  {
+   "m0": 1,
+   "k": 1,
+   "customers": 79,
+   "pct": 21.5
+  },
+  {
+   "m0": 1,
+   "k": 2,
+   "customers": 118,
+   "pct": 32.1
+  },
+  {
+   "m0": 1,
+   "k": 3,
+   "customers": 116,
+   "pct": 31.5
+  },
+  {
+   "m0": 1,
+   "k": 4,
+   "customers": 100,
+   "pct": 27.2
+  },
+  {
+   "m0": 1,
+   "k": 5,
+   "customers": 114,
+   "pct": 31.0
+  },
+  {
+   "m0": 1,
+   "k": 6,
+   "customers": 99,
+   "pct": 26.9
+  },
+  {
+   "m0": 1,
+   "k": 7,
+   "customers": 86,
+   "pct": 23.4
+  },
+  {
+   "m0": 1,
+   "k": 8,
+   "customers": 105,
+   "pct": 28.5
+  },
+  {
+   "m0": 1,
+   "k": 9,
+   "customers": 120,
+   "pct": 32.6
+  },
+  {
+   "m0": 1,
+   "k": 10,
+   "customers": 114,
+   "pct": 31.0
+  },
+  {
+   "m0": 1,
+   "k": 11,
+   "customers": 66,
+   "pct": 17.9
+  },
+  {
+   "m0": 1,
+   "k": 12,
+   "customers": 84,
+   "pct": 22.8
+  },
+  {
+   "m0": 1,
+   "k": 13,
+   "customers": 66,
+   "pct": 17.9
+  },
+  {
+   "m0": 1,
+   "k": 14,
+   "customers": 72,
+   "pct": 19.6
+  },
+  {
+   "m0": 1,
+   "k": 15,
+   "customers": 56,
+   "pct": 15.2
+  },
+  {
+   "m0": 1,
+   "k": 16,
+   "customers": 90,
+   "pct": 24.5
+  },
+  {
+   "m0": 1,
+   "k": 17,
+   "customers": 75,
+   "pct": 20.4
+  },
+  {
+   "m0": 1,
+   "k": 18,
+   "customers": 71,
+   "pct": 19.3
+  },
+  {
+   "m0": 1,
+   "k": 19,
+   "customers": 74,
+   "pct": 20.1
+  },
+  {
+   "m0": 1,
+   "k": 20,
+   "customers": 93,
+   "pct": 25.3
+  },
+  {
+   "m0": 1,
+   "k": 21,
+   "customers": 73,
+   "pct": 19.8
+  },
+  {
+   "m0": 1,
+   "k": 22,
+   "customers": 93,
+   "pct": 25.3
+  },
+  {
+   "m0": 1,
+   "k": 23,
+   "customers": 21,
+   "pct": 5.7
+  },
+  {
+   "m0": 2,
+   "k": 0,
+   "customers": 375,
+   "pct": 100.0
+  },
+  {
+   "m0": 2,
+   "k": 1,
+   "customers": 88,
+   "pct": 23.5
+  },
+  {
+   "m0": 2,
+   "k": 2,
+   "customers": 85,
+   "pct": 22.7
+  },
+  {
+   "m0": 2,
+   "k": 3,
+   "customers": 110,
+   "pct": 29.3
+  },
+  {
+   "m0": 2,
+   "k": 4,
+   "customers": 92,
+   "pct": 24.5
+  },
+  {
+   "m0": 2,
+   "k": 5,
+   "customers": 74,
+   "pct": 19.7
+  },
+  {
+   "m0": 2,
+   "k": 6,
+   "customers": 72,
+   "pct": 19.2
+  },
+  {
+   "m0": 2,
+   "k": 7,
+   "customers": 108,
+   "pct": 28.8
+  },
+  {
+   "m0": 2,
+   "k": 8,
+   "customers": 96,
+   "pct": 25.6
+  },
+  {
+   "m0": 2,
+   "k": 9,
+   "customers": 104,
+   "pct": 27.7
+  },
+  {
+   "m0": 2,
+   "k": 10,
+   "customers": 43,
+   "pct": 11.5
+  },
+  {
+   "m0": 2,
+   "k": 11,
+   "customers": 47,
+   "pct": 12.5
+  },
+  {
+   "m0": 2,
+   "k": 12,
+   "customers": 57,
+   "pct": 15.2
+  },
+  {
+   "m0": 2,
+   "k": 13,
+   "customers": 66,
+   "pct": 17.6
+  },
+  {
+   "m0": 2,
+   "k": 14,
+   "customers": 46,
+   "pct": 12.3
+  },
+  {
+   "m0": 2,
+   "k": 15,
+   "customers": 75,
+   "pct": 20.0
+  },
+  {
+   "m0": 2,
+   "k": 16,
+   "customers": 60,
+   "pct": 16.0
+  },
+  {
+   "m0": 2,
+   "k": 17,
+   "customers": 61,
+   "pct": 16.3
+  },
+  {
+   "m0": 2,
+   "k": 18,
+   "customers": 54,
+   "pct": 14.4
+  },
+  {
+   "m0": 2,
+   "k": 19,
+   "customers": 86,
+   "pct": 22.9
+  },
+  {
+   "m0": 2,
+   "k": 20,
+   "customers": 86,
+   "pct": 22.9
+  },
+  {
+   "m0": 2,
+   "k": 21,
+   "customers": 62,
+   "pct": 16.5
+  },
+  {
+   "m0": 2,
+   "k": 22,
+   "customers": 22,
+   "pct": 5.9
+  },
+  {
+   "m0": 3,
+   "k": 0,
+   "customers": 441,
+   "pct": 100.0
+  },
+  {
+   "m0": 3,
+   "k": 1,
+   "customers": 84,
+   "pct": 19.0
+  },
+  {
+   "m0": 3,
+   "k": 2,
+   "customers": 102,
+   "pct": 23.1
+  },
+  {
+   "m0": 3,
+   "k": 3,
+   "customers": 107,
+   "pct": 24.3
+  },
+  {
+   "m0": 3,
+   "k": 4,
+   "customers": 102,
+   "pct": 23.1
+  },
+  {
+   "m0": 3,
+   "k": 5,
+   "customers": 90,
+   "pct": 20.4
+  },
+  {
+   "m0": 3,
+   "k": 6,
+   "customers": 109,
+   "pct": 24.7
+  },
+  {
+   "m0": 3,
+   "k": 7,
+   "customers": 135,
+   "pct": 30.6
+  },
+  {
+   "m0": 3,
+   "k": 8,
+   "customers": 122,
+   "pct": 27.7
+  },
+  {
+   "m0": 3,
+   "k": 9,
+   "customers": 48,
+   "pct": 10.9
+  },
+  {
+   "m0": 3,
+   "k": 10,
+   "customers": 51,
+   "pct": 11.6
+  },
+  {
+   "m0": 3,
+   "k": 11,
+   "customers": 64,
+   "pct": 14.5
+  },
+  {
+   "m0": 3,
+   "k": 12,
+   "customers": 88,
+   "pct": 20.0
+  },
+  {
+   "m0": 3,
+   "k": 13,
+   "customers": 72,
+   "pct": 16.3
+  },
+  {
+   "m0": 3,
+   "k": 14,
+   "customers": 88,
+   "pct": 20.0
+  },
+  {
+   "m0": 3,
+   "k": 15,
+   "customers": 75,
+   "pct": 17.0
+  },
+  {
+   "m0": 3,
+   "k": 16,
+   "customers": 77,
+   "pct": 17.5
+  },
+  {
+   "m0": 3,
+   "k": 17,
+   "customers": 69,
+   "pct": 15.6
+  },
+  {
+   "m0": 3,
+   "k": 18,
+   "customers": 78,
+   "pct": 17.7
+  },
+  {
+   "m0": 3,
+   "k": 19,
+   "customers": 90,
+   "pct": 20.4
+  },
+  {
+   "m0": 3,
+   "k": 20,
+   "customers": 94,
+   "pct": 21.3
+  },
+  {
+   "m0": 3,
+   "k": 21,
+   "customers": 34,
+   "pct": 7.7
+  },
+  {
+   "m0": 4,
+   "k": 0,
+   "customers": 294,
+   "pct": 100.0
+  },
+  {
+   "m0": 4,
+   "k": 1,
+   "customers": 56,
+   "pct": 19.0
+  },
+  {
+   "m0": 4,
+   "k": 2,
+   "customers": 56,
+   "pct": 19.0
+  },
+  {
+   "m0": 4,
+   "k": 3,
+   "customers": 47,
+   "pct": 16.0
+  },
+  {
+   "m0": 4,
+   "k": 4,
+   "customers": 54,
+   "pct": 18.4
+  },
+  {
+   "m0": 4,
+   "k": 5,
+   "customers": 65,
+   "pct": 22.1
+  },
+  {
+   "m0": 4,
+   "k": 6,
+   "customers": 81,
+   "pct": 27.6
+  },
+  {
+   "m0": 4,
+   "k": 7,
+   "customers": 78,
+   "pct": 26.5
+  },
+  {
+   "m0": 4,
+   "k": 8,
+   "customers": 31,
+   "pct": 10.5
+  },
+  {
+   "m0": 4,
+   "k": 9,
+   "customers": 32,
+   "pct": 10.9
+  },
+  {
+   "m0": 4,
+   "k": 10,
+   "customers": 22,
+   "pct": 7.5
+  },
+  {
+   "m0": 4,
+   "k": 11,
+   "customers": 41,
+   "pct": 13.9
+  },
+  {
+   "m0": 4,
+   "k": 12,
+   "customers": 42,
+   "pct": 14.3
+  },
+  {
+   "m0": 4,
+   "k": 13,
+   "customers": 46,
+   "pct": 15.6
+  },
+  {
+   "m0": 4,
+   "k": 14,
+   "customers": 46,
+   "pct": 15.6
+  },
+  {
+   "m0": 4,
+   "k": 15,
+   "customers": 46,
+   "pct": 15.6
+  },
+  {
+   "m0": 4,
+   "k": 16,
+   "customers": 41,
+   "pct": 13.9
+  },
+  {
+   "m0": 4,
+   "k": 17,
+   "customers": 44,
+   "pct": 15.0
+  },
+  {
+   "m0": 4,
+   "k": 18,
+   "customers": 53,
+   "pct": 18.0
+  },
+  {
+   "m0": 4,
+   "k": 19,
+   "customers": 67,
+   "pct": 22.8
+  },
+  {
+   "m0": 4,
+   "k": 20,
+   "customers": 17,
+   "pct": 5.8
+  },
+  {
+   "m0": 5,
+   "k": 0,
+   "customers": 255,
+   "pct": 100.0
+  },
+  {
+   "m0": 5,
+   "k": 1,
+   "customers": 40,
+   "pct": 15.7
+  },
+  {
+   "m0": 5,
+   "k": 2,
+   "customers": 43,
+   "pct": 16.9
+  },
+  {
+   "m0": 5,
+   "k": 3,
+   "customers": 45,
+   "pct": 17.6
+  },
+  {
+   "m0": 5,
+   "k": 4,
+   "customers": 45,
+   "pct": 17.6
+  },
+  {
+   "m0": 5,
+   "k": 5,
+   "customers": 65,
+   "pct": 25.5
+  },
+  {
+   "m0": 5,
+   "k": 6,
+   "customers": 54,
+   "pct": 21.2
+  },
+  {
+   "m0": 5,
+   "k": 7,
+   "customers": 32,
+   "pct": 12.5
+  },
+  {
+   "m0": 5,
+   "k": 8,
+   "customers": 15,
+   "pct": 5.9
+  },
+  {
+   "m0": 5,
+   "k": 9,
+   "customers": 21,
+   "pct": 8.2
+  },
+  {
+   "m0": 5,
+   "k": 10,
+   "customers": 29,
+   "pct": 11.4
+  },
+  {
+   "m0": 5,
+   "k": 11,
+   "customers": 34,
+   "pct": 13.3
+  },
+  {
+   "m0": 5,
+   "k": 12,
+   "customers": 39,
+   "pct": 15.3
+  },
+  {
+   "m0": 5,
+   "k": 13,
+   "customers": 39,
+   "pct": 15.3
+  },
+  {
+   "m0": 5,
+   "k": 14,
+   "customers": 25,
+   "pct": 9.8
+  },
+  {
+   "m0": 5,
+   "k": 15,
+   "customers": 32,
+   "pct": 12.5
+  },
+  {
+   "m0": 5,
+   "k": 16,
+   "customers": 35,
+   "pct": 13.7
+  },
+  {
+   "m0": 5,
+   "k": 17,
+   "customers": 42,
+   "pct": 16.5
+  },
+  {
+   "m0": 5,
+   "k": 18,
+   "customers": 39,
+   "pct": 15.3
+  },
+  {
+   "m0": 5,
+   "k": 19,
+   "customers": 12,
+   "pct": 4.7
+  },
+  {
+   "m0": 6,
+   "k": 0,
+   "customers": 267,
+   "pct": 100.0
+  },
+  {
+   "m0": 6,
+   "k": 1,
+   "customers": 47,
+   "pct": 17.6
+  },
+  {
+   "m0": 6,
+   "k": 2,
+   "customers": 50,
+   "pct": 18.7
+  },
+  {
+   "m0": 6,
+   "k": 3,
+   "customers": 55,
+   "pct": 20.6
+  },
+  {
+   "m0": 6,
+   "k": 4,
+   "customers": 62,
+   "pct": 23.2
+  },
+  {
+   "m0": 6,
+   "k": 5,
+   "customers": 76,
+   "pct": 28.5
+  },
+  {
+   "m0": 6,
+   "k": 6,
+   "customers": 34,
+   "pct": 12.7
+  },
+  {
+   "m0": 6,
+   "k": 7,
+   "customers": 24,
+   "pct": 9.0
+  },
+  {
+   "m0": 6,
+   "k": 8,
+   "customers": 22,
+   "pct": 8.2
+  },
+  {
+   "m0": 6,
+   "k": 9,
+   "customers": 30,
+   "pct": 11.2
+  },
+  {
+   "m0": 6,
+   "k": 10,
+   "customers": 28,
+   "pct": 10.5
+  },
+  {
+   "m0": 6,
+   "k": 11,
+   "customers": 37,
+   "pct": 13.9
+  },
+  {
+   "m0": 6,
+   "k": 12,
+   "customers": 40,
+   "pct": 15.0
+  },
+  {
+   "m0": 6,
+   "k": 13,
+   "customers": 33,
+   "pct": 12.4
+  },
+  {
+   "m0": 6,
+   "k": 14,
+   "customers": 30,
+   "pct": 11.2
+  },
+  {
+   "m0": 6,
+   "k": 15,
+   "customers": 33,
+   "pct": 12.4
+  },
+  {
+   "m0": 6,
+   "k": 16,
+   "customers": 35,
+   "pct": 13.1
+  },
+  {
+   "m0": 6,
+   "k": 17,
+   "customers": 54,
+   "pct": 20.2
+  },
+  {
+   "m0": 6,
+   "k": 18,
+   "customers": 13,
+   "pct": 4.9
+  },
+  {
+   "m0": 7,
+   "k": 0,
+   "customers": 185,
+   "pct": 100.0
+  },
+  {
+   "m0": 7,
+   "k": 1,
+   "customers": 29,
+   "pct": 15.7
+  },
+  {
+   "m0": 7,
+   "k": 2,
+   "customers": 34,
+   "pct": 18.4
+  },
+  {
+   "m0": 7,
+   "k": 3,
+   "customers": 55,
+   "pct": 29.7
+  },
+  {
+   "m0": 7,
+   "k": 4,
+   "customers": 54,
+   "pct": 29.2
+  },
+  {
+   "m0": 7,
+   "k": 5,
+   "customers": 26,
+   "pct": 14.1
+  },
+  {
+   "m0": 7,
+   "k": 6,
+   "customers": 21,
+   "pct": 11.4
+  },
+  {
+   "m0": 7,
+   "k": 7,
+   "customers": 27,
+   "pct": 14.6
+  },
+  {
+   "m0": 7,
+   "k": 8,
+   "customers": 27,
+   "pct": 14.6
+  },
+  {
+   "m0": 7,
+   "k": 9,
+   "customers": 21,
+   "pct": 11.4
+  },
+  {
+   "m0": 7,
+   "k": 10,
+   "customers": 25,
+   "pct": 13.5
+  },
+  {
+   "m0": 7,
+   "k": 11,
+   "customers": 27,
+   "pct": 14.6
+  },
+  {
+   "m0": 7,
+   "k": 12,
+   "customers": 24,
+   "pct": 13.0
+  },
+  {
+   "m0": 7,
+   "k": 13,
+   "customers": 25,
+   "pct": 13.5
+  },
+  {
+   "m0": 7,
+   "k": 14,
+   "customers": 36,
+   "pct": 19.5
+  },
+  {
+   "m0": 7,
+   "k": 15,
+   "customers": 32,
+   "pct": 17.3
+  },
+  {
+   "m0": 7,
+   "k": 16,
+   "customers": 44,
+   "pct": 23.8
+  },
+  {
+   "m0": 7,
+   "k": 17,
+   "customers": 15,
+   "pct": 8.1
+  },
+  {
+   "m0": 8,
+   "k": 0,
+   "customers": 163,
+   "pct": 100.0
+  },
+  {
+   "m0": 8,
+   "k": 1,
+   "customers": 32,
+   "pct": 19.6
+  },
+  {
+   "m0": 8,
+   "k": 2,
+   "customers": 47,
+   "pct": 28.8
+  },
+  {
+   "m0": 8,
+   "k": 3,
+   "customers": 53,
+   "pct": 32.5
+  },
+  {
+   "m0": 8,
+   "k": 4,
+   "customers": 27,
+   "pct": 16.6
+  },
+  {
+   "m0": 8,
+   "k": 5,
+   "customers": 19,
+   "pct": 11.7
+  },
+  {
+   "m0": 8,
+   "k": 6,
+   "customers": 16,
+   "pct": 9.8
+  },
+  {
+   "m0": 8,
+   "k": 7,
+   "customers": 21,
+   "pct": 12.9
+  },
+  {
+   "m0": 8,
+   "k": 8,
+   "customers": 22,
+   "pct": 13.5
+  },
+  {
+   "m0": 8,
+   "k": 9,
+   "customers": 21,
+   "pct": 12.9
+  },
+  {
+   "m0": 8,
+   "k": 10,
+   "customers": 21,
+   "pct": 12.9
+  },
+  {
+   "m0": 8,
+   "k": 11,
+   "customers": 19,
+   "pct": 11.7
+  },
+  {
+   "m0": 8,
+   "k": 12,
+   "customers": 24,
+   "pct": 14.7
+  },
+  {
+   "m0": 8,
+   "k": 13,
+   "customers": 28,
+   "pct": 17.2
+  },
+  {
+   "m0": 8,
+   "k": 14,
+   "customers": 28,
+   "pct": 17.2
+  },
+  {
+   "m0": 8,
+   "k": 15,
+   "customers": 32,
+   "pct": 19.6
+  },
+  {
+   "m0": 8,
+   "k": 16,
+   "customers": 12,
+   "pct": 7.4
+  },
+  {
+   "m0": 9,
+   "k": 0,
+   "customers": 239,
+   "pct": 100.0
+  },
+  {
+   "m0": 9,
+   "k": 1,
+   "customers": 55,
+   "pct": 23.0
+  },
+  {
+   "m0": 9,
+   "k": 2,
+   "customers": 56,
+   "pct": 23.4
+  },
+  {
+   "m0": 9,
+   "k": 3,
+   "customers": 31,
+   "pct": 13.0
+  },
+  {
+   "m0": 9,
+   "k": 4,
+   "customers": 21,
+   "pct": 8.8
+  },
+  {
+   "m0": 9,
+   "k": 5,
+   "customers": 25,
+   "pct": 10.5
+  },
+  {
+   "m0": 9,
+   "k": 6,
+   "customers": 33,
+   "pct": 13.8
+  },
+  {
+   "m0": 9,
+   "k": 7,
+   "customers": 23,
+   "pct": 9.6
+  },
+  {
+   "m0": 9,
+   "k": 8,
+   "customers": 31,
+   "pct": 13.0
+  },
+  {
+   "m0": 9,
+   "k": 9,
+   "customers": 31,
+   "pct": 13.0
+  },
+  {
+   "m0": 9,
+   "k": 10,
+   "customers": 29,
+   "pct": 12.1
+  },
+  {
+   "m0": 9,
+   "k": 11,
+   "customers": 24,
+   "pct": 10.0
+  },
+  {
+   "m0": 9,
+   "k": 12,
+   "customers": 54,
+   "pct": 22.6
+  },
+  {
+   "m0": 9,
+   "k": 13,
+   "customers": 40,
+   "pct": 16.7
+  },
+  {
+   "m0": 9,
+   "k": 14,
+   "customers": 40,
+   "pct": 16.7
+  },
+  {
+   "m0": 9,
+   "k": 15,
+   "customers": 13,
+   "pct": 5.4
+  },
+  {
+   "m0": 10,
+   "k": 0,
+   "customers": 375,
+   "pct": 100.0
+  },
+  {
+   "m0": 10,
+   "k": 1,
+   "customers": 97,
+   "pct": 25.9
+  },
+  {
+   "m0": 10,
+   "k": 2,
+   "customers": 55,
+   "pct": 14.7
+  },
+  {
+   "m0": 10,
+   "k": 3,
+   "customers": 47,
+   "pct": 12.5
+  },
+  {
+   "m0": 10,
+   "k": 4,
+   "customers": 33,
+   "pct": 8.8
+  },
+  {
+   "m0": 10,
+   "k": 5,
+   "customers": 31,
+   "pct": 8.3
+  },
+  {
+   "m0": 10,
+   "k": 6,
+   "customers": 49,
+   "pct": 13.1
+  },
+  {
+   "m0": 10,
+   "k": 7,
+   "customers": 52,
+   "pct": 13.9
+  },
+  {
+   "m0": 10,
+   "k": 8,
+   "customers": 40,
+   "pct": 10.7
+  },
+  {
+   "m0": 10,
+   "k": 9,
+   "customers": 35,
+   "pct": 9.3
+  },
+  {
+   "m0": 10,
+   "k": 10,
+   "customers": 40,
+   "pct": 10.7
+  },
+  {
+   "m0": 10,
+   "k": 11,
+   "customers": 48,
+   "pct": 12.8
+  },
+  {
+   "m0": 10,
+   "k": 12,
+   "customers": 72,
+   "pct": 19.2
+  },
+  {
+   "m0": 10,
+   "k": 13,
+   "customers": 87,
+   "pct": 23.2
+  },
+  {
+   "m0": 10,
+   "k": 14,
+   "customers": 26,
+   "pct": 6.9
+  },
+  {
+   "m0": 11,
+   "k": 0,
+   "customers": 326,
+   "pct": 100.0
+  },
+  {
+   "m0": 11,
+   "k": 1,
+   "customers": 57,
+   "pct": 17.5
+  },
+  {
+   "m0": 11,
+   "k": 2,
+   "customers": 31,
+   "pct": 9.5
+  },
+  {
+   "m0": 11,
+   "k": 3,
+   "customers": 31,
+   "pct": 9.5
+  },
+  {
+   "m0": 11,
+   "k": 4,
+   "customers": 25,
+   "pct": 7.7
+  },
+  {
+   "m0": 11,
+   "k": 5,
+   "customers": 29,
+   "pct": 8.9
+  },
+  {
+   "m0": 11,
+   "k": 6,
+   "customers": 42,
+   "pct": 12.9
+  },
+  {
+   "m0": 11,
+   "k": 7,
+   "customers": 33,
+   "pct": 10.1
+  },
+  {
+   "m0": 11,
+   "k": 8,
+   "customers": 28,
+   "pct": 8.6
+  },
+  {
+   "m0": 11,
+   "k": 9,
+   "customers": 30,
+   "pct": 9.2
+  },
+  {
+   "m0": 11,
+   "k": 10,
+   "customers": 36,
+   "pct": 11.0
+  },
+  {
+   "m0": 11,
+   "k": 11,
+   "customers": 48,
+   "pct": 14.7
+  },
+  {
+   "m0": 11,
+   "k": 12,
+   "customers": 82,
+   "pct": 25.2
+  },
+  {
+   "m0": 11,
+   "k": 13,
+   "customers": 21,
+   "pct": 6.4
+  },
+  {
+   "m0": 12,
+   "k": 0,
+   "customers": 76,
+   "pct": 100.0
+  },
+  {
+   "m0": 12,
+   "k": 1,
+   "customers": 7,
+   "pct": 9.2
+  },
+  {
+   "m0": 12,
+   "k": 2,
+   "customers": 4,
+   "pct": 5.3
+  },
+  {
+   "m0": 12,
+   "k": 3,
+   "customers": 7,
+   "pct": 9.2
+  },
+  {
+   "m0": 12,
+   "k": 4,
+   "customers": 9,
+   "pct": 11.8
+  },
+  {
+   "m0": 12,
+   "k": 5,
+   "customers": 5,
+   "pct": 6.6
+  },
+  {
+   "m0": 12,
+   "k": 6,
+   "customers": 4,
+   "pct": 5.3
+  },
+  {
+   "m0": 12,
+   "k": 7,
+   "customers": 7,
+   "pct": 9.2
+  },
+  {
+   "m0": 12,
+   "k": 8,
+   "customers": 4,
+   "pct": 5.3
+  },
+  {
+   "m0": 12,
+   "k": 9,
+   "customers": 2,
+   "pct": 2.6
+  },
+  {
+   "m0": 12,
+   "k": 10,
+   "customers": 7,
+   "pct": 9.2
+  },
+  {
+   "m0": 12,
+   "k": 11,
+   "customers": 15,
+   "pct": 19.7
+  },
+  {
+   "m0": 12,
+   "k": 12,
+   "customers": 2,
+   "pct": 2.6
+  },
+  {
+   "m0": 13,
+   "k": 0,
+   "customers": 72,
+   "pct": 100.0
+  },
+  {
+   "m0": 13,
+   "k": 1,
+   "customers": 12,
+   "pct": 16.7
+  },
+  {
+   "m0": 13,
+   "k": 2,
+   "customers": 16,
+   "pct": 22.2
+  },
+  {
+   "m0": 13,
+   "k": 3,
+   "customers": 14,
+   "pct": 19.4
+  },
+  {
+   "m0": 13,
+   "k": 4,
+   "customers": 16,
+   "pct": 22.2
+  },
+  {
+   "m0": 13,
+   "k": 5,
+   "customers": 11,
+   "pct": 15.3
+  },
+  {
+   "m0": 13,
+   "k": 6,
+   "customers": 11,
+   "pct": 15.3
+  },
+  {
+   "m0": 13,
+   "k": 7,
+   "customers": 9,
+   "pct": 12.5
+  },
+  {
+   "m0": 13,
+   "k": 8,
+   "customers": 8,
+   "pct": 11.1
+  },
+  {
+   "m0": 13,
+   "k": 9,
+   "customers": 15,
+   "pct": 20.8
+  },
+  {
+   "m0": 13,
+   "k": 10,
+   "customers": 18,
+   "pct": 25.0
+  },
+  {
+   "m0": 13,
+   "k": 11,
+   "customers": 8,
+   "pct": 11.1
+  },
+  {
+   "m0": 14,
+   "k": 0,
+   "customers": 125,
+   "pct": 100.0
+  },
+  {
+   "m0": 14,
+   "k": 1,
+   "customers": 20,
+   "pct": 16.0
+  },
+  {
+   "m0": 14,
+   "k": 2,
+   "customers": 20,
+   "pct": 16.0
+  },
+  {
+   "m0": 14,
+   "k": 3,
+   "customers": 23,
+   "pct": 18.4
+  },
+  {
+   "m0": 14,
+   "k": 4,
+   "customers": 27,
+   "pct": 21.6
+  },
+  {
+   "m0": 14,
+   "k": 5,
+   "customers": 20,
+   "pct": 16.0
+  },
+  {
+   "m0": 14,
+   "k": 6,
+   "customers": 20,
+   "pct": 16.0
+  },
+  {
+   "m0": 14,
+   "k": 7,
+   "customers": 19,
+   "pct": 15.2
+  },
+  {
+   "m0": 14,
+   "k": 8,
+   "customers": 19,
+   "pct": 15.2
+  },
+  {
+   "m0": 14,
+   "k": 9,
+   "customers": 23,
+   "pct": 18.4
+  },
+  {
+   "m0": 14,
+   "k": 10,
+   "customers": 8,
+   "pct": 6.4
+  },
+  {
+   "m0": 15,
+   "k": 0,
+   "customers": 179,
+   "pct": 100.0
+  },
+  {
+   "m0": 15,
+   "k": 1,
+   "customers": 32,
+   "pct": 17.9
+  },
+  {
+   "m0": 15,
+   "k": 2,
+   "customers": 39,
+   "pct": 21.8
+  },
+  {
+   "m0": 15,
+   "k": 3,
+   "customers": 36,
+   "pct": 20.1
+  },
+  {
+   "m0": 15,
+   "k": 4,
+   "customers": 40,
+   "pct": 22.3
+  },
+  {
+   "m0": 15,
+   "k": 5,
+   "customers": 27,
+   "pct": 15.1
+  },
+  {
+   "m0": 15,
+   "k": 6,
+   "customers": 37,
+   "pct": 20.7
+  },
+  {
+   "m0": 15,
+   "k": 7,
+   "customers": 36,
+   "pct": 20.1
+  },
+  {
+   "m0": 15,
+   "k": 8,
+   "customers": 43,
+   "pct": 24.0
+  },
+  {
+   "m0": 15,
+   "k": 9,
+   "customers": 17,
+   "pct": 9.5
+  },
+  {
+   "m0": 16,
+   "k": 0,
+   "customers": 106,
+   "pct": 100.0
+  },
+  {
+   "m0": 16,
+   "k": 1,
+   "customers": 26,
+   "pct": 24.5
+  },
+  {
+   "m0": 16,
+   "k": 2,
+   "customers": 21,
+   "pct": 19.8
+  },
+  {
+   "m0": 16,
+   "k": 3,
+   "customers": 21,
+   "pct": 19.8
+  },
+  {
+   "m0": 16,
+   "k": 4,
+   "customers": 19,
+   "pct": 17.9
+  },
+  {
+   "m0": 16,
+   "k": 5,
+   "customers": 25,
+   "pct": 23.6
+  },
+  {
+   "m0": 16,
+   "k": 6,
+   "customers": 19,
+   "pct": 17.9
+  },
+  {
+   "m0": 16,
+   "k": 7,
+   "customers": 27,
+   "pct": 25.5
+  },
+  {
+   "m0": 16,
+   "k": 8,
+   "customers": 12,
+   "pct": 11.3
+  },
+  {
+   "m0": 17,
+   "k": 0,
+   "customers": 111,
+   "pct": 100.0
+  },
+  {
+   "m0": 17,
+   "k": 1,
+   "customers": 26,
+   "pct": 23.4
+  },
+  {
+   "m0": 17,
+   "k": 2,
+   "customers": 27,
+   "pct": 24.3
+  },
+  {
+   "m0": 17,
+   "k": 3,
+   "customers": 18,
+   "pct": 16.2
+  },
+  {
+   "m0": 17,
+   "k": 4,
+   "customers": 24,
+   "pct": 21.6
+  },
+  {
+   "m0": 17,
+   "k": 5,
+   "customers": 23,
+   "pct": 20.7
+  },
+  {
+   "m0": 17,
+   "k": 6,
+   "customers": 29,
+   "pct": 26.1
+  },
+  {
+   "m0": 17,
+   "k": 7,
+   "customers": 13,
+   "pct": 11.7
+  },
+  {
+   "m0": 18,
+   "k": 0,
+   "customers": 108,
+   "pct": 100.0
+  },
+  {
+   "m0": 18,
+   "k": 1,
+   "customers": 25,
+   "pct": 23.1
+  },
+  {
+   "m0": 18,
+   "k": 2,
+   "customers": 23,
+   "pct": 21.3
+  },
+  {
+   "m0": 18,
+   "k": 3,
+   "customers": 29,
+   "pct": 26.9
+  },
+  {
+   "m0": 18,
+   "k": 4,
+   "customers": 22,
+   "pct": 20.4
+  },
+  {
+   "m0": 18,
+   "k": 5,
+   "customers": 30,
+   "pct": 27.8
+  },
+  {
+   "m0": 18,
+   "k": 6,
+   "customers": 9,
+   "pct": 8.3
+  },
+  {
+   "m0": 19,
+   "k": 0,
+   "customers": 101,
+   "pct": 100.0
+  },
+  {
+   "m0": 19,
+   "k": 1,
+   "customers": 21,
+   "pct": 20.8
+  },
+  {
+   "m0": 19,
+   "k": 2,
+   "customers": 30,
+   "pct": 29.7
+  },
+  {
+   "m0": 19,
+   "k": 3,
+   "customers": 28,
+   "pct": 27.7
+  },
+  {
+   "m0": 19,
+   "k": 4,
+   "customers": 35,
+   "pct": 34.7
+  },
+  {
+   "m0": 19,
+   "k": 5,
+   "customers": 16,
+   "pct": 15.8
+  },
+  {
+   "m0": 20,
+   "k": 0,
+   "customers": 107,
+   "pct": 100.0
+  },
+  {
+   "m0": 20,
+   "k": 1,
+   "customers": 28,
+   "pct": 26.2
+  },
+  {
+   "m0": 20,
+   "k": 2,
+   "customers": 32,
+   "pct": 29.9
+  },
+  {
+   "m0": 20,
+   "k": 3,
+   "customers": 28,
+   "pct": 26.2
+  },
+  {
+   "m0": 20,
+   "k": 4,
+   "customers": 18,
+   "pct": 16.8
+  },
+  {
+   "m0": 21,
+   "k": 0,
+   "customers": 188,
+   "pct": 100.0
+  },
+  {
+   "m0": 21,
+   "k": 1,
+   "customers": 51,
+   "pct": 27.1
+  },
+  {
+   "m0": 21,
+   "k": 2,
+   "customers": 71,
+   "pct": 37.8
+  },
+  {
+   "m0": 21,
+   "k": 3,
+   "customers": 28,
+   "pct": 14.9
+  },
+  {
+   "m0": 22,
+   "k": 0,
+   "customers": 221,
+   "pct": 100.0
+  },
+  {
+   "m0": 22,
+   "k": 1,
+   "customers": 70,
+   "pct": 31.7
+  },
+  {
+   "m0": 22,
+   "k": 2,
+   "customers": 35,
+   "pct": 15.8
+  },
+  {
+   "m0": 23,
+   "k": 0,
+   "customers": 191,
+   "pct": 100.0
+  },
+  {
+   "m0": 23,
+   "k": 1,
+   "customers": 27,
+   "pct": 14.1
+  },
+  {
+   "m0": 24,
+   "k": 0,
+   "customers": 28,
+   "pct": 100.0
+  }
+ ],
+ "3_ladder": [
+  {
+   "from_order": 1,
+   "customers": 3562,
+   "came_back": 1389,
+   "pct": 39.0
+  },
+  {
+   "from_order": 2,
+   "customers": 2118,
+   "came_back": 1036,
+   "pct": 48.9
+  },
+  {
+   "from_order": 3,
+   "customers": 1380,
+   "came_back": 770,
+   "pct": 55.8
+  },
+  {
+   "from_order": 4,
+   "customers": 969,
+   "came_back": 596,
+   "pct": 61.5
+  },
+  {
+   "from_order": 5,
+   "customers": 679,
+   "came_back": 458,
+   "pct": 67.5
+  },
+  {
+   "from_order": 6,
+   "customers": 494,
+   "came_back": 374,
+   "pct": 75.7
+  }
+ ],
+ "4_first_order": [
+  {
+   "quarter": 1,
+   "customers": 891,
+   "from_value": 2.0,
+   "to_value": 163.0,
+   "pct_back": 28.4
+  },
+  {
+   "quarter": 2,
+   "customers": 891,
+   "from_value": 164.0,
+   "to_value": 290.0,
+   "pct_back": 36.7
+  },
+  {
+   "quarter": 3,
+   "customers": 890,
+   "from_value": 290.0,
+   "to_value": 447.0,
+   "pct_back": 42.7
+  },
+  {
+   "quarter": 4,
+   "customers": 890,
+   "from_value": 447.0,
+   "to_value": 39917.0,
+   "pct_back": 48.2
+  }
+ ],
+ "5_concentration": [
+  {
+   "tenth": 1,
+   "customers": 586,
+   "pct_revenue": 63.9
+  },
+  {
+   "tenth": 2,
+   "customers": 586,
+   "pct_revenue": 13.3
+  },
+  {
+   "tenth": 3,
+   "customers": 585,
+   "pct_revenue": 7.8
+  },
+  {
+   "tenth": 4,
+   "customers": 585,
+   "pct_revenue": 5.1
+  },
+  {
+   "tenth": 5,
+   "customers": 585,
+   "pct_revenue": 3.5
+  },
+  {
+   "tenth": 6,
+   "customers": 585,
+   "pct_revenue": 2.5
+  },
+  {
+   "tenth": 7,
+   "customers": 585,
+   "pct_revenue": 1.7
+  },
+  {
+   "tenth": 8,
+   "customers": 585,
+   "pct_revenue": 1.2
+  },
+  {
+   "tenth": 9,
+   "customers": 585,
+   "pct_revenue": 0.7
+  },
+  {
+   "tenth": 10,
+   "customers": 585,
+   "pct_revenue": 0.4
+  }
+ ],
+ "6_new_or_old": [
+  {
+   "month_no": 0,
+   "new_customers": 951,
+   "new_revenue": 677916.0,
+   "old_revenue": 0.0
+  },
+  {
+   "month_no": 1,
+   "new_customers": 368,
+   "new_revenue": 157879.0,
+   "old_revenue": 375834.0
+  },
+  {
+   "month_no": 2,
+   "new_customers": 375,
+   "new_revenue": 166559.0,
+   "old_revenue": 331378.0
+  },
+  {
+   "month_no": 3,
+   "new_customers": 441,
+   "new_revenue": 208717.0,
+   "old_revenue": 457256.0
+  },
+  {
+   "month_no": 4,
+   "new_customers": 294,
+   "new_revenue": 122829.0,
+   "old_revenue": 462298.0
+  },
+  {
+   "month_no": 5,
+   "new_customers": 255,
+   "new_revenue": 109694.0,
+   "old_revenue": 483040.0
+  },
+  {
+   "month_no": 6,
+   "new_customers": 267,
+   "new_revenue": 127950.0,
+   "old_revenue": 500860.0
+  },
+  {
+   "month_no": 7,
+   "new_customers": 185,
+   "new_revenue": 69167.0,
+   "old_revenue": 512321.0
+  },
+  {
+   "month_no": 8,
+   "new_customers": 163,
+   "new_revenue": 60500.0,
+   "old_revenue": 534061.0
+  },
+  {
+   "month_no": 9,
+   "new_customers": 239,
+   "new_revenue": 158435.0,
+   "old_revenue": 647109.0
+  },
+  {
+   "month_no": 10,
+   "new_customers": 375,
+   "new_revenue": 176674.0,
+   "old_revenue": 834883.0
+  },
+  {
+   "month_no": 11,
+   "new_customers": 326,
+   "new_revenue": 151528.0,
+   "old_revenue": 1004450.0
+  },
+  {
+   "month_no": 12,
+   "new_customers": 76,
+   "new_revenue": 26864.0,
+   "old_revenue": 538336.0
+  },
+  {
+   "month_no": 13,
+   "new_customers": 72,
+   "new_revenue": 50673.0,
+   "old_revenue": 512010.0
+  },
+  {
+   "month_no": 14,
+   "new_customers": 125,
+   "new_revenue": 43237.0,
+   "old_revenue": 399056.0
+  },
+  {
+   "month_no": 15,
+   "new_customers": 179,
+   "new_revenue": 75637.0,
+   "old_revenue": 507507.0
+  },
+  {
+   "month_no": 16,
+   "new_customers": 106,
+   "new_revenue": 39815.0,
+   "old_revenue": 414626.0
+  },
+  {
+   "month_no": 17,
+   "new_customers": 111,
+   "new_revenue": 47651.0,
+   "old_revenue": 611591.0
+  },
+  {
+   "month_no": 18,
+   "new_customers": 108,
+   "new_revenue": 82808.0,
+   "old_revenue": 570457.0
+  },
+  {
+   "month_no": 19,
+   "new_customers": 101,
+   "new_revenue": 42692.0,
+   "old_revenue": 548912.0
+  },
+  {
+   "month_no": 20,
+   "new_customers": 107,
+   "new_revenue": 44314.0,
+   "old_revenue": 591200.0
+  },
+  {
+   "month_no": 21,
+   "new_customers": 188,
+   "new_revenue": 93171.0,
+   "old_revenue": 845582.0
+  },
+  {
+   "month_no": 22,
+   "new_customers": 221,
+   "new_revenue": 97879.0,
+   "old_revenue": 904448.0
+  },
+  {
+   "month_no": 23,
+   "new_customers": 191,
+   "new_revenue": 79903.0,
+   "old_revenue": 1056631.0
+  },
+  {
+   "month_no": 24,
+   "new_customers": 28,
+   "new_revenue": 23477.0,
+   "old_revenue": 488751.0
+  }
+ ],
+ "later_than_90": {
+  "new_customers": 3562,
+  "not_back_in_90": 2173,
+  "of_those_back_later": 1061,
+  "with_a_full_year": 2591,
+  "back_in_90": 0.3790042454650714,
+  "back_in_365": 0.659590891547665
+ },
+ "checked": "retention table and revenue match a separate pandas calculation"
+}

@@ -18,9 +18,9 @@ export function T(id: string, track: TrackKey, module: string, title: string, su
 }
 
 /** Multiple choice for the current topic. */
-export function Q(d: 1 | 2 | 3, prompt: string, options: string[], answer: number, explain: string) {
+export function Q(d: 1 | 2 | 3, prompt: string, options: string[], answer: number, explain: string, why?: (string | null)[]) {
   const i = (qn[current] = (qn[current] ?? 0) + 1);
-  QUIZ.push({ id: `${current}-q${i}`, topic: current, d, prompt, options, answer, explain });
+  QUIZ.push({ id: `${current}-q${i}`, topic: current, d, prompt, options, answer, explain, ...(why && { why }) });
 }
 
 /** Numeric answer for the current topic. */

@@ -1,0 +1,239 @@
+{
+ "rows_raw": 1044848,
+ "all": {
+  "buy_value": 19642692.150000002,
+  "return_value": 716425.97,
+  "rate_value": 0.0364729011954708,
+  "rate_lines": 0.017856608859126766,
+  "unknown_customer_lines": 328
+ },
+ "matched": {
+  "lines": 0.9129989764585466,
+  "value": 0.9582776154768348
+ },
+ "kinds": {
+  "order undone within a day": {
+   "lines": 1350,
+   "value": 357210.25,
+   "median_days": 0.013194444444444444,
+   "share_value": 0.5250524714033938,
+   "share_lines": 0.08408071748878924
+  },
+  "part of the line returned": {
+   "lines": 10229,
+   "value": 120011.43,
+   "median_days": 11.054166666666667,
+   "share_value": 0.17640114727434444,
+   "share_lines": 0.6370827105132038
+  },
+  "whole line returned later": {
+   "lines": 4477,
+   "value": 203110.8,
+   "median_days": 16.179166666666667,
+   "share_value": 0.29854638132226174,
+   "share_lines": 0.278836571998007
+  }
+ },
+ "concentration": {
+  "top10_lines": 0.393371942720243,
+  "top_line": 168469.6,
+  "top1pct_lines": 0.5556612917554324
+ },
+ "two_giants": {
+  "units": [
+   80995,
+   74215
+  ],
+  "value": [
+   168469.6,
+   77183.6
+  ],
+  "minutes": [
+   12.0,
+   16.0
+  ],
+  "share_of_all": 0.34288706759192444
+ },
+ "without_giants": {
+  "order undone within a day": 0.25664220756048,
+  "part of the line returned": 0.27609190389751265,
+  "whole line returned later": 0.46726588854200735
+ },
+ "undone_in_60_min": {
+  "share_of_lines": 0.7437037037037038
+ },
+ "typical_line": {
+  "returned": 8.5,
+  "sold": 12.450000000000001
+ },
+ "rate_value_without_giants": 0.02759927374939676,
+ "orders_undone_per_1000": 11.149368748975242,
+ "orders_with_undone_line": {
+  "orders": 408,
+  "every_line_undone": 0.32107843137254904
+ },
+ "check_at_10x": {
+  "lines": 0.02211113643592329,
+  "orders": 0.17082035306334373,
+  "undone_orders_it_reaches": 0.16911764705882354
+ },
+ "unmatched_of_all": 0.10371776264374233,
+ "check_at_20x": {
+  "orders": 0.06555719516860688
+ },
+ "check_at_50x": {
+  "orders": 0.019019511395310707
+ },
+ "check_at_100x": {
+  "orders": 0.006339837131770235
+ },
+ "days_later": [
+  6.063368055555555,
+  12.71875,
+  35.18697916666667,
+  90.91076388888888
+ ],
+ "later_than_60_days": 0.14823881408948728,
+ "base_rate": 0.01658558694666868,
+ "by_price": {
+  "under 1": {
+   "lines": 144503,
+   "rate": 0.009190120620333142
+  },
+  "1 to 2": {
+   "lines": 204175,
+   "rate": 0.013708828211093425
+  },
+  "2 to 5": {
+   "lines": 220264,
+   "rate": 0.018232666255039408
+  },
+  "5 to 10": {
+   "lines": 75299,
+   "rate": 0.024794485982549568
+  },
+  "over 10": {
+   "lines": 17659,
+   "rate": 0.05481624101024973
+  }
+ },
+ "by_qty": {
+  "1": {
+   "lines": 116141,
+   "rate": 0.006173530450056397
+  },
+  "2-5": {
+   "lines": 207891,
+   "rate": 0.01468077021131266
+  },
+  "6-11": {
+   "lines": 126264,
+   "rate": 0.020132420959259965
+  },
+  "12-23": {
+   "lines": 119344,
+   "rate": 0.0208808151226706
+  },
+  "24+": {
+   "lines": 92260,
+   "rate": 0.023574680251463257
+  }
+ },
+ "by_who": {
+  "first order": {
+   "lines": 97147,
+   "rate": 0.015924320874550937
+  },
+  "later order": {
+   "lines": 182271,
+   "rate": 0.014659490538813085
+  }
+ },
+ "products_sold": 4530,
+ "worst": [
+  {
+   "name": "Large Circular Mirror Mobile",
+   "lines": 212,
+   "rate": 0.16037735849056603,
+   "low": 0.11709220500991849,
+   "price": 1.25
+  },
+  {
+   "name": "Two Door Curio Cabinet",
+   "lines": 202,
+   "rate": 0.15841584158415842,
+   "low": 0.1145011590716331,
+   "price": 12.75
+  },
+  {
+   "name": "Cooking Set Retrospot",
+   "lines": 225,
+   "rate": 0.14222222222222222,
+   "low": 0.10257473362586833,
+   "price": 9.95
+  },
+  {
+   "name": "Red Retrospot Traditional Teapot",
+   "lines": 737,
+   "rate": 0.11533242876526459,
+   "low": 0.09423830394214627,
+   "price": 7.95
+  },
+  {
+   "name": "Baking Set 9 Piece Retrospot",
+   "lines": 1427,
+   "rate": 0.10371408549404344,
+   "low": 0.08894381904648788,
+   "price": 4.95
+  },
+  {
+   "name": "Glass Jar English Confectionery",
+   "lines": 262,
+   "rate": 0.12213740458015267,
+   "low": 0.08785619302703611,
+   "price": 2.95
+  },
+  {
+   "name": "Large Cake Stand  Hanging Strawbery",
+   "lines": 410,
+   "rate": 0.11219512195121951,
+   "low": 0.0851734381892684,
+   "price": 9.95
+  },
+  {
+   "name": "Glass Jar Digestive Biscuits",
+   "lines": 204,
+   "rate": 0.11764705882352941,
+   "low": 0.0803421645430386,
+   "price": 2.95
+  },
+  {
+   "name": "Set Of 3 Coloured  Flying Ducks",
+   "lines": 229,
+   "rate": 0.11353711790393013,
+   "low": 0.07866514783173927,
+   "price": 5.45
+  },
+  {
+   "name": "Regency Cakestand 3 Tier",
+   "lines": 3007,
+   "rate": 0.08746258729630861,
+   "low": 0.07788368387433856,
+   "price": 12.75
+  }
+ ],
+ "products_clearly_high": 74,
+ "products_tested": 942,
+ "clearly_high_share": {
+  "lines": 0.05462305484212117,
+  "returns": 0.2565130260521042
+ },
+ "falls_back": {
+  "first_half": 0.09040333796940195,
+  "second_half": 0.06680251616904403
+ },
+ "customers": {
+  "share_with_any": 0.3639839766933722,
+  "top5pct_share": 0.5573875022772818
+ }
+}

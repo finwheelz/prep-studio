@@ -40,26 +40,6 @@ export interface Track {
   blurb: string;
 }
 
-export interface Company {
-  id: string;
-  name: string;
-  roles: string[];
-  tracks: TrackId[];
-  /** Rounds as reported in the Placement Chronicles. */
-  process: string[];
-  tested: string[];
-  cgpaCut: number | null;
-  cycle: "AY25-26" | "AY26-27";
-}
-
-/**
- * Where a question comes from. "reported" = a student wrote in the Placement Chronicles
- * that this company asked it. "practice" = written for this bank, modelled on reported patterns.
- */
-export type Source =
-  | { kind: "reported"; companyId: string; round?: string }
-  | { kind: "practice" };
-
 // ───────────────────────── Problems ─────────────────────────
 
 export interface ProblemBase {
@@ -69,7 +49,6 @@ export interface ProblemBase {
   competency: Competency;
   category: string;
   difficulty: Difficulty;
-  source: Source;
   tracks: TrackId[];
   tags: string[];
   /** Target time in minutes; drives the studio timer colour. */
@@ -238,6 +217,17 @@ export interface GuesstimateProblem extends ProblemBase {
   /** Post-multiplier on the row sum, e.g. shifts or a pairs→gloves factor. */
   modelMultiplier?: { label: string; value: number };
   sanity: string;
+  /** A different way to the same quantity, or a published figure to compare with. */
+  second?: { title: string; text: string; factors: number[] };
+  /** The assumptions that move the result, with a low and a high value. `k` scales the rows it touches (all rows if `rows` is missing). */
+  swings?: { what: string; low: string; high: string; k: [number, number]; rows?: number[]; why?: string; /** A difference between years or places, not doubt in the estimate: shown, but left out of the range. */ apart?: boolean }[];
+  /** A last step that turns the result into something a reader can use. */
+  then?: { text: string; divide: number; unit: string };
+  /** Marking scheme, one point each. */
+  rubric?: string[];
+  /** Written answers of different quality, with the rubric points each one earns. */
+  samples?: { label: string; text: string; got: number[]; comment: string }[];
+  sources?: { label: string; url: string }[];
   /** Answers within [low, high] count as in range. */
   range: [number, number];
 }
@@ -245,9 +235,10 @@ export interface GuesstimateProblem extends ProblemBase {
 export interface OpenProblem extends ProblemBase {
   kind: "open";
   /** Sections the answer should have, in order. */
-  sections: { id: string; title: string; prompt: string; model: string }[];
+  sections: { id: string; title: string; prompt: string; model: string; /** Typed numbers that are checked before the model answer. */ checks?: { label: string; unit: string; value: number; tol: number }[] }[];
   /** Self-graded checklist an interviewer would score against. */
   rubric: string[];
+  samples?: { label: string; text: string; got: number[]; comment: string }[];
 }
 
 export type CaseProblem = RcaProblem | GuesstimateProblem | OpenProblem;
@@ -322,20 +313,26 @@ export interface OaItem {
   tol?: number;
   explain: string;
   keepOrder?: boolean;
+  /** Target time in seconds. */
+  secs?: number;
+  stim?: Stimulus;
+  /** Index of the part of the paper it belongs to; in a sectional paper, the timed section. */
+  sec?: number;
+  /** Questions with the same value stay together, in order. */
+  set?: string;
 }
 
-/** A timed section of a sectional mock. Items belong to the first section whose topics list their topic. */
+/** A timed section of a sectional mock. */
 export interface OaSection {
   title: string;
   minutes: number;
   /** Minimum % correct to clear the section. */
   cutoffPct: number;
-  /** OaItem.topic values in this section; "coding" takes the set's coding questions. */
-  topics: string[] | "coding";
 }
 
 export interface OaSet {
   id: string;
+  group: "Aptitude" | "Business" | "Data and ML" | "Coding and verbal" | "Exams";
   title: string;
   mirrors: string;
   minutes: number;
@@ -490,8 +487,17 @@ export interface InterviewQ {
  * - `py`: Python run in Pyodide (same runtime as the site); it must assign `answer`
  *   (a number, or the option index for MCQ). Listed packages are loaded first.
  * - `gen`: produced by a generator in src/data/gen whose own solver re-derives the answer.
+ * - `bank`: written in content/*.mts, where the text, the key and a second method share one set of numbers.
  */
-export type ItemCheck = { py: string; packages?: string[] } | { gen: string };
+export type ItemCheck = { py: string; packages?: string[] } | { gen: string } | { bank: true };
+
+/** A passage, table, chart or set of clues shared by several questions. It is always shown with each of them. */
+export interface Stimulus {
+  id: string;
+  title: string;
+  /** Markdown-lite, including ```chart fences. */
+  body: string;
+}
 
 export interface QuizItem {
   id: string;
@@ -519,6 +525,10 @@ export interface QuizItem {
   formula?: string;
   /** Show the options in their stored order (GMAT Data Sufficiency's fixed A–E). */
   keepOrder?: boolean;
+  /** Shared stimulus, shown above the question everywhere it appears. */
+  stim?: Stimulus;
+  /** Archetype slug from scripts/syllabus/source.mts. */
+  arch?: string;
   /** Where the pattern comes from, with a date. */
   src?: string;
   /** True for content authored with an explicit, stable id (see build.ts `Item`). */

@@ -103,16 +103,18 @@ const NONPAR: Tpl[] = [
 ];
 
 // ───────────────────────── Power and sample size ─────────────────────────
+/** Accept the answer from the rounded z-values the question gives, as well as the one from exact z. */
+const zTol = (n: number, rounded: number) => Math.abs(Math.ceil(rounded) - n) + 1;
 const POWER: Tpl[] = [
   { key: "nprop", d: 2, secs: 90, fast: "n per group = (z_{α/2} + z_β)² (p₁q₁ + p₂q₂)/(p₁ − p₂)².", trap: "Using the total sample size as the per-group size.",
     make: (r) => { const p1 = pick(r, [0.05, 0.1, 0.12, 0.2, 0.3]), lift = pick(r, [0.01, 0.02, 0.03, 0.05]), p2 = r4(p1 + lift);
       const n = Math.ceil(((Z975 + Z80) ** 2 * (p1 * (1 - p1) + p2 * (1 - p2))) / (p2 - p1) ** 2);
-      return { prompt: `A checkout converts at ${p1 * 100}%. You want 80% power to detect a rise to ${r2(p2 * 100)}% with a two-sided test at α = 0.05 (z = 1.96 and 0.8416). How many users are needed in each group?`, answer: n, tol: 0, explain: `(1.96 + 0.8416)² × (${p1}·${r4(1 - p1)} + ${p2}·${r4(1 - p2)}) / ${lift}² ≈ ${n}.`,
+      return { prompt: `A checkout converts at ${p1 * 100}%. You want 80% power to detect a rise to ${r2(p2 * 100)}% with a two-sided test at α = 0.05 (z = 1.96 and 0.8416). Using each group's own variance p(1 − p), how many users are needed in each group?`, answer: n, tol: zTol(n, (2.8016 ** 2 * (p1 * (1 - p1) + p2 * (1 - p2))) / (p2 - p1) ** 2), explain: `(1.96 + 0.8416)² × (${p1}·${r4(1 - p1)} + ${p2}·${r4(1 - p2)}) / ${lift}² ≈ ${n}.`,
         py: `from scipy.stats import norm\np1, p2 = ${p1}, ${p2}\nz = norm.ppf(0.975)\nv = p1 * (1 - p1) + p2 * (1 - p2)\npower = lambda n: norm.cdf(abs(p2 - p1) / (v / n) ** 0.5 - z)\nlo, hi = 1, 10**8\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if power(mid) >= 0.8: hi = mid\n    else: lo = mid + 1\nanswer = lo`, packages: SP }; } },
   { key: "nmean", d: 2, secs: 75, fast: "n per group = 2(z_{α/2} + z_β)² σ²/δ².", trap: "Forgetting the factor 2 for two groups.",
     make: (r) => { const s = int(r, 5, 40), d = int(r, 2, 12), pw = pick(r, [80, 90]), zb = pw === 80 ? Z80 : Z90;
       const n = Math.ceil((2 * (Z975 + zb) ** 2 * s * s) / (d * d));
-      return { prompt: `Order values have SD ₹${s}. How many customers per group are needed for ${pw}% power to detect a ₹${d} difference in means (two-sided α = 0.05; z = 1.96 and ${pw === 80 ? 0.8416 : 1.2816})?`, answer: n, tol: 0, explain: `2 × (1.96 + ${pw === 80 ? 0.8416 : 1.2816})² × ${s}² / ${d}² ≈ ${n}.`,
+      return { prompt: `Order values have SD ₹${s}. How many customers per group are needed for ${pw}% power to detect a ₹${d} difference in means (two-sided α = 0.05; z = 1.96 and ${pw === 80 ? 0.8416 : 1.2816})?`, answer: n, tol: zTol(n, (2 * (1.96 + (pw === 80 ? 0.8416 : 1.2816)) ** 2 * s * s) / (d * d)), explain: `2 × (1.96 + ${pw === 80 ? 0.8416 : 1.2816})² × ${s}² / ${d}² ≈ ${n}.`,
         py: `from scipy.stats import norm\nz, target = norm.ppf(0.975), ${pw / 100}\npower = lambda n: norm.cdf(${d} / (${s} * (2 / n) ** 0.5) - z)\nanswer = next(n for n in range(2, 10**7) if power(n) >= target)`, packages: SP }; } },
   { key: "power", d: 2, secs: 75, fast: "Power ≈ Φ(δ/SE − 1.96) + Φ(−δ/SE − 1.96), SE = σ√(2/n).", trap: "Ignoring that SE uses both groups (the √2).",
     make: (r) => { const s = int(r, 5, 30), d = int(r, 1, 10), n = pick(r, [20, 50, 100, 200, 400]);
@@ -212,6 +214,11 @@ const REG: Tpl[] = [
 // ───────────────────────── Which test? (decision tree) ─────────────────────────
 type Feat = { outcome: "cont" | "bin" | "cat"; design: "one" | "two" | "paired" | "many" | "assoc"; normal: boolean };
 const TESTS = ["One-sample t-test", "Wilcoxon signed-rank test", "Welch's two-sample t-test", "Mann–Whitney U test", "Paired t-test", "One-way ANOVA", "Kruskal–Wallis test", "Pearson correlation", "Spearman correlation", "Chi-square test of independence", "Two-proportion z-test", "One-proportion z-test", "Chi-square goodness-of-fit test"];
+/** Tests that are the same procedure in this setting, so they can never be a wrong option. */
+const TWIN: Record<string, string[]> = {
+  "Welch's two-sample t-test": ["One-way ANOVA"], "Mann–Whitney U test": ["Kruskal–Wallis test"], "Paired t-test": ["One-sample t-test"],
+  "Two-proportion z-test": ["Chi-square test of independence"], "One-proportion z-test": ["Chi-square goodness-of-fit test"], "Wilcoxon signed-rank test": ["Paired t-test", "One-sample t-test"],
+};
 function whichTest(f: Feat): string {
   if (f.outcome === "cont") {
     if (f.design === "one") return f.normal ? "One-sample t-test" : "Wilcoxon signed-rank test";
@@ -240,11 +247,13 @@ const PY_TREE = `def which(f):
 `;
 function scenario(r: Rng, f: Feat): string | null {
   const shape = f.normal ? "roughly normal" : "heavily skewed, with a few extreme values, in a small sample";
+  // The signed-rank test needs symmetry; with skew the right answer would be the sign test.
+  const symmetric = "roughly symmetric, but with several extreme values, in a small sample";
   if (f.outcome === "cont") {
     const metric = pick(r, ["session length (minutes)", "order value (₹)", "page load time (ms)", "exam score"]);
-    if (f.design === "one") return `You measure ${metric} for 25 users and want to know whether its mean differs from last year's benchmark. The data are ${shape}.`;
+    if (f.design === "one") return `You measure ${metric} for 25 users and want to know whether its ${f.normal ? "mean" : "typical value"} differs from last year's benchmark. The data are ${f.normal ? shape : symmetric}.`;
     if (f.design === "two") return `You compare ${metric} between two independent groups of users (old vs new design). The data are ${shape}.`;
-    if (f.design === "paired") return `You measure ${metric} for the same 20 users before and after a change. The differences are ${shape}.`;
+    if (f.design === "paired") return `You measure ${metric} for the same 20 users before and after a change. The differences are ${f.normal ? shape : symmetric}.`;
     if (f.design === "many") return `You compare ${metric} across four independent groups of users (four pricing plans). The data are ${shape}.`;
     return `You want to know whether two numeric variables, ${metric} and number of visits, move together for the same users. The relationship looks ${f.normal ? "linear with roughly normal variables" : "monotonic but curved, with outliers"}.`;
   }
@@ -263,12 +272,14 @@ const TREE: Tpl[] = [0, 1, 2, 3].map((k): Tpl => ({
   fast: "Ask in order: what type is the outcome (numeric, yes/no, category)? How many groups, independent or paired? Is the numeric outcome roughly normal?",
   trap: "Choosing a t-test for yes/no outcomes, or an independent test for paired data.",
   make: (r) => {
-    const f: Feat = { outcome: pick(r, ["cont", "cont", "cont", "bin", "cat"] as const), design: pick(r, ["one", "two", "paired", "many", "assoc"] as const), normal: r() < 0.5 };
+    // Each family of settings belongs to one key, so two keys can never ask the same question.
+    const [outcome, design] = pick(r, ([[["cont", "one"], ["cont", "paired"]], [["cont", "two"], ["cont", "many"]], [["cont", "assoc"], ["bin", "two"], ["bin", "many"]], [["bin", "one"], ["cat", "one"], ["cat", "assoc"]]] as [Feat["outcome"], Feat["design"]][][])[k]);
+    const f: Feat = { outcome, design, normal: r() < 0.5 };
     const text = scenario(r, f);
     if (!text) return null;
     const ans = whichTest(f);
-    const { options, answer } = mcq(r, ans, TESTS);
-    return { prompt: `${text} Which test fits best?`, options, answer, explain: `Outcome: ${{ cont: "numeric", bin: "yes/no", cat: "categorical" }[f.outcome]}; design: ${{ one: "one sample vs a reference", two: "two independent groups", paired: "paired measurements", many: "three or more groups", assoc: "association between two variables" }[f.design]}${f.outcome === "cont" ? `; ${f.normal ? "roughly normal" : "not normal → rank-based"}` : ""}. → ${ans}.`,
+    const { options, answer } = mcq(r, ans, TESTS.filter((t) => !(TWIN[ans] ?? []).includes(t)));
+    return { prompt: `${text} Which test fits best?`, options, answer, explain: `Outcome: ${{ cont: "numeric", bin: "yes/no", cat: "categorical" }[f.outcome]}; design: ${{ one: "one sample vs a reference", two: "two independent groups", paired: "paired measurements", many: "three or more groups", assoc: "association between two variables" }[f.design]}${f.outcome === "cont" ? `; ${f.design === "assoc" ? (f.normal ? "straight-line relationship" : "steady direction but not a straight line, or outliers → rank-based") : f.normal ? "roughly normal" : "not normal → rank-based"}` : ""}. → ${ans}.`,
       py: `${PY_TREE}\nf = ${JSON.stringify(f).replace(/true/g, "True").replace(/false/g, "False")}\nopts = OPTS\nanswer = opts.index(which(f))` };
   },
 }));

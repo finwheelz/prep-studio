@@ -162,7 +162,7 @@ def solve(n, ncat, clues):
 `;
 type LogicQ = { ask: string; correct: string; pool: string[]; py: string };
 function logicSet(r: Rng, id: string, topic: string, pz: Puzzle, qs: LogicQ[], d: 1 | 2 | 3, secs: number, fast: string, trap: string): GenQ[] {
-  const stem = `${pz.people.length} people (${pz.people.join(", ")}) each have exactly one ${pz.cats.map((c) => c.name).join(" and one ")}, all different.\n\n${pz.clues.map((c, i) => `${i + 1}. ${clueText(pz, c)}`).join("\n")}`;
+  const stem = `${pz.people.length} people (${pz.people.join(", ")}) each have exactly one ${pz.cats.map((c) => c.name).join(" and one ")}, all different.${pz.cats.map((c) => ` ${c.name[0].toUpperCase()}${c.name.slice(1)}: ${c.values.join(", ")}.`).join("")}\n\n${pz.clues.map((c, i) => `${i + 1}. ${clueText(pz, c)}`).join("\n")}`;
   return qs.map((q, i) => {
     const { options, answer } = mcqOpts(r, q.correct, q.pool);
     return {
@@ -206,7 +206,7 @@ function gridItems(): GenQ[] {
     for (let t = 0; t < 200 && !pz; t++) pz = makePuzzle(r, shuffle(NAMES, r).slice(0, 4), GRID_CATS, 10);
     if (!pz) throw new Error("grid puzzle failed");
     const qs = [askAttr(pz, int(r, 0, 3), 0), askPerson(pz, 1, int(r, 0, 3)), askCross(pz, 2, int(r, 0, 3), 0), askCross(pz, 0, int(r, 0, 3), 1)];
-    out.push(...logicSet(r, `p2-grid-G${s}`, "di-logic-grids", pz, qs, 2, 75, "Draw a people × attributes grid; mark ✓ and ✗; every ✓ crosses out its row and column.", "Treating a 'not' clue as telling you where something is."));
+    out.push(...logicSet(r, `p2-grid-G${s}`, "di-logic-grids", pz, qs, 2, 75, "Draw a people × attributes grid; mark ✓ and ✗; every ✓ crosses out its row and column.", pz.clues.some((c) => c.t === "not") ? "Treating a 'not' clue as telling you where something is." : "Using a clue once and leaving it. Come back to it after each new ✓: it often gives another one."));
   }
   return out;
 }
@@ -218,7 +218,7 @@ function schedItems(): GenQ[] {
     for (let t = 0; t < 200 && !pz; t++) pz = makePuzzle(r, shuffle(NAMES, r).slice(0, 5), SCHED_CATS, 9);
     if (!pz) throw new Error("schedule puzzle failed");
     const qs = [askAttr(pz, int(r, 0, 4), 0), askPerson(pz, 0, int(r, 0, 4)), askCross(pz, 1, int(r, 0, 4), 0), askCross(pz, 0, int(r, 0, 4), 1)];
-    out.push(...logicSet(r, `p2-sched-S${s}`, "di-scheduling", pz, qs, 2, 90, "Lay out Monday–Friday as slots; place fixed clues, then blocks ('the day after'), then branch on 'earlier than' and gap clues.", "Reading 'exactly two days between' as two days apart."));
+    out.push(...logicSet(r, `p2-sched-S${s}`, "di-scheduling", pz, qs, 2, 90, `Lay out Monday–Friday as slots. Place fixed clues first, then blocks ('the day after')${pz.clues.some((c) => c.t === "gap") ? ", then gaps ('exactly 2 days between')" : ""}. Use 'earlier than' clues last, to remove cases.`, pz.clues.some((c) => c.t === "gap") ? "Reading 'exactly two days between' as two days apart." : "Reading 'an earlier day' as 'the day just before'."));
   }
   return out;
 }

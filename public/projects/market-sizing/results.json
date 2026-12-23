@@ -1,0 +1,93 @@
+{
+ "inputs": {
+  "systems": 4194051,
+  "size_kw": 3.5514470377208096,
+  "price_visit": 550,
+  "ranges": {
+   "pays": [
+    0.02,
+    0.06,
+    0.12
+   ],
+   "visits": [
+    2,
+    4,
+    8
+   ],
+   "price": [
+    450,
+    550,
+    650
+   ]
+  }
+ },
+ "base_crore": 55.3614732,
+ "tornado": {
+  "pays": [
+   18.4538244,
+   110.7229464
+  ],
+  "visits": [
+   27.6807366,
+   110.7229464
+  ],
+  "price": [
+   45.2957508,
+   65.4271956
+  ]
+ },
+ "range_80": [
+  36.605707060385676,
+  66.98819657413024,
+  112.97432072108818
+ ],
+ "ceiling_crore": 922.69122,
+ "worth_per_system": {
+  "3% saved": 767.1125601476949,
+  "5% saved": 1278.5209335794916,
+  "8% saved": 2045.6334937271863,
+  "12% saved": 3068.4502405907797
+ },
+ "price_per_year": 2200,
+ "saving_needed": 0.0860369174339849,
+ "value_at_stake_crore": {
+  "3%": 321.73092,
+  "5%": 536.2182,
+  "8%": 857.9491199999999
+ },
+ "ceew_crore": 1900,
+ "bridge": [
+  [
+   "CEEW's method: 10 GW, Rs 150 per kW, monthly, everyone pays",
+   1800.0
+  ],
+  [
+   "Use installed systems at their average size",
+   2681.091
+  ],
+  [
+   "4 visits a year, not 12",
+   893.697
+  ],
+  [
+   "Price per visit from a price list",
+   922.69122
+  ],
+  [
+   "Only homes that pay today",
+   55.3614732
+  ]
+ ],
+ "homes_per_system": 1.2026303447430657,
+ "later": {
+  "homes": 10000000,
+  "systems": 8315107.001675095,
+  "crore": {
+   "6% pay": 109.75941242211125,
+   "15% pay": 274.39853105527817,
+   "25% pay": 457.3308850921303
+  }
+ },
+ "base_without_gst": 46.91650271186441,
+ "top3_share": 0.5381776960270945
+}

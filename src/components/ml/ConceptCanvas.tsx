@@ -1,11 +1,13 @@
 "use client";
 
 import * as Tabs from "@radix-ui/react-tabs";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, ArrowLeft, ArrowRight, Check, ChevronRight, Clock, X } from "lucide-react";
 import type { Check as CheckT, ConceptProblem, DerivationStep, PipelineStep } from "@/lib/types";
 import { useStore } from "@/lib/store";
 import { useHotkey, useIsMac } from "@/lib/hooks";
+import { CONCEPT_ITEMS } from "@/lib/concept-items";
+import { proofOf } from "@/lib/verified";
 import { cn } from "@/lib/utils";
 import { ICON, Kbd } from "@/components/ui/bits";
 import { Md, Tex } from "@/components/ui/Md";
@@ -206,7 +208,7 @@ export function Checks({ checks, onGraded }: { checks: CheckT[]; onGraded: (allC
                   {graded && !ok && <span className="text-xs text-muted">Answer: <span className="num text-fg">{c.answer}</span></span>}
                 </div>
               )}
-              {graded && <p className="mt-2 ml-5 text-xs text-muted leading-5">{c.explain}</p>}
+              {graded && <div className="mt-2 ml-5 text-xs text-muted leading-5"><Md source={c.explain} className="[&_p]:mb-1" /></div>}
             </div>
           </fieldset>
         );
@@ -241,11 +243,15 @@ export function Checks({ checks, onGraded }: { checks: CheckT[]; onGraded: (allC
   );
 }
 
+/** Checks without a current proof are left out, as in the quizzes. */
+const provenChecks = (p: ConceptProblem) => p.checks.filter((c) => { const q = CONCEPT_ITEMS.find((x) => x.id === `check:${p.id}:${c.id}`); return !!q && !!proofOf(q); });
+
 // ───────────────────────── Canvas ─────────────────────────
 
 export function ConceptCanvas({ problem }: { problem: ConceptProblem }) {
   const recordSubmit = useStore((s) => s.recordSubmit);
   const Lab = problem.lab !== "none" ? LABS[problem.lab] : null;
+  const checks = useMemo(() => provenChecks(problem), [problem]);
   const first = Lab ? "lab" : problem.pipeline ? "pipeline" : problem.derivation ? "derivation" : "checks";
   const [tab, setTab] = useState(first);
   const [score, setScore] = useState<number | null>(null);
@@ -259,7 +265,7 @@ export function ConceptCanvas({ problem }: { problem: ConceptProblem }) {
         {problem.derivation && <Tabs.Trigger value="derivation" className="tab">Derivation</Tabs.Trigger>}
         <Tabs.Trigger value="checks" className="tab">
           Checks
-          <span className={cn("ml-1.5 num", score === problem.checks.length ? "text-accent" : "text-faint")}>{score ?? 0}/{problem.checks.length}</span>
+          <span className={cn("ml-1.5 num", score === checks.length ? "text-accent" : "text-faint")}>{score ?? 0}/{checks.length}</span>
         </Tabs.Trigger>
       </Tabs.List>
       <div className="flex-1 min-h-0 overflow-auto">
@@ -281,7 +287,7 @@ export function ConceptCanvas({ problem }: { problem: ConceptProblem }) {
         <Tabs.Content value="checks" className="px-4 pt-4 outline-none">
           <Checks
             key={problem.id}
-            checks={problem.checks}
+            checks={checks}
             onGraded={(all, right) => {
               setScore(right);
               recordSubmit(problem.id, all);

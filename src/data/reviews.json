@@ -1,0 +1,6624 @@
+{
+ "sql-basics-q1": {
+  "q": "c02c4874",
+  "a": "FROM",
+  "b": "FROM",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-basics-q2": {
+  "q": "243fa6a6",
+  "a": "no rows",
+  "b": "no rows",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-basics-q3": {
+  "q": "1925b2eb",
+  "a": "both 100 and 200",
+  "b": "both 100 and 200",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-basics-q4": {
+  "q": "6f3ed0d4",
+  "a": "WHERE is worked out before SELECT, so dbl doesn't exist yet",
+  "b": "WHERE is worked out before SELECT, so dbl doesn't exist yet",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-basics-q5": {
+  "q": "e5fb94ed",
+  "a": "a = 1 OR (b = 2 AND c = 3)",
+  "b": "a = 1 OR (b = 2 AND c = 3)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-basics-q6": {
+  "q": "50e24396",
+  "a": "'_a%'",
+  "b": "'_a%'",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-basics-q7": {
+  "q": "1e8023c4",
+  "a": "the pair of city and segment",
+  "b": "the pair of city and segment",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-basics-q8": {
+  "q": "0b20f129",
+  "a": 3,
+  "b": 3,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-basics-q9": {
+  "q": "bd10b0bb",
+  "a": "avoid a division by zero: 0 becomes NULL",
+  "b": "avoid a division by zero: 0 becomes NULL",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-aggregation-q1": {
+  "q": "178a24d3",
+  "a": "skips rows where col is NULL",
+  "b": "skips rows where col is NULL",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-aggregation-q2": {
+  "q": "f7bcdbaa",
+  "a": "HAVING",
+  "b": "HAVING",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-aggregation-q3": {
+  "q": "f0b4db8d",
+  "a": 15,
+  "b": 15,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-aggregation-q4": {
+  "q": "4b4cc453",
+  "a": 7.5,
+  "b": 7.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-aggregation-q5": {
+  "q": "4cc3d06d",
+  "a": "invalid: name is neither grouped nor aggregated",
+  "b": "invalid: name is neither grouped nor aggregated",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-aggregation-q6": {
+  "q": "487e5b57",
+  "a": "NULL",
+  "b": "NULL",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-aggregation-q7": {
+  "q": "f9d82d78",
+  "a": "all rows",
+  "b": "all rows",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-aggregation-q8": {
+  "q": "b411fcf1",
+  "a": "order lines",
+  "b": "order lines",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-aggregation-q9": {
+  "q": "53f96a14",
+  "a": 3,
+  "b": 3,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-joins-q1": {
+  "q": "ea489c8b",
+  "a": "LEFT",
+  "b": "LEFT",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-joins-q2": {
+  "q": "6824609b",
+  "a": 20,
+  "b": 20,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-joins-q3": {
+  "q": "2cdf3c21",
+  "a": 4,
+  "b": 4,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-joins-q4": {
+  "q": "52c1aeb3",
+  "a": 6,
+  "b": 6,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-joins-q5": {
+  "q": "f9cbe71a",
+  "a": 7,
+  "b": 7,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-joins-q6": {
+  "q": "a7cf17a7",
+  "a": "an INNER JOIN",
+  "b": "an INNER JOIN",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-joins-q7": {
+  "q": "b2918bde",
+  "a": "NOT EXISTS, or LEFT JOIN … IS NULL",
+  "b": "NOT EXISTS, or LEFT JOIN … IS NULL",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-joins-q8": {
+  "q": "b8864606",
+  "a": "a self-join",
+  "b": "a self-join",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-joins-q9": {
+  "q": "c9029c5b",
+  "a": "never match",
+  "b": "never match",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-subqueries-q1": {
+  "q": "0894cb59",
+  "a": "correlated",
+  "b": "correlated",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-subqueries-q2": {
+  "q": "dd373bd7",
+  "a": "t.ref contains a NULL",
+  "b": "t.ref contains a NULL",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-subqueries-q3": {
+  "q": "05f0db2c",
+  "a": "have an alias",
+  "b": "have an alias",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-subqueries-q4": {
+  "q": "4776618b",
+  "a": "dept X has more than one row",
+  "b": "dept X has more than one row",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-subqueries-q5": {
+  "q": "76d4f582",
+  "a": "WHERE EXISTS (SELECT 1 FROM orders ...)",
+  "b": "WHERE EXISTS (SELECT 1 FROM orders ...)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-subqueries-q6": {
+  "q": "0d83255b",
+  "a": "the second-highest distinct salary",
+  "b": "the second-highest distinct salary",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-cte-q1": {
+  "q": "729830d0",
+  "a": "WITH",
+  "b": "WITH",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-cte-q2": {
+  "q": "68cfc00f",
+  "a": "Only during the statement it belongs to",
+  "b": "Only during the statement it belongs to",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-cte-q3": {
+  "q": "533dea99",
+  "a": "UNION ALL",
+  "b": "UNION ALL",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-cte-q4": {
+  "q": "05441c49",
+  "a": "the recursive part returns no new rows",
+  "b": "the recursive part returns no new rows",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-cte-q5": {
+  "q": "b8795255",
+  "a": "number the rows in a CTE and filter in the next step",
+  "b": "number the rows in a CTE and filter in the next step",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-cte-q6": {
+  "q": "a68bb6d2",
+  "a": "FROM months LEFT JOIN orders, with a list of all months",
+  "b": "FROM months LEFT JOIN orders, with a list of all months",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-window-q1": {
+  "q": "10fbd020",
+  "a": "1, 1, 2",
+  "b": "1, 1, 2",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-window-q2": {
+  "q": "776cf6a4",
+  "a": "1, 1, 3",
+  "b": "1, 1, 3",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-window-q3": {
+  "q": "d82491a4",
+  "a": "LAG",
+  "b": "LAG",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-window-q4": {
+  "q": "a5176aa7",
+  "a": "the total of the group the row is in",
+  "b": "the total of the group the row is in",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-window-q5": {
+  "q": "39bdaaa5",
+  "a": "Window functions are worked out after WHERE",
+  "b": "Window functions are worked out after WHERE",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-window-q6": {
+  "q": "08d4b333",
+  "a": 35,
+  "b": 35,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-window-q7": {
+  "q": "df6fa51d",
+  "a": 10,
+  "b": 10,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-window-q8": {
+  "q": "1961dba5",
+  "a": "stays the same within a run of days in a row",
+  "b": "stays the same within a run of days in a row",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-window-q9": {
+  "q": "76ae59a7",
+  "a": "NTILE(4)",
+  "b": "NTILE(4)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-window-q10": {
+  "q": "a76671a7",
+  "a": "some days have no row",
+  "b": "some days have no row",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dates-q1": {
+  "q": "9ab47b5c",
+  "a": "2025-08-01",
+  "b": "2025-08-01",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dates-q2": {
+  "q": "8e713a5f",
+  "a": 28,
+  "b": 28,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dates-q3": {
+  "q": "15e2cdcd",
+  "a": ">= '2025-08-01' AND < '2025-09-01'",
+  "b": ">= '2025-08-01' AND < '2025-09-01'",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dates-q4": {
+  "q": "cccba8ac",
+  "a": "after summing up to one row per month",
+  "b": "after summing up to one row per month",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dates-q5": {
+  "q": "d2023022",
+  "a": "the date of their first activity",
+  "b": "the date of their first activity",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dates-q6": {
+  "q": "934b0475",
+  "a": 25,
+  "b": 25,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dates-q7": {
+  "q": "62c0ef4f",
+  "a": 20,
+  "b": 20,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dates-q8": {
+  "q": "80058e3d",
+  "a": "Cohorts without any returning user disappear",
+  "b": "Cohorts without any returning user disappear",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-case-pivot-q1": {
+  "q": "eec44970",
+  "a": "NULL",
+  "b": "NULL",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-case-pivot-q2": {
+  "q": "742e82b4",
+  "a": "mid",
+  "b": "mid",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-case-pivot-q3": {
+  "q": "4f6e7143",
+  "a": 40,
+  "b": 40,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-case-pivot-q4": {
+  "q": "45c1706d",
+  "a": 12,
+  "b": 12,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-case-pivot-q5": {
+  "q": "3a2cecdf",
+  "a": "users with at least one buy event",
+  "b": "users with at least one buy event",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-case-pivot-q6": {
+  "q": "8273fada",
+  "a": "unpivot",
+  "b": "unpivot",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-setops-strings-q1": {
+  "q": "a0ad62dd",
+  "a": "UNION removes duplicate rows, and UNION ALL keeps them",
+  "b": "UNION removes duplicate rows, and UNION ALL keeps them",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-setops-strings-q2": {
+  "q": "4ae08733",
+  "a": 4,
+  "b": 4,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-setops-strings-q3": {
+  "q": "05e6a17f",
+  "a": 7,
+  "b": 7,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-setops-strings-q4": {
+  "q": "d28f2fa4",
+  "a": 1,
+  "b": 1,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-setops-strings-q5": {
+  "q": "3c422282",
+  "a": "NULL",
+  "b": "NULL",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-setops-strings-q6": {
+  "q": "49eeff43",
+  "a": "'place'",
+  "b": "'place'",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-setops-strings-q7": {
+  "q": "c90e20b0",
+  "a": "'bits.ac.in'",
+  "b": "'bits.ac.in'",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-setops-strings-q8": {
+  "q": "3d05f848",
+  "a": "LIMIT 10 OFFSET 20",
+  "b": "LIMIT 10 OFFSET 20",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dbms-q1": {
+  "q": "2b5b3138",
+  "a": "unique and not NULL",
+  "b": "unique and not NULL",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dbms-q2": {
+  "q": "3889c162",
+  "a": "a non-key column depends on part of a composite key",
+  "b": "a non-key column depends on part of a composite key",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dbms-q3": {
+  "q": "980b22bc",
+  "a": "3NF",
+  "b": "3NF",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dbms-q4": {
+  "q": "53063c49",
+  "a": "reads faster and writes slower",
+  "b": "reads faster and writes slower",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dbms-q5": {
+  "q": "7c386402",
+  "a": "WHERE name LIKE 'Jo%'",
+  "b": "WHERE name LIKE 'Jo%'",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dbms-q6": {
+  "q": "9aedf4e3",
+  "a": "Atomicity",
+  "b": "Atomicity",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dbms-q7": {
+  "q": "287e14a9",
+  "a": "a change that another transaction hasn't committed",
+  "b": "a change that another transaction hasn't committed",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dbms-q8": {
+  "q": "ff72aa8f",
+  "a": "DELETE can remove chosen rows. TRUNCATE empties the whole table, usually faster.",
+  "b": "DELETE can remove chosen rows. TRUNCATE empties the whole table, usually faster.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dbms-q9": {
+  "q": "e1db0708",
+  "a": "measures and keys to the dimensions",
+  "b": "measures and keys to the dimensions",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-dbms-q10": {
+  "q": "6b583cf2",
+  "a": "WHERE signup_date > '2025-01-01'",
+  "b": "WHERE signup_date > '2025-01-01'",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-core-q1": {
+  "q": "6be6e0c4",
+  "a": "3 and 1",
+  "b": "3 and 1",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-core-q2": {
+  "q": "5834a70f",
+  "a": "[1, 2, 3]",
+  "b": "[1, 2, 3]",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-core-q3": {
+  "q": "eef6b547",
+  "a": "[2, 6]",
+  "b": "[2, 6]",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-core-q4": {
+  "q": "3bd09b38",
+  "a": "'tne'",
+  "b": "'tne'",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-core-q5": {
+  "q": "8b31af21",
+  "a": "None",
+  "b": "None",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-core-q6": {
+  "q": "5fc205e1",
+  "a": -4,
+  "b": -4,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-core-q7": {
+  "q": "c6715f57",
+  "a": "O(1)",
+  "b": "O(1)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-core-q8": {
+  "q": "4f3ae091",
+  "a": "{}",
+  "b": "{}",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-core-q9": {
+  "q": "4eaa11d6",
+  "a": "[1, 2]",
+  "b": "[1, 2]",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-core-q10": {
+  "q": "d19e24f0",
+  "a": "['ccc', 'bb', 'a']",
+  "b": "['ccc', 'bb', 'a']",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-collections-q1": {
+  "q": "13263a9c",
+  "a": "['a', 'b', '', 'c']",
+  "b": "['a', 'b', '', 'c']",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-collections-q2": {
+  "q": "5d2513c0",
+  "a": "'x-y-z'",
+  "b": "'x-y-z'",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-collections-q3": {
+  "q": "a159f12d",
+  "a": "1",
+  "b": "1",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-collections-q4": {
+  "q": "70b4451e",
+  "a": "[1, 2]",
+  "b": "[1, 2]",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-collections-q5": {
+  "q": "9b77df2a",
+  "a": "{2, 3}",
+  "b": "{2, 3}",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-collections-q6": {
+  "q": "5164ad52",
+  "a": "[('a', 3)]",
+  "b": "[('a', 3)]",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-collections-q7": {
+  "q": "1a64de14",
+  "a": "collections.deque",
+  "b": "collections.deque",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-collections-q8": {
+  "q": "4aeca8b4",
+  "a": "strings can't be changed, so a += may copy everything so far",
+  "b": "strings can't be changed, so a += may copy everything so far",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-functions-q1": {
+  "q": "e1de88ed",
+  "a": "tuple",
+  "b": "tuple",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-functions-q2": {
+  "q": "140be4f8",
+  "a": "finally",
+  "b": "finally",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-functions-q3": {
+  "q": "d5f2aefe",
+  "a": "the same call acts by the type of the object",
+  "b": "the same call acts by the type of the object",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-functions-q4": {
+  "q": "414a9027",
+  "a": "runs the parent's set-up on this same object",
+  "b": "runs the parent's set-up on this same object",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-functions-q5": {
+  "q": "98d86032",
+  "a": "a generator that gives values one at a time",
+  "b": "a generator that gives values one at a time",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-functions-q6": {
+  "q": "93be4621",
+  "a": "too many requests in a period of time",
+  "b": "too many requests in a period of time",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-functions-q7": {
+  "q": "fdef6786",
+  "a": "POST",
+  "b": "POST",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-functions-q8": {
+  "q": "17e628fd",
+  "a": "2",
+  "b": "2",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-functions-q9": {
+  "q": "bb46f242",
+  "a": "is shared by all objects of the class",
+  "b": "is shared by all objects of the class",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-numpy-q1": {
+  "q": "a5c4ab86",
+  "a": "(2, 3)",
+  "b": "(2, 3)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-numpy-q2": {
+  "q": "ba98c6ca",
+  "a": "[5, 7, 9]",
+  "b": "[5, 7, 9]",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-numpy-q3": {
+  "q": "4a75f642",
+  "a": "the products of elements in the same place",
+  "b": "the products of elements in the same place",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-numpy-q4": {
+  "q": "62114778",
+  "a": "(3, 4)",
+  "b": "(3, 4)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-numpy-q5": {
+  "q": "f4f09a57",
+  "a": "incompatible",
+  "b": "incompatible",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-numpy-q6": {
+  "q": "55f9acd8",
+  "a": 12,
+  "b": 12,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-numpy-q7": {
+  "q": "dc2e6ea2",
+  "a": "3.0",
+  "b": "3.0",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-numpy-q8": {
+  "q": "5d6460b1",
+  "a": "a[0] is a view of the same memory",
+  "b": "a[0] is a view of the same memory",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-numpy-q9": {
+  "q": "305a7da1",
+  "a": 0.96,
+  "b": 0.96,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-pandas-q1": {
+  "q": "07640c83",
+  "a": "3 rows",
+  "b": "3 rows",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-pandas-q2": {
+  "q": "d47b7155",
+  "a": "df.isna().sum()",
+  "b": "df.isna().sum()",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-pandas-q3": {
+  "q": "4e8ef89a",
+  "a": "df[(df.age > 30) & (df.city == 'Pune')]",
+  "b": "df[(df.age > 30) & (df.city == 'Pune')]",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-pandas-q4": {
+  "q": "cdfbc094",
+  "a": "a.merge(b, on=\"k\", how=\"left\")",
+  "b": "a.merge(b, on=\"k\", how=\"left\")",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-pandas-q5": {
+  "q": "6b9ab249",
+  "a": "one value per original row: the mean of its group",
+  "b": "one value per original row: the mean of its group",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-pandas-q6": {
+  "q": "527d816f",
+  "a": "median",
+  "b": "median",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-pandas-q7": {
+  "q": "f70e783b",
+  "a": "df.sort_values(\"score\", ascending=False).groupby(\"g\").head(3)",
+  "b": "df.sort_values(\"score\", ascending=False).groupby(\"g\").head(3)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-pandas-q8": {
+  "q": "8966a1da",
+  "a": "sum up rows into a grid of two categories",
+  "b": "sum up rows into a grid of two categories",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-pandas-q9": {
+  "q": "b09318d2",
+  "a": "Nothing: the 1s go into a temporary copy",
+  "b": "Nothing: the 1s go into a temporary copy",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-pandas-q10": {
+  "q": "61dd184d",
+  "a": "df.groupby(\"user\").x.shift(1)",
+  "b": "df.groupby(\"user\").x.shift(1)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-pandas-q11": {
+  "q": "b225e3ca",
+  "a": "find the rows that had no match in other",
+  "b": "find the rows that had no match in other",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-dsa-q1": {
+  "q": "bf6bdcbb",
+  "a": "O(1)",
+  "b": "O(1)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-dsa-q2": {
+  "q": "8cbc4c83",
+  "a": "O(log n)",
+  "b": "O(log n)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-dsa-q3": {
+  "q": "bee39698",
+  "a": "O(n²)",
+  "b": "O(n²)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-dsa-q4": {
+  "q": "62b6d7e6",
+  "a": 12,
+  "b": 12,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-dsa-q5": {
+  "q": "c1d80575",
+  "a": 9,
+  "b": 9,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-dsa-q6": {
+  "q": "2ac9c144",
+  "a": "stack",
+  "b": "stack",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-dsa-q7": {
+  "q": "170045f7",
+  "a": "a hashmap of the values seen so far",
+  "b": "a hashmap of the values seen so far",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-dsa-q8": {
+  "q": "f8b27921",
+  "a": 10,
+  "b": 10,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-dsa-q9": {
+  "q": "934e946b",
+  "a": "O(1), after O(n) to prepare",
+  "b": "O(1), after O(n) to prepare",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-dsa-q10": {
+  "q": "b166f828",
+  "a": "solves the same smaller problems again and again",
+  "b": "solves the same smaller problems again and again",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py-dsa-q11": {
+  "q": "06960a6c",
+  "a": 5,
+  "b": 5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-formulas-q1": {
+  "q": "5860ec0c",
+  "a": "exact match",
+  "b": "exact match",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-formulas-q2": {
+  "q": "76612f9b",
+  "a": "it can't return a column left of the key",
+  "b": "it can't return a column left of the key",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-formulas-q3": {
+  "q": "04b4433a",
+  "a": "$A$1",
+  "b": "$A$1",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-formulas-q4": {
+  "q": "c0e34a43",
+  "a": "SUMIFS(sales, region, \"North\", month, \"Jan\")",
+  "b": "SUMIFS(sales, region, \"North\", month, \"Jan\")",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-formulas-q5": {
+  "q": "6b69a20b",
+  "a": "A1 is 5 and B1 is 0",
+  "b": "A1 is 5 and B1 is 0",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-formulas-q6": {
+  "q": "a778f87a",
+  "a": "=B3*$E$1",
+  "b": "=B3*$E$1",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-formulas-q7": {
+  "q": "26961abd",
+  "a": 300,
+  "b": 300,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-formulas-q8": {
+  "q": "4e771c53",
+  "a": "the formula points to a cell that was deleted",
+  "b": "the formula points to a cell that was deleted",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-formulas-q9": {
+  "q": "bab5b380",
+  "a": "NPV treats its first value as paid after one period",
+  "b": "NPV treats its first value as paid after one period",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-pivots-q1": {
+  "q": "0b14a009",
+  "a": "Filters",
+  "b": "Filters",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-pivots-q2": {
+  "q": "f67d4585",
+  "a": "shows the old figures until you refresh it",
+  "b": "shows the old figures until you refresh it",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-pivots-q3": {
+  "q": "b38860e1",
+  "a": "Show Values As → % of Grand Total",
+  "b": "Show Values As → % of Grand Total",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-pivots-q4": {
+  "q": "a07350e8",
+  "a": "Append",
+  "b": "Append",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-pivots-q5": {
+  "q": "b7730b4b",
+  "a": "Goal Seek",
+  "b": "Goal Seek",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-pivots-q6": {
+  "q": "662f0caf",
+  "a": "Subtotal rows between the data rows",
+  "b": "Subtotal rows between the data rows",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-pivots-q7": {
+  "q": "419c2a01",
+  "a": "Line",
+  "b": "Line",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "excel-pivots-q8": {
+  "q": "dced2fce",
+  "a": "limit what can be typed into a cell",
+  "b": "limit what can be typed into a cell",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "bi-dax-q1": {
+  "q": "939d01b6",
+  "a": "one-to-many",
+  "b": "one-to-many",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "bi-dax-q2": {
+  "q": "b2758717",
+  "a": "when a visual asks for it, with the filters of that visual",
+  "b": "when a visual asks for it, with the filters of that visual",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "bi-dax-q3": {
+  "q": "b6ffd5cb",
+  "a": "CALCULATE",
+  "b": "CALCULATE",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "bi-dax-q4": {
+  "q": "8f7a9567",
+  "a": "the share of each product in the total sales",
+  "b": "the share of each product in the total sales",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "bi-dax-q5": {
+  "q": "ac4d0a1a",
+  "a": "quantity and price must be multiplied in each row first",
+  "b": "quantity and price must be multiplied in each row first",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "bi-dax-q6": {
+  "q": "3587adb5",
+  "a": "which rows of the data a user can see",
+  "b": "which rows of the data a user can see",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "bi-dax-q7": {
+  "q": "e9ed47f1",
+  "a": "faster, but only as current as the last refresh",
+  "b": "faster, but only as current as the last refresh",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "bi-dax-q8": {
+  "q": "5a8797f4",
+  "a": "a date table without gaps, linked to the facts",
+  "b": "a date table without gaps, linked to the facts",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-numbers-q1": {
+  "q": "e60f0086",
+  "a": 12,
+  "b": 12,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-numbers-q2": {
+  "q": "69cbbb77",
+  "a": 60,
+  "b": 60,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-numbers-q3": {
+  "q": "cdd51bef",
+  "a": 36,
+  "b": 36,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-numbers-q4": {
+  "q": "b8f8ff61",
+  "a": 7,
+  "b": 7,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-numbers-q5": {
+  "q": "4156d99a",
+  "a": 24,
+  "b": 24,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-numbers-q6": {
+  "q": "55d54fde",
+  "a": 24,
+  "b": 24,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-numbers-q7": {
+  "q": "10440e1f",
+  "a": 2,
+  "b": 2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-numbers-q8": {
+  "q": "173c3713",
+  "a": 180,
+  "b": 180,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-numbers-q9": {
+  "q": "4cf9d9c6",
+  "a": 18,
+  "b": 18,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-numbers-q10": {
+  "q": "cb74b4ac",
+  "a": "5,082",
+  "b": "5,082",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-numbers-q11": {
+  "q": "10730950",
+  "a": 210,
+  "b": 210,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-percent-q1": {
+  "q": "320ed79c",
+  "a": 4,
+  "b": 4,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-percent-q2": {
+  "q": "d06ca32b",
+  "a": 240,
+  "b": 240,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-percent-q3": {
+  "q": "4e894cbc",
+  "a": 20,
+  "b": 20,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-percent-q4": {
+  "q": "155bfa52",
+  "a": 20,
+  "b": 20,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-percent-q5": {
+  "q": "0ba8e634",
+  "a": 60500,
+  "b": 60500,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-percent-q6": {
+  "q": "65cf4358",
+  "a": 28,
+  "b": 28,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-percent-q7": {
+  "q": "bb9f227f",
+  "a": 6000,
+  "b": 6000,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-percent-q8": {
+  "q": "6e5dd3db",
+  "a": 600,
+  "b": 600,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-percent-q9": {
+  "q": "685b6785",
+  "a": "an increase of 1 percentage point, or 25%",
+  "b": "an increase of 1 percentage point, or 25%",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-percent-q10": {
+  "q": "965abb50",
+  "a": 200,
+  "b": 200,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-percent-q11": {
+  "q": "f7e0f81a",
+  "a": 62.5,
+  "b": 62.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-profit-q1": {
+  "q": "0891a9c8",
+  "a": 25,
+  "b": 25,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-profit-q2": {
+  "q": "1b85ffae",
+  "a": 12.5,
+  "b": 12.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-profit-q3": {
+  "q": "a4454834",
+  "a": 840,
+  "b": 840,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-profit-q4": {
+  "q": "2bc334b1",
+  "a": 1,
+  "b": 1,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-profit-q5": {
+  "q": "5c03e565",
+  "a": 1200,
+  "b": 1200,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-profit-q6": {
+  "q": "920929bc",
+  "a": 2100,
+  "b": 2100,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-profit-q7": {
+  "q": "ac3ca0a2",
+  "a": 20,
+  "b": 20,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-profit-q8": {
+  "q": "0ed31885",
+  "a": 12.5,
+  "b": 12.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-profit-q9": {
+  "q": "9073ac9b",
+  "a": 10816,
+  "b": 10816,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-profit-q10": {
+  "q": "bc145ac1",
+  "a": 5,
+  "b": 5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-profit-q11": {
+  "q": "eca66237",
+  "a": "20%",
+  "b": "20%",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-profit-q12": {
+  "q": "0a0eeb53",
+  "a": 11.11,
+  "b": 11.1111,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-ratio-q1": {
+  "q": "c34e2065",
+  "a": 750,
+  "b": 750,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-ratio-q2": {
+  "q": "bbc78fff",
+  "a": 30,
+  "b": 30,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-ratio-q3": {
+  "q": "3fa4366b",
+  "a": 10,
+  "b": 10,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-ratio-q4": {
+  "q": "00061330",
+  "a": 1.5,
+  "b": 1.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-ratio-q5": {
+  "q": "430aeda9",
+  "a": 4800,
+  "b": 4800,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-ratio-q6": {
+  "q": "a08bb562",
+  "a": 32,
+  "b": 32,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-ratio-q7": {
+  "q": "486a7a94",
+  "a": 24,
+  "b": 24,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-ratio-q8": {
+  "q": "5aae19e1",
+  "a": 9,
+  "b": 9,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-ratio-q9": {
+  "q": "157e00fc",
+  "a": 10,
+  "b": 10,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-ratio-q10": {
+  "q": "cee680a8",
+  "a": 96,
+  "b": 96,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-average-q1": {
+  "q": "33403c71",
+  "a": 90,
+  "b": 90,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-average-q2": {
+  "q": "e6dca4b5",
+  "a": 26,
+  "b": 26,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-average-q3": {
+  "q": "0f6bf518",
+  "a": 54,
+  "b": 54,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-average-q4": {
+  "q": "2176894b",
+  "a": 74,
+  "b": 74,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-average-q5": {
+  "q": "374dad4f",
+  "a": 48,
+  "b": 48,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-average-q6": {
+  "q": "66fa0e0d",
+  "a": 10,
+  "b": 10,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-average-q7": {
+  "q": "b688b131",
+  "a": 45,
+  "b": 45,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-average-q8": {
+  "q": "e605fbf6",
+  "a": 62,
+  "b": 62,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-average-q9": {
+  "q": "7d032cf3",
+  "a": 7,
+  "b": 7,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-average-q10": {
+  "q": "cc58d74d",
+  "a": 5,
+  "b": 5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-tsd-q1": {
+  "q": "38eb0e8a",
+  "a": 20,
+  "b": 20,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-tsd-q2": {
+  "q": "0cab1232",
+  "a": 30,
+  "b": 30,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-tsd-q3": {
+  "q": "f8ce7a62",
+  "a": 12,
+  "b": 12,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-tsd-q4": {
+  "q": "caf9083b",
+  "a": 2,
+  "b": 2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-tsd-q5": {
+  "q": "0861ff5a",
+  "a": 40,
+  "b": 40,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-tsd-q6": {
+  "q": "fe1625c2",
+  "a": 3,
+  "b": 3,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-tsd-q7": {
+  "q": "431d5044",
+  "a": 28,
+  "b": 28,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-tsd-q8": {
+  "q": "90bfd218",
+  "a": 7.5,
+  "b": 7.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-tsd-q9": {
+  "q": "fe367990",
+  "a": 200,
+  "b": 200,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-tsd-q10": {
+  "q": "dbfc70e5",
+  "a": 40,
+  "b": 40,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-tsd-q11": {
+  "q": "2ae49952",
+  "a": 4,
+  "b": 4,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-work-q1": {
+  "q": "34b02c4f",
+  "a": 7.2,
+  "b": 7.2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-work-q2": {
+  "q": "c4b71b21",
+  "a": 30,
+  "b": 30,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-work-q3": {
+  "q": "d25c36a9",
+  "a": 16,
+  "b": 16,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-work-q4": {
+  "q": "60fa439a",
+  "a": 12,
+  "b": 12,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-work-q5": {
+  "q": "6ceb556b",
+  "a": 25,
+  "b": 25,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-work-q6": {
+  "q": "29266036",
+  "a": 10,
+  "b": 10,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-work-q7": {
+  "q": "4f001946",
+  "a": 12,
+  "b": 12,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-work-q8": {
+  "q": "85233897",
+  "a": 4,
+  "b": 4,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-work-q9": {
+  "q": "5b82d484",
+  "a": 540,
+  "b": 540,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-work-q10": {
+  "q": "9efa4ae7",
+  "a": 22.5,
+  "b": 22.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-pnc-q1": {
+  "q": "3b25baf6",
+  "a": 120,
+  "b": 120,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-pnc-q2": {
+  "q": "85df20de",
+  "a": 56,
+  "b": 56,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-pnc-q3": {
+  "q": "c328cb1b",
+  "a": 30,
+  "b": 30,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-pnc-q4": {
+  "q": "7081efe4",
+  "a": 60,
+  "b": 60,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-pnc-q5": {
+  "q": "373bacbd",
+  "a": 120,
+  "b": 120,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-pnc-q6": {
+  "q": "3fd1da88",
+  "a": 60,
+  "b": 60,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-pnc-q7": {
+  "q": "a2a21051",
+  "a": 48,
+  "b": 48,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-pnc-q8": {
+  "q": "912377ec",
+  "a": 72,
+  "b": 72,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-pnc-q9": {
+  "q": "d65ed92e",
+  "a": 190,
+  "b": 190,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-pnc-q10": {
+  "q": "9e5de618",
+  "a": 60,
+  "b": 60,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-pnc-q11": {
+  "q": "c3abec0e",
+  "a": 31,
+  "b": 31,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-pnc-q12": {
+  "q": "eb2c6672",
+  "a": 6,
+  "b": 6,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-pnc-q13": {
+  "q": "bd53e2df",
+  "a": 35,
+  "b": 35,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q1": {
+  "q": "5bd05cd6",
+  "a": "5/36",
+  "b": "5/36",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q2": {
+  "q": "67cec302",
+  "a": "7/8",
+  "b": "7/8",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q3": {
+  "q": "208e0400",
+  "a": 221,
+  "b": 221,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q4": {
+  "q": "5bddbb14",
+  "a": 0.3571,
+  "b": 0.357,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q5": {
+  "q": "cee79763",
+  "a": 0.7,
+  "b": 0.7,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q6": {
+  "q": "19cf2660",
+  "a": 0.4,
+  "b": 0.4,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q7": {
+  "q": "9e34c319",
+  "a": 16.6667,
+  "b": 16.7,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q8": {
+  "q": "440db06b",
+  "a": 3.5,
+  "b": 3.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q9": {
+  "q": "53d721cc",
+  "a": 0.375,
+  "b": 0.375,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q10": {
+  "q": "f6d4cf23",
+  "a": 0.6667,
+  "b": 0.667,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q11": {
+  "q": "6cfdd7a4",
+  "a": "4/13",
+  "b": "4/13",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q12": {
+  "q": "47729371",
+  "a": 6,
+  "b": 6,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q13": {
+  "q": "78159800",
+  "a": "2/3",
+  "b": "2/3",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-probability-q14": {
+  "q": "8e0d1c19",
+  "a": 0.333,
+  "b": 0.333,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-algebra-q1": {
+  "q": "84f43dd9",
+  "a": 6,
+  "b": 6,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-algebra-q2": {
+  "q": "9cfd5b30",
+  "a": 16,
+  "b": 16,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-algebra-q3": {
+  "q": "a6138a6e",
+  "a": 39,
+  "b": 39,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-algebra-q4": {
+  "q": "9afe1d3c",
+  "a": 670,
+  "b": 670,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-algebra-q5": {
+  "q": "1f43383c",
+  "a": 16,
+  "b": 16,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-algebra-q6": {
+  "q": "185896df",
+  "a": 12,
+  "b": 12,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-algebra-q7": {
+  "q": "78a804e4",
+  "a": 0.903,
+  "b": 0.903,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-algebra-q8": {
+  "q": "706233b4",
+  "a": 6,
+  "b": 6,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-algebra-q9": {
+  "q": "037a9e41",
+  "a": 4,
+  "b": 4,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-algebra-q10": {
+  "q": "de585293",
+  "a": 237.5,
+  "b": 237.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-algebra-q11": {
+  "q": "8779f215",
+  "a": 1540,
+  "b": 1540,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "q-algebra-q12": {
+  "q": "2a0ee677",
+  "a": 162,
+  "b": 162,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-series-q1": {
+  "q": "dc252219",
+  "a": 42,
+  "b": 42,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-series-q2": {
+  "q": "a011dae2",
+  "a": 65,
+  "b": 65,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-series-q3": {
+  "q": "3db142ff",
+  "a": 21,
+  "b": 21,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-series-q4": {
+  "q": "4c519a56",
+  "a": 169,
+  "b": 169,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-series-q5": {
+  "q": "140dcfae",
+  "a": 95,
+  "b": 95,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-series-q6": {
+  "q": "334b1123",
+  "a": 37,
+  "b": 37,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-series-q7": {
+  "q": "b8c708f1",
+  "a": 720,
+  "b": 720,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-series-q8": {
+  "q": "e0a6fc37",
+  "a": "EPH",
+  "b": "EPH",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-series-q9": {
+  "q": "86fe66b6",
+  "a": 26,
+  "b": 26,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-series-q10": {
+  "q": "86788ae9",
+  "a": "28",
+  "b": "28",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-series-q11": {
+  "q": "a59ec913",
+  "a": "Artist",
+  "b": "Artist",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-series-q12": {
+  "q": "8c436620",
+  "a": "pa",
+  "b": "pa",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-series-q13": {
+  "q": "1d936151",
+  "a": "U",
+  "b": "U",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-arrangement-q1": {
+  "q": "5006588f",
+  "a": 30,
+  "b": 30,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-arrangement-q2": {
+  "q": "5b8928e6",
+  "a": 27,
+  "b": 27,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-arrangement-q3": {
+  "q": "dc5f2ffd",
+  "a": 29,
+  "b": 29,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-arrangement-q4": {
+  "q": "61b3442e",
+  "a": "B",
+  "b": "B",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-arrangement-q5": {
+  "q": "1ad0846f",
+  "a": "C",
+  "b": "C",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-arrangement-q6": {
+  "q": "6db43eb2",
+  "a": "anticlockwise",
+  "b": "anticlockwise",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-arrangement-q7": {
+  "q": "40e92e25",
+  "a": "S",
+  "b": "S",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-arrangement-q8": {
+  "q": "86c674c4",
+  "a": 43,
+  "b": 43,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-arrangement-q9": {
+  "q": "ba34d61d",
+  "a": "P",
+  "b": "P",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-deduction-q1": {
+  "q": "7f4d34d5",
+  "a": "Follows",
+  "b": "Follows",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-deduction-q2": {
+  "q": "e33f453f",
+  "a": "Does not follow",
+  "b": "Does not follow",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-deduction-q3": {
+  "q": "1f094e29",
+  "a": "Neither follows",
+  "b": "Neither follows",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-deduction-q4": {
+  "q": "34c32a01",
+  "a": "Sister",
+  "b": "Sister",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-deduction-q5": {
+  "q": "274859c1",
+  "a": "Granddaughter",
+  "b": "Granddaughter",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-deduction-q6": {
+  "q": "72559103",
+  "a": 5,
+  "b": 5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-deduction-q7": {
+  "q": "d2dd5590",
+  "a": "East",
+  "b": "East",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-deduction-q8": {
+  "q": "336bdc63",
+  "a": 10,
+  "b": 10,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-deduction-q9": {
+  "q": "213c3033",
+  "a": "Both together are sufficient",
+  "b": "Both together are sufficient",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-deduction-q10": {
+  "q": "6535b249",
+  "a": "People want whiter teeth",
+  "b": "People want whiter teeth",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "lr-deduction-q11": {
+  "q": "60f66e4d",
+  "a": "South",
+  "b": "South",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "di-basics-q1": {
+  "q": "8db2e40b",
+  "a": 25,
+  "b": 25,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "di-basics-q2": {
+  "q": "e5d88089",
+  "a": "Q4",
+  "b": "Q4",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "di-basics-q3": {
+  "q": "67b4d171",
+  "a": 180,
+  "b": 180,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "di-basics-q4": {
+  "q": "ee369043",
+  "a": 54,
+  "b": 54,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "di-basics-q5": {
+  "q": "69a0a3c3",
+  "a": 20,
+  "b": 20,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "di-basics-q6": {
+  "q": "c8228159",
+  "a": 30,
+  "b": 30,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "di-basics-q7": {
+  "q": "04811d0d",
+  "a": "B has the larger absolute increase, and A the larger percentage increase",
+  "b": "B has the larger absolute increase, and A the larger percentage increase",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "di-basics-q8": {
+  "q": "7413c0a1",
+  "a": 33,
+  "b": 33,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "di-basics-q9": {
+  "q": "e0abb266",
+  "a": 3,
+  "b": 3,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "di-basics-q10": {
+  "q": "21df4e7d",
+  "a": 3,
+  "b": 3,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "di-basics-q11": {
+  "q": "447aa79a",
+  "a": "37/52",
+  "b": "37/52",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "verbal-q1": {
+  "q": "a06d00df",
+  "a": "The list of items is long.",
+  "b": "The list of items is long.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "verbal-q2": {
+  "q": "87fc1a87",
+  "a": "has",
+  "b": "has",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "verbal-q3": {
+  "q": "e55001fb",
+  "a": "were",
+  "b": "were",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "verbal-q4": {
+  "q": "e0140eb9",
+  "a": "since",
+  "b": "since",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "verbal-q5": {
+  "q": "19777110",
+  "a": "the best player",
+  "b": "the best player",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "verbal-q6": {
+  "q": "df065b0a",
+  "a": "affect",
+  "b": "affect",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "verbal-q7": {
+  "q": "c72a3ebe",
+  "a": "She likes reading, swimming and cycling.",
+  "b": "She likes reading, swimming and cycling.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "verbal-q8": {
+  "q": "e9dc63c6",
+  "a": "me",
+  "b": "me",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "verbal-q9": {
+  "q": "2649fac1",
+  "a": "are",
+  "b": "are",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "verbal-q10": {
+  "q": "c806abe8",
+  "a": "is the smallest step beyond what the passage says",
+  "b": "is the smallest step beyond what the passage says",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "verbal-q11": {
+  "q": "979d12ba",
+  "a": "There are fewer people today.",
+  "b": "There are fewer people today.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "verbal-q12": {
+  "q": "1802f4b1",
+  "a": "names the topic and needs no earlier sentence",
+  "b": "names the topic and needs no earlier sentence",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "puzzles-q1": {
+  "q": "4bc6dbec",
+  "a": 2,
+  "b": 2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "puzzles-q2": {
+  "q": "8b539566",
+  "a": 7,
+  "b": 7,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "puzzles-q3": {
+  "q": "2e1e4901",
+  "a": 17,
+  "b": 17,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "puzzles-q4": {
+  "q": "f9db8179",
+  "a": 14,
+  "b": 14,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "puzzles-q5": {
+  "q": "ab0a4614",
+  "a": 10,
+  "b": 10,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "puzzles-q6": {
+  "q": "d843c7d5",
+  "a": 12,
+  "b": 12,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "puzzles-q7": {
+  "q": "3883f74a",
+  "a": 12,
+  "b": 12,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "puzzles-q8": {
+  "q": "c6781dfb",
+  "a": 204,
+  "b": 204,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "puzzles-q9": {
+  "q": "3a65482d",
+  "a": 6,
+  "b": 6,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "puzzles-q10": {
+  "q": "00dd2df6",
+  "a": 45,
+  "b": 45,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "puzzles-q11": {
+  "q": "9b7e9110",
+  "a": 3,
+  "b": 3,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "puzzles-q12": {
+  "q": "90cc8d97",
+  "a": 1296,
+  "b": 1296,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "puzzles-q13": {
+  "q": "6450d77d",
+  "a": 23,
+  "b": 23,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-descriptive-q1": {
+  "q": "8ef3e08b",
+  "a": "right-skewed",
+  "b": "right-skewed",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-descriptive-q2": {
+  "q": "51c04f49",
+  "a": 15.5,
+  "b": 15.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-descriptive-q3": {
+  "q": "acee6b86",
+  "a": 8,
+  "b": 8,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-descriptive-q4": {
+  "q": "adc7f025",
+  "a": 95,
+  "b": 95,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-descriptive-q5": {
+  "q": "aaf3c2fd",
+  "a": 2.5,
+  "b": 2.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-descriptive-q6": {
+  "q": "151ea15a",
+  "a": "is multiplied by 3",
+  "b": "is multiplied by 3",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-descriptive-q7": {
+  "q": "e0dfdc65",
+  "a": "is unchanged",
+  "b": "is unchanged",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-descriptive-q8": {
+  "q": "7a4101c6",
+  "a": "the mean comes from the same sample, which makes the spread look too small",
+  "b": "the mean comes from the same sample, which makes the spread look too small",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-descriptive-q9": {
+  "q": "110e8da8",
+  "a": "median",
+  "b": "median",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-descriptive-q10": {
+  "q": "f1fe322d",
+  "a": "a confounder (hot weather) drives both",
+  "b": "a confounder (hot weather) drives both",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-descriptive-q11": {
+  "q": "6068e3a8",
+  "a": 95,
+  "b": 95,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-descriptive-q12": {
+  "q": "3e0bc300",
+  "a": "fatter tails than normal",
+  "b": "fatter tails than normal",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-distributions-q1": {
+  "q": "89769ef7",
+  "a": 3,
+  "b": 3,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-distributions-q2": {
+  "q": "780b086a",
+  "a": 2.1,
+  "b": 2.1,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-distributions-q3": {
+  "q": "90fac829",
+  "a": "Poisson",
+  "b": "Poisson",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-distributions-q4": {
+  "q": "612ca54f",
+  "a": 2,
+  "b": 2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-distributions-q5": {
+  "q": "009752c2",
+  "a": "the sample mean is approximately normal",
+  "b": "the sample mean is approximately normal",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-distributions-q6": {
+  "q": "f384b59c",
+  "a": 36,
+  "b": 36,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-distributions-q7": {
+  "q": "a9d804e3",
+  "a": 5,
+  "b": 5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-distributions-q8": {
+  "q": "1c2d9dc4",
+  "a": 0.1353,
+  "b": 0.135,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-distributions-q9": {
+  "q": "621c640b",
+  "a": "four times as large",
+  "b": "four times as large",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-distributions-q10": {
+  "q": "21232015",
+  "a": "the standard deviation is estimated from a small sample",
+  "b": "the standard deviation is estimated from a small sample",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-distributions-q11": {
+  "q": "13736d3d",
+  "a": 0.86,
+  "b": 0.86,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-distributions-q12": {
+  "q": "a0745725",
+  "a": 2.9167,
+  "b": 2.92,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-distributions-q13": {
+  "q": "af4e63c1",
+  "a": "Exponential",
+  "b": "Exponential",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q1": {
+  "q": "ff0193ca",
+  "a": "data this extreme would appear about 3% of the time if the null were true",
+  "b": "data this extreme would appear about 3% of the time if the null were true",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q2": {
+  "q": "3f3986fe",
+  "a": "rejecting a null hypothesis that is true",
+  "b": "rejecting a null hypothesis that is true",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q3": {
+  "q": "de6aeb73",
+  "a": "Paired t-test",
+  "b": "Paired t-test",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q4": {
+  "q": "26da156d",
+  "a": "Chi-square test of independence",
+  "b": "Chi-square test of independence",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q5": {
+  "q": "e5e7ca17",
+  "a": "ANOVA",
+  "b": "ANOVA",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q6": {
+  "q": "a7d94322",
+  "a": 51.96,
+  "b": 51.96,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q7": {
+  "q": "2fe0b563",
+  "a": 0.02,
+  "b": 0.02,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q8": {
+  "q": "2e2ebae2",
+  "a": "raises power",
+  "b": "raises power",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q9": {
+  "q": "de0c8393",
+  "a": "1",
+  "b": "1",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q10": {
+  "q": "50fe30d7",
+  "a": "the data don't give enough evidence against H₀",
+  "b": "the data don't give enough evidence against H₀",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q11": {
+  "q": "b9163bc3",
+  "a": 16,
+  "b": 16,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q12": {
+  "q": "5f6e6446",
+  "a": "Don't ship on this result, and check if the test was large enough",
+  "b": "Don't ship on this result, and check if the test was large enough",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q13": {
+  "q": "4359d9b1",
+  "a": "important groups differ, and each must be in the sample",
+  "b": "important groups differ, and each must be in the sample",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-inference-q14": {
+  "q": "ba350a8b",
+  "a": "not significant, because 0 lies inside the interval",
+  "b": "not significant, because 0 lies inside the interval",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-regression-q1": {
+  "q": "4dc9407c",
+  "a": "y is 3 higher on average when x is one higher",
+  "b": "y is 3 higher on average when x is one higher",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-regression-q2": {
+  "q": "c9a6a828",
+  "a": 0.8,
+  "b": 0.8,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-regression-q3": {
+  "q": "88d4ce6f",
+  "a": "stay the same or rise",
+  "b": "stay the same or rise",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-regression-q4": {
+  "q": "0012ae2f",
+  "a": "heteroscedasticity",
+  "b": "heteroscedasticity",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-regression-q5": {
+  "q": "fbc41fc6",
+  "a": "single coefficients: they become unstable",
+  "b": "single coefficients: they become unstable",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-regression-q6": {
+  "q": "5f9ede36",
+  "a": 4,
+  "b": 4,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-regression-q7": {
+  "q": "e9255d95",
+  "a": 0.5,
+  "b": 0.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-regression-q8": {
+  "q": "04d63fa4",
+  "a": 1.9997,
+  "b": 2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-regression-q9": {
+  "q": "a28e43ba",
+  "a": "2 dummies",
+  "b": "2 dummies",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-regression-q10": {
+  "q": "c50f1ea3",
+  "a": "y changes by about b% when x changes by 1%",
+  "b": "y changes by about b% when x changes by 1%",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-regression-q11": {
+  "q": "c5d3f19f",
+  "a": "maximum likelihood",
+  "b": "maximum likelihood",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "stats-regression-q12": {
+  "q": "676cba88",
+  "a": "the other predictors explain most of this one",
+  "b": "the other predictors explain most of this one",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-viz-q1": {
+  "q": "e22c54c2",
+  "a": "Histogram",
+  "b": "Histogram",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-viz-q2": {
+  "q": "dbbebea6",
+  "a": "Q1 to Q3",
+  "b": "Q1 to Q3",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-viz-q3": {
+  "q": "6dab24c6",
+  "a": "median",
+  "b": "median",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-viz-q4": {
+  "q": "5a1f771a",
+  "a": "MNAR",
+  "b": "MNAR",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-viz-q5": {
+  "q": "771d5262",
+  "a": "Simpson's paradox",
+  "b": "Simpson's paradox",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-viz-q6": {
+  "q": "ccfbfc34",
+  "a": 20,
+  "b": 20,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-viz-q7": {
+  "q": "7e326f11",
+  "a": 2000,
+  "b": 2000,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-viz-q8": {
+  "q": "aa948f89",
+  "a": 45,
+  "b": 45,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-viz-q9": {
+  "q": "d5982364",
+  "a": "What does one row represent?",
+  "b": "What does one row represent?",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-viz-q10": {
+  "q": "09c7eed5",
+  "a": "the eye compares lengths, and a cut axis distorts them",
+  "b": "the eye compares lengths, and a cut axis distorts them",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-viz-q11": {
+  "q": "5b7f1984",
+  "a": 400,
+  "b": 400,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-viz-q12": {
+  "q": "1c66ffdb",
+  "a": "grouped box plots",
+  "b": "grouped box plots",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-viz-q13": {
+  "q": "5ae0bc64",
+  "a": "leakage: the mean contains values from the test set",
+  "b": "leakage: the mean contains values from the test set",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-foundations-q1": {
+  "q": "707098ef",
+  "a": "regression",
+  "b": "regression",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-foundations-q2": {
+  "q": "4944c6f2",
+  "a": "overfitting",
+  "b": "overfitting",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-foundations-q3": {
+  "q": "f664e1a7",
+  "a": "high bias",
+  "b": "high bias",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-foundations-q4": {
+  "q": "dd33fb59",
+  "a": "Adding many more features",
+  "b": "Adding many more features",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-foundations-q5": {
+  "q": "b742431a",
+  "a": "data leakage",
+  "b": "data leakage",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-foundations-q6": {
+  "q": "bc58fd3b",
+  "a": "the most recent period, after the training period",
+  "b": "the most recent period, after the training period",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-foundations-q7": {
+  "q": "dd35a935",
+  "a": 800,
+  "b": 800,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-foundations-q8": {
+  "q": "d99f037e",
+  "a": "hyperparameters",
+  "b": "hyperparameters",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-foundations-q9": {
+  "q": "c81628cb",
+  "a": "the value is known only after a default: target leakage",
+  "b": "the value is known only after a default: target leakage",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-foundations-q10": {
+  "q": "cc604c22",
+  "a": "bias² + variance + irreducible noise",
+  "b": "bias² + variance + irreducible noise",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-foundations-q11": {
+  "q": "15733723",
+  "a": "once, for the final estimate",
+  "b": "once, for the final estimate",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-foundations-q12": {
+  "q": "cd45669c",
+  "a": "use group k-fold, so that each customer is in one fold only",
+  "b": "use group k-fold, so that each customer is in one fold only",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q1": {
+  "q": "d47e9301",
+  "a": 1.7,
+  "b": 1.7,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q2": {
+  "q": "1aa2d480",
+  "a": 3.2,
+  "b": 3.2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q3": {
+  "q": "45cfa63b",
+  "a": "the loss to oscillate or diverge",
+  "b": "the loss to oscillate or diverge",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q4": {
+  "q": "942378ba",
+  "a": "L1 (Lasso)",
+  "b": "L1 (Lasso)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q5": {
+  "q": "7d4e201e",
+  "a": "increases bias and reduces variance",
+  "b": "increases bias and reduces variance",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q6": {
+  "q": "baabccc6",
+  "a": "log loss is convex here and equals maximum likelihood",
+  "b": "log loss is convex here and equals maximum likelihood",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q7": {
+  "q": "9f723198",
+  "a": 0.5,
+  "b": 0.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q8": {
+  "q": "78c3090b",
+  "a": 0.223144,
+  "b": 0.223,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q9": {
+  "q": "17a46782",
+  "a": "stronger regularisation",
+  "b": "stronger regularisation",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q10": {
+  "q": "4feb55d2",
+  "a": "The penalty depends on coefficient size, and so on the units",
+  "b": "The penalty depends on coefficient size, and so on the units",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q11": {
+  "q": "76d69828",
+  "a": 0.3,
+  "b": 0.3,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q12": {
+  "q": "e9a9cb62",
+  "a": "is cheaper per step and still fairly stable",
+  "b": "is cheaper per step and still fairly stable",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q13": {
+  "q": "01cfaba7",
+  "a": 2.5,
+  "b": 2.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-linear-q14": {
+  "q": "18c6893f",
+  "a": "share the weight between them",
+  "b": "share the weight between them",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-classifiers-q1": {
+  "q": "bee0d463",
+  "a": 5,
+  "b": 5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-classifiers-q2": {
+  "q": "1cbbcbd7",
+  "a": 7,
+  "b": 7,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-classifiers-q3": {
+  "q": "fc3dc268",
+  "a": "high variance",
+  "b": "high variance",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-classifiers-q4": {
+  "q": "5c73442b",
+  "a": "Features with large ranges dominate the distance",
+  "b": "Features with large ranges dominate the distance",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-classifiers-q5": {
+  "q": "490136e1",
+  "a": "features are independent of each other within a class",
+  "b": "features are independent of each other within a class",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-classifiers-q6": {
+  "q": "d591bdf9",
+  "a": "a zero probability for a value never seen in a class",
+  "b": "a zero probability for a value never seen in a class",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-classifiers-q7": {
+  "q": "26ee6022",
+  "a": "the points on or inside the margin",
+  "b": "the points on or inside the margin",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-classifiers-q8": {
+  "q": "58f127e9",
+  "a": "work in a space of many dimensions without computing its coordinates",
+  "b": "work in a space of many dimensions without computing its coordinates",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-classifiers-q9": {
+  "q": "49007220",
+  "a": "overfitting",
+  "b": "overfitting",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-classifiers-q10": {
+  "q": "de5a1760",
+  "a": 0.769231,
+  "b": 0.769,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-classifiers-q11": {
+  "q": "14d13cb8",
+  "a": "Naive Bayes",
+  "b": "Naive Bayes",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-classifiers-q12": {
+  "q": "ab5c98c0",
+  "a": "it stores the data and does the work when it predicts",
+  "b": "it stores the data and does the work when it predicts",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q1": {
+  "q": "cef9a71c",
+  "a": 0.375,
+  "b": 0.375,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q2": {
+  "q": "f9ad3573",
+  "a": 1,
+  "b": 1,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q3": {
+  "q": "f720939d",
+  "a": 0.333333,
+  "b": 0.333,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q4": {
+  "q": "3a7ee477",
+  "a": "variance",
+  "b": "variance",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q5": {
+  "q": "aa6ee45e",
+  "a": "Each split looks at a random subset of the features",
+  "b": "Each split looks at a random subset of the features",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q6": {
+  "q": "8969b2ed",
+  "a": "the errors (negative gradient) of the trees so far",
+  "b": "the errors (negative gradient) of the trees so far",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q7": {
+  "q": "13cdab26",
+  "a": "more trees",
+  "b": "more trees",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q8": {
+  "q": "2c1cae6c",
+  "a": "Adding too many boosting rounds can overfit",
+  "b": "Adding too many boosting rounds can overfit",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q9": {
+  "q": "8289c473",
+  "a": "37%",
+  "b": "37%",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q10": {
+  "q": "a78b60da",
+  "a": "a split depends only on the order of the values",
+  "b": "a split depends only on the order of the values",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q11": {
+  "q": "953d6984",
+  "a": "features with many distinct values",
+  "b": "features with many distinct values",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q12": {
+  "q": "84f7d0cb",
+  "a": "CatBoost",
+  "b": "CatBoost",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q13": {
+  "q": "c2f1e87d",
+  "a": "variance; bias",
+  "b": "variance; bias",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-trees-q14": {
+  "q": "0bbaa463",
+  "a": "learning at each split to which side they should go",
+  "b": "learning at each split to which side they should go",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-unsupervised-q1": {
+  "q": "f087d167",
+  "a": "the number of clusters",
+  "b": "the number of clusters",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-unsupervised-q2": {
+  "q": "0c749dc8",
+  "a": "within-cluster sum of squares against k",
+  "b": "within-cluster sum of squares against k",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-unsupervised-q3": {
+  "q": "7fdfac03",
+  "a": "Features with large ranges would dominate the distances and variances",
+  "b": "Features with large ranges would dominate the distances and variances",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-unsupervised-q4": {
+  "q": "7703d27d",
+  "a": "DBSCAN",
+  "b": "DBSCAN",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-unsupervised-q5": {
+  "q": "1950515c",
+  "a": 50,
+  "b": 50,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-unsupervised-q6": {
+  "q": "97e0072e",
+  "a": 2,
+  "b": 2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-unsupervised-q7": {
+  "q": "9e5a367c",
+  "a": "uncorrelated linear combinations of the features",
+  "b": "uncorrelated linear combinations of the features",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-unsupervised-q8": {
+  "q": "31fb2fc7",
+  "a": 7,
+  "b": 7,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-unsupervised-q9": {
+  "q": "b5678670",
+  "a": 0.6,
+  "b": 0.6,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-unsupervised-q10": {
+  "q": "5b1483b6",
+  "a": "butter is twice as likely in baskets with bread as in all baskets",
+  "b": "butter is twice as likely in baskets with bread as in all baskets",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-unsupervised-q11": {
+  "q": "eb158cf3",
+  "a": 0.5,
+  "b": 0.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-unsupervised-q12": {
+  "q": "df2c437f",
+  "a": "are separated from the rest by few random splits",
+  "b": "are separated from the rest by few random splits",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-unsupervised-q13": {
+  "q": "8e895e5d",
+  "a": "it ignores the target and may drop a direction that predicts it",
+  "b": "it ignores the target and may drop a direction that predicts it",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q1": {
+  "q": "cfaf7ff5",
+  "a": 0.8,
+  "b": 0.8,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q2": {
+  "q": "762a7c49",
+  "a": 0.666667,
+  "b": 0.667,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q3": {
+  "q": "60e6104a",
+  "a": 0.727471,
+  "b": 0.727,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q4": {
+  "q": "bb30bf1e",
+  "a": 0.96,
+  "b": 0.96,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q5": {
+  "q": "7fef7e6d",
+  "a": "is also reached by predicting \"no fraud\" for everything",
+  "b": "is also reached by predicting \"no fraud\" for everything",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q6": {
+  "q": "2b7669d0",
+  "a": "Recall",
+  "b": "Recall",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q7": {
+  "q": "66da80ec",
+  "a": "raise recall or leave it as it is",
+  "b": "raise recall or leave it as it is",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q8": {
+  "q": "7c71f884",
+  "a": "ranks no better than chance",
+  "b": "ranks no better than chance",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q9": {
+  "q": "1d1b55d5",
+  "a": "Precision–recall",
+  "b": "Precision–recall",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q10": {
+  "q": "39421756",
+  "a": 0.48,
+  "b": 0.48,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q11": {
+  "q": "c5eb82e3",
+  "a": 2,
+  "b": 2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q12": {
+  "q": "92f8b709",
+  "a": 2.16,
+  "b": 2.16,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q13": {
+  "q": "54362f54",
+  "a": "gives large errors more weight",
+  "b": "gives large errors more weight",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q14": {
+  "q": "39b724d9",
+  "a": "0.02",
+  "b": "0.02",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q15": {
+  "q": "e34c75f1",
+  "a": "gives every class the same weight, whatever its size",
+  "b": "gives every class the same weight, whatever its size",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q16": {
+  "q": "a456f1e7",
+  "a": "of the cases with predicted probability p, about a share p is positive",
+  "b": "of the cases with predicted probability p, about a share p is positive",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-metrics-q17": {
+  "q": "f2a7c13c",
+  "a": 0.9,
+  "b": 0.9,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-features-q1": {
+  "q": "7c682e9e",
+  "a": "Random forest",
+  "b": "Random forest",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-features-q2": {
+  "q": "78d4b85c",
+  "a": "it gives a very wide and mostly empty matrix",
+  "b": "it gives a very wide and mostly empty matrix",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-features-q3": {
+  "q": "9decaddd",
+  "a": "the label of each row would leak into its own feature",
+  "b": "the label of each row would leak into its own feature",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-features-q4": {
+  "q": "5a7ccaa4",
+  "a": "to the training folds only",
+  "b": "to the training folds only",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-features-q5": {
+  "q": "6d894658",
+  "a": "count errors on the rare class more",
+  "b": "count errors on the rare class more",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-features-q6": {
+  "q": "c6e640a2",
+  "a": -1.1,
+  "b": -1.1,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-features-q7": {
+  "q": "22c8b661",
+  "a": 0.716704,
+  "b": 0.72,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-features-q8": {
+  "q": "e2e3c10f",
+  "a": "it tries more distinct values of the settings that matter",
+  "b": "it tries more distinct values of the settings that matter",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-features-q9": {
+  "q": "ef40cc03",
+  "a": "make sure that preprocessing is fitted on training folds only",
+  "b": "make sure that preprocessing is fitted on training folds only",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-features-q10": {
+  "q": "12e7246e",
+  "a": "a category may appear that was not in the training data",
+  "b": "a category may appear that was not in the training data",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-features-q11": {
+  "q": "f7c74971",
+  "a": "both parts have the same class shares",
+  "b": "both parts have the same class shares",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-features-q12": {
+  "q": "9a88bf01",
+  "a": "check whether it is recorded only after the outcome",
+  "b": "check whether it is recorded only after the outcome",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-features-q13": {
+  "q": "6b1c5957",
+  "a": "compresses the long tail",
+  "b": "compresses the long tail",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-timeseries-q1": {
+  "q": "352f894a",
+  "a": 110,
+  "b": 110,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-timeseries-q2": {
+  "q": "a583b0d2",
+  "a": 106,
+  "b": 106,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-timeseries-q3": {
+  "q": "6abdae92",
+  "a": 17,
+  "b": 17,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-timeseries-q4": {
+  "q": "e344b5aa",
+  "a": 1.25,
+  "b": 1.25,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-timeseries-q5": {
+  "q": "e9985aec",
+  "a": "multiplicative",
+  "b": "multiplicative",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-timeseries-q6": {
+  "q": "686550e3",
+  "a": "remove the trend and get a stable mean",
+  "b": "remove the trend and get a stable mean",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-timeseries-q7": {
+  "q": "f964ad20",
+  "a": "train on earlier periods and validate on later ones",
+  "b": "train on earlier periods and validate on later ones",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-timeseries-q8": {
+  "q": "85c7ac43",
+  "a": "react faster to recent values",
+  "b": "react faster to recent values",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-timeseries-q9": {
+  "q": "0604a45d",
+  "a": 15.874508,
+  "b": 15.9,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-timeseries-q10": {
+  "q": "5ef1c74e",
+  "a": 32900,
+  "b": 32900,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-timeseries-q11": {
+  "q": "454feae1",
+  "a": "the value of the same month last year",
+  "b": "the value of the same month last year",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-timeseries-q12": {
+  "q": "6cabb13f",
+  "a": 10,
+  "b": 10,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q1": {
+  "q": "c2108f5c",
+  "a": "ReLU",
+  "b": "ReLU",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q2": {
+  "q": "4c0f03cc",
+  "a": 2,
+  "b": 2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q3": {
+  "q": "98e23768",
+  "a": "a single linear model",
+  "b": "a single linear model",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q4": {
+  "q": "47eacf3a",
+  "a": "softmax with categorical cross-entropy",
+  "b": "softmax with categorical cross-entropy",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q5": {
+  "q": "9d44de38",
+  "a": 55,
+  "b": 55,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q6": {
+  "q": "b2dbc047",
+  "a": 40,
+  "b": 40,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q7": {
+  "q": "15e04af1",
+  "a": "turned off",
+  "b": "turned off",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q8": {
+  "q": "816387a4",
+  "a": "sigmoid or tanh in deep networks",
+  "b": "sigmoid or tanh in deep networks",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q9": {
+  "q": "518d1a56",
+  "a": "the chain rule, from the output back to the input",
+  "b": "the chain rule, from the output back to the input",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q10": {
+  "q": "9f54f414",
+  "a": "momentum and a step size for each parameter",
+  "b": "momentum and a step size for each parameter",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q11": {
+  "q": "2ec2e5c4",
+  "a": "keeps layer inputs in a stable range, which speeds up training",
+  "b": "keeps layer inputs in a stable range, which speeds up training",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q12": {
+  "q": "fd23e68c",
+  "a": 0.5,
+  "b": 0.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q13": {
+  "q": "2e615818",
+  "a": "give gradients a direct path back",
+  "b": "give gradients a direct path back",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-basics-q14": {
+  "q": "f2b30f9e",
+  "a": "gradient-boosted trees",
+  "b": "gradient-boosted trees",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-architectures-q1": {
+  "q": "3e31bea8",
+  "a": 28,
+  "b": 28,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-architectures-q2": {
+  "q": "d087e1c4",
+  "a": 28,
+  "b": 28,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-architectures-q3": {
+  "q": "e556d240",
+  "a": 448,
+  "b": 448,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-architectures-q4": {
+  "q": "678c7598",
+  "a": 14,
+  "b": 14,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-architectures-q5": {
+  "q": "fc84582b",
+  "a": "one filter is used at every position of the image",
+  "b": "one filter is used at every position of the image",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-architectures-q6": {
+  "q": "975db53b",
+  "a": "shrink the map and allow small shifts",
+  "b": "shrink the map and allow small shifts",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-architectures-q7": {
+  "q": "35931d8c",
+  "a": "gradients that vanish or explode over many steps",
+  "b": "gradients that vanish or explode over many steps",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-architectures-q8": {
+  "q": "492edfe8",
+  "a": "forget, input, output",
+  "b": "forget, input, output",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-architectures-q9": {
+  "q": "20c18b26",
+  "a": "squeezing the whole input into one vector of fixed length",
+  "b": "squeezing the whole input into one vector of fixed length",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-architectures-q10": {
+  "q": "41599dd1",
+  "a": "the dot product of the user's and the item's vector",
+  "b": "the dot product of the user's and the item's vector",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-architectures-q11": {
+  "q": "63a4d039",
+  "a": "new users or items without any history",
+  "b": "new users or items without any history",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-architectures-q12": {
+  "q": "6c5bb6bb",
+  "a": "high reconstruction error",
+  "b": "high reconstruction error",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-architectures-q13": {
+  "q": "98bd2295",
+  "a": "starting from trained weights and tuning the last layers",
+  "b": "starting from trained weights and tuning the last layers",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q1": {
+  "q": "f3de2dc4",
+  "a": "appear in almost every document",
+  "b": "appear in almost every document",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q2": {
+  "q": "c64ec478",
+  "a": "more random and varied",
+  "b": "more random and varied",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q3": {
+  "q": "b66bdc98",
+  "a": "weigh the other tokens when it builds its vector",
+  "b": "weigh the other tokens when it builds its vector",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q4": {
+  "q": "680c5957",
+  "a": "attention alone ignores the order of the tokens",
+  "b": "attention alone ignores the order of the tokens",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q5": {
+  "q": "b7e6d1fd",
+  "a": "masked language modelling",
+  "b": "masked language modelling",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q6": {
+  "q": "33f0eb73",
+  "a": "trains small added matrices and keeps the base model frozen",
+  "b": "trains small added matrices and keeps the base model frozen",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q7": {
+  "q": "f2bc76ac",
+  "a": "builds rare and new words from known pieces",
+  "b": "builds rare and new words from known pieces",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q8": {
+  "q": "13dd0bd0",
+  "a": "Give it the policy text and ask for citations",
+  "b": "Give it the policy text and ask for citations",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q9": {
+  "q": "f1eec0c4",
+  "a": "putting a few worked examples in the prompt",
+  "b": "putting a few worked examples in the prompt",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q10": {
+  "q": "0753ce11",
+  "a": 0.5,
+  "b": 0.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q11": {
+  "q": "90b686ba",
+  "a": "predict the next token",
+  "b": "predict the next token",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q12": {
+  "q": "0527072b",
+  "a": "the largest number of tokens it can use at once",
+  "b": "the largest number of tokens it can use at once",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q13": {
+  "q": "2edb6240",
+  "a": "summaries, by the word sequences shared with a reference",
+  "b": "summaries, by the word sequences shared with a reference",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "nlp-llm-q14": {
+  "q": "03648e85",
+  "a": "the smallest set of top tokens with a total of at least 0.9",
+  "b": "the smallest set of top tokens with a total of at least 0.9",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q1": {
+  "q": "d1bca7bd",
+  "a": "Retrieval-Augmented Generation",
+  "b": "Retrieval-Augmented Generation",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q2": {
+  "q": "c0204581",
+  "a": "current or private facts, with sources",
+  "b": "current or private facts, with sources",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q3": {
+  "q": "ddcc9d4c",
+  "a": "blur the embedding and waste context",
+  "b": "blur the embedding and waste context",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q4": {
+  "q": "f5483bd3",
+  "a": "search by meaning (vectors) and by keywords",
+  "b": "search by meaning (vectors) and by keywords",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q5": {
+  "q": "93d73c7d",
+  "a": "after the first search, to put the best passages on top",
+  "b": "after the first search, to put the best passages on top",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q6": {
+  "q": "03fd5c67",
+  "a": 0.888889,
+  "b": 0.889,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q7": {
+  "q": "b1d70f77",
+  "a": "the prompt and the answer step",
+  "b": "the prompt and the answer step",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q8": {
+  "q": "847c6d24",
+  "a": "the passages support every claim in the answer",
+  "b": "the passages support every claim in the answer",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q9": {
+  "q": "2985bdfa",
+  "a": "When you need a fixed style or format, or one narrow task",
+  "b": "When you need a fixed style or format, or one narrow task",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q10": {
+  "q": "a5a907a9",
+  "a": "ask for a named tool to be run with given inputs",
+  "b": "ask for a named tool to be run with given inputs",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q11": {
+  "q": "0d50639b",
+  "a": "treating the text as data and limiting what the tools may do",
+  "b": "treating the text as data and limiting what the tools may do",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q12": {
+  "q": "ebd96a95",
+  "a": 0.5,
+  "b": 0.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q13": {
+  "q": "91701a1d",
+  "a": 0.4,
+  "b": 0.4,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "rag-agents-q14": {
+  "q": "f2c80c36",
+  "a": "indexes for a fast search of similar vectors",
+  "b": "indexes for a fast search of similar vectors",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q1": {
+  "q": "ed3d5138",
+  "a": "batch inference",
+  "b": "batch inference",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q2": {
+  "q": "37bf0ed1",
+  "a": "the inputs have a different distribution than in training",
+  "b": "the inputs have a different distribution than in training",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q3": {
+  "q": "38f17e49",
+  "a": "a clear shift that you should look into",
+  "b": "a clear shift that you should look into",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q4": {
+  "q": "23e82a7d",
+  "a": "different feature logic in training and in serving",
+  "b": "different feature logic in training and in serving",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q5": {
+  "q": "70af06b6",
+  "a": "a fixed package of code and dependencies, from which containers start",
+  "b": "a fixed package of code and dependencies, from which containers start",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q6": {
+  "q": "07e757c9",
+  "a": "sends a small share of the traffic to the new version first",
+  "b": "sends a small share of the traffic to the new version first",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q7": {
+  "q": "c99e64aa",
+  "a": "tasks with an order between them and no loops",
+  "b": "tasks with an order between them and no loops",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q8": {
+  "q": "f1d2e798",
+  "a": "loads raw data first and changes it in the warehouse",
+  "b": "loads raw data first and changes it in the warehouse",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q9": {
+  "q": "b205d4bf",
+  "a": "steps are only planned until an action needs a result",
+  "b": "steps are only planned until an action needs a result",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q10": {
+  "q": "66326619",
+  "a": "one table is small enough to copy to every machine",
+  "b": "one table is small enough to copy to every machine",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q11": {
+  "q": "4cd5d220",
+  "a": "adding a new row with dates and keeping the old one",
+  "b": "adding a new row with dates and keeping the old one",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q12": {
+  "q": "6ce27dc9",
+  "a": "99% of the requests take 300 ms or less",
+  "b": "99% of the requests take 300 ms or less",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q13": {
+  "q": "d2066820",
+  "a": "features computed differently in production",
+  "b": "features computed differently in production",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q14": {
+  "q": "6ccf3898",
+  "a": 0.040547,
+  "b": 0.041,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-ops-q15": {
+  "q": "2f8da7d8",
+  "a": "queries with a filter on the date, which read less",
+  "b": "queries with a filter on the date, which read less",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-sense-q1": {
+  "q": "099a0653",
+  "a": "clarify the goal, the user and the limits",
+  "b": "clarify the goal, the user and the limits",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-sense-q2": {
+  "q": "47181f50",
+  "a": "needs and behaviour",
+  "b": "needs and behaviour",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-sense-q3": {
+  "q": "47759770",
+  "a": 500,
+  "b": 500,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-sense-q4": {
+  "q": "d142ba24",
+  "a": "the smallest version that tests your riskiest assumption with real users",
+  "b": "the smallest version that tests your riskiest assumption with real users",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-sense-q5": {
+  "q": "ae2be608",
+  "a": "delighter",
+  "b": "delighter",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-sense-q6": {
+  "q": "93a2df89",
+  "a": "Wouldn't a faster checkout make you order more?",
+  "b": "Wouldn't a faster checkout make you order more?",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-sense-q7": {
+  "q": "31a728f1",
+  "a": "As a [user], I want [action], so that [benefit]",
+  "b": "As a [user], I want [action], so that [benefit]",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-sense-q8": {
+  "q": "17a64372",
+  "a": "how often it occurs and how badly it is solved today",
+  "b": "how often it occurs and how badly it is solved today",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-sense-q9": {
+  "q": "8510ccde",
+  "a": "immediately proposing five new features",
+  "b": "immediately proposing five new features",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-sense-q10": {
+  "q": "676683f6",
+  "a": "say clearly what the release will not do",
+  "b": "say clearly what the release will not do",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-metrics-q1": {
+  "q": "c217b24f",
+  "a": "the value that users get from the product",
+  "b": "the value that users get from the product",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-metrics-q2": {
+  "q": "90b20ce1",
+  "a": "The share of users who switch notifications off",
+  "b": "The share of users who switch notifications off",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-metrics-q3": {
+  "q": "a5f573a8",
+  "a": 25,
+  "b": 25,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-metrics-q4": {
+  "q": "f411d7e9",
+  "a": 5,
+  "b": 5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-metrics-q5": {
+  "q": "4f418efd",
+  "a": 15,
+  "b": 15,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-metrics-q6": {
+  "q": "85bb9c04",
+  "a": "it can only rise and says nothing about use today",
+  "b": "it can only rise and says nothing about use today",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-metrics-q7": {
+  "q": "6d578634",
+  "a": "a core of users finds lasting value",
+  "b": "a core of users finds lasting value",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-metrics-q8": {
+  "q": "3ed06c73",
+  "a": "users × orders per user × average order value",
+  "b": "users × orders per user × average order value",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-metrics-q9": {
+  "q": "04adadb9",
+  "a": "whether people now need longer for the same task",
+  "b": "whether people now need longer for the same task",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-metrics-q10": {
+  "q": "cb8f61aa",
+  "a": 8,
+  "b": 8,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-metrics-q11": {
+  "q": "27e69935",
+  "a": "Share of searches that end in a booking or an order",
+  "b": "Share of searches that end in a booking or an order",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-metrics-q12": {
+  "q": "749739c5",
+  "a": "the share of new users who reach the first real benefit",
+  "b": "the share of new users who reach the first real benefit",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-metrics-q13": {
+  "q": "97be44fb",
+  "a": 2,
+  "b": 2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q1": {
+  "q": "52dd5711",
+  "a": "makes the groups alike on average, so that they can be compared",
+  "b": "makes the groups alike on average, so that they can be compared",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q2": {
+  "q": "459f973d",
+  "a": 14400,
+  "b": 14400,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q3": {
+  "q": "b9979511",
+  "a": 57600,
+  "b": 57600,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q4": {
+  "q": "47766bc2",
+  "a": "four times",
+  "b": "four times",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q5": {
+  "q": "3fc03681",
+  "a": "many looks give chance many tries, so false alarms increase",
+  "b": "many looks give chance many tries, so false alarms increase",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q6": {
+  "q": "56a11721",
+  "a": "look for the cause of the uneven split before you read any result",
+  "b": "look for the cause of the uneven split before you read any result",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q7": {
+  "q": "95ac1ab0",
+  "a": 32.4,
+  "b": 32.4,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q8": {
+  "q": "2f5f5c92",
+  "a": "user",
+  "b": "user",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q9": {
+  "q": "1701c531",
+  "a": "a novelty effect",
+  "b": "a novelty effect",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q10": {
+  "q": "04b4451d",
+  "a": "both groups share the same drivers, so one affects the other",
+  "b": "both groups share the same drivers, so one affects the other",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q11": {
+  "q": "f065a099",
+  "a": "look at revenue per user, which contains both effects",
+  "b": "look at revenue per user, which contains both effects",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q12": {
+  "q": "5f471009",
+  "a": "the chance of finding an effect of a given size if it exists",
+  "b": "the chance of finding an effect of a given size if it exists",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q13": {
+  "q": "160d85e8",
+  "a": "7 days",
+  "b": "7 days",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-ab-q14": {
+  "q": "6ef2800c",
+  "a": "change it in some cities and compare the trends with other cities",
+  "b": "change it in some cities and compare the trends with other cities",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-rca-q1": {
+  "q": "7a368d86",
+  "a": "whether the drop is real: definition, tracking, late data",
+  "b": "whether the drop is real: definition, tracking, late data",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-rca-q2": {
+  "q": "d80be7a9",
+  "a": "a fault in the Android release",
+  "b": "a fault in the Android release",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-rca-q3": {
+  "q": "675b2a5e",
+  "a": "Mutually Exclusive, Collectively Exhaustive",
+  "b": "Mutually Exclusive, Collectively Exhaustive",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-rca-q4": {
+  "q": "ec6de7c4",
+  "a": "more visits from people who seldom buy",
+  "b": "more visits from people who seldom buy",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-rca-q5": {
+  "q": "b8a53999",
+  "a": "did the top or the bottom of the fraction move",
+  "b": "did the top or the bottom of the fraction move",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-rca-q6": {
+  "q": "4adcccf1",
+  "a": "A competitor starts free delivery",
+  "b": "A competitor starts free delivery",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-rca-q7": {
+  "q": "7b96447b",
+  "a": -12,
+  "b": -12,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-rca-q8": {
+  "q": "9c26da29",
+  "a": "share of orders affected",
+  "b": "share of orders affected",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-rca-q9": {
+  "q": "e476653f",
+  "a": "the data that would confirm it or rule it out",
+  "b": "the data that would confirm it or rule it out",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-rca-q10": {
+  "q": "3a8f1ba6",
+  "a": "an error in last week's release",
+  "b": "an error in last week's release",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-rca-q11": {
+  "q": "57d95b14",
+  "a": "fake accounts, or sign-ups that are counted twice",
+  "b": "fake accounts, or sign-ups that are counted twice",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-rca-q12": {
+  "q": "25e2eb5e",
+  "a": "the cause, its size, what to do now and later, and an early warning",
+  "b": "the cause, its size, what to do now and later, and an early warning",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-guess-q1": {
+  "q": "df73086a",
+  "a": "clarify what is counted, where and for which period",
+  "b": "clarify what is counted, where and for which period",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-guess-q2": {
+  "q": "422cee84",
+  "a": "supply-side approach",
+  "b": "supply-side approach",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-guess-q3": {
+  "q": "c88727cc",
+  "a": 100000,
+  "b": 100000,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-guess-q4": {
+  "q": "e83a7a22",
+  "a": 12.5,
+  "b": 12.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-guess-q5": {
+  "q": "ca66173b",
+  "a": 99000,
+  "b": 99000,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-guess-q6": {
+  "q": "8f8b8957",
+  "a": "total, serviceable and obtainable market",
+  "b": "total, serviceable and obtainable market",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-guess-q7": {
+  "q": "2c482c28",
+  "a": 36,
+  "b": 36,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-guess-q8": {
+  "q": "008e2e15",
+  "a": "check it in a second way and give a range",
+  "b": "check it in a second way and give a range",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-guess-q9": {
+  "q": "1b86b5d4",
+  "a": 1440,
+  "b": 1440,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-guess-q10": {
+  "q": "3fbba0cc",
+  "a": 600,
+  "b": 600,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-guess-q11": {
+  "q": "e3cb959e",
+  "a": "The one that moves the answer most",
+  "b": "The one that moves the answer most",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-guess-q12": {
+  "q": "ae2c7904",
+  "a": 1.8,
+  "b": 1.8,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-cases-q1": {
+  "q": "d7a9ef57",
+  "a": "revenue − cost",
+  "b": "revenue − cost",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-cases-q2": {
+  "q": "2ac10f65",
+  "a": "revenue vs cost",
+  "b": "revenue vs cost",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-cases-q3": {
+  "q": "0daae999",
+  "a": 5000,
+  "b": 5000,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-cases-q4": {
+  "q": "99cdf05e",
+  "a": "market development",
+  "b": "market development",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-cases-q5": {
+  "q": "d8f7c3d8",
+  "a": "Company culture",
+  "b": "Company culture",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-cases-q6": {
+  "q": "b0f63d0d",
+  "a": "can the company win: skills, competitors and way of entry",
+  "b": "can the company win: skills, competitors and way of entry",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-cases-q7": {
+  "q": "95172a46",
+  "a": 4,
+  "b": 4,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-cases-q8": {
+  "q": "f3a62600",
+  "a": 15,
+  "b": 15,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-cases-q9": {
+  "q": "69826b7e",
+  "a": "Win more repeat visits and larger orders per guest",
+  "b": "Win more repeat visits and larger orders per guest",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-cases-q10": {
+  "q": "8f6183f7",
+  "a": "the answer",
+  "b": "the answer",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-cases-q11": {
+  "q": "417a95d4",
+  "a": "borrowers may not repay, and the company has no skill in judging them",
+  "b": "borrowers may not repay, and the company has no skill in judging them",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-cases-q12": {
+  "q": "fd1dff80",
+  "a": 1250,
+  "b": 1250,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-cases-q13": {
+  "q": "eb461b0c",
+  "a": "cash cow",
+  "b": "cash cow",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q1": {
+  "q": "3490e486",
+  "a": 45,
+  "b": 45,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q2": {
+  "q": "166631bb",
+  "a": 20000,
+  "b": 20000,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q3": {
+  "q": "4b0b1c10",
+  "a": 1800,
+  "b": 1800,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q4": {
+  "q": "e24c0ff3",
+  "a": 3.3,
+  "b": 3.3,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q5": {
+  "q": "7dd09913",
+  "a": "inelastic",
+  "b": "inelastic",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q6": {
+  "q": "99aa9d38",
+  "a": 13,
+  "b": 13,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q7": {
+  "q": "c6a3c8b7",
+  "a": 8000,
+  "b": 8000,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q8": {
+  "q": "bd6b4e86",
+  "a": 1000,
+  "b": 1000,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q9": {
+  "q": "ae4988b7",
+  "a": "customers pay later, or stock has built up",
+  "b": "customers pay later, or stock has built up",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q10": {
+  "q": "9b83c818",
+  "a": "assets = liabilities + equity",
+  "b": "assets = liabilities + equity",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q11": {
+  "q": "68995986",
+  "a": -5,
+  "b": -5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q12": {
+  "q": "f637acbe",
+  "a": 12,
+  "b": 12,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q13": {
+  "q": "76b5064b",
+  "a": "NPV is positive",
+  "b": "NPV is positive",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q14": {
+  "q": "64fce006",
+  "a": 0.5,
+  "b": 0.5,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q15": {
+  "q": "8f088b9a",
+  "a": "a customer brings back just what it cost to win them",
+  "b": "a customer brings back just what it cost to win them",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-finance-q16": {
+  "q": "6887a5e2",
+  "a": 97,
+  "b": 97,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "hr-q1": {
+  "q": "748af0f4",
+  "a": "Situation, Task, Action, Result",
+  "b": "Situation, Task, Action, Result",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "hr-q2": {
+  "q": "1a6e939b",
+  "a": "Action",
+  "b": "Action",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "hr-q3": {
+  "q": "348f6633",
+  "a": "with a number and what it was before",
+  "b": "with a number and what it was before",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "hr-q4": {
+  "q": "fba6f5ca",
+  "a": "a minute on who you are, what you did that matters here, and why this job",
+  "b": "a minute on who you are, what you did that matters here, and why this job",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "hr-q5": {
+  "q": "4263e17f",
+  "a": "names a real weakness and what you do about it",
+  "b": "names a real weakness and what you do about it",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "hr-q6": {
+  "q": "51db499a",
+  "a": "say so, and reason aloud from what you do know",
+  "b": "say so, and reason aloud from what you do know",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "hr-q7": {
+  "q": "edf0a142",
+  "a": "Building on what others say and moving the group on",
+  "b": "Building on what others say and moving the group on",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "hr-q8": {
+  "q": "29e385e1",
+  "a": "removed, or learned until you can explain it",
+  "b": "removed, or learned until you can explain it",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "hr-q9": {
+  "q": "ba3da97d",
+  "a": "something specific about its work and how you fit it",
+  "b": "something specific about its work and how you fit it",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "hr-q10": {
+  "q": "9b43f728",
+  "a": "the other option you had and why you didn't take it",
+  "b": "the other option you had and why you didn't take it",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p2-sa-01": {
+  "q": "8d3bae08",
+  "a": "Both I and II are implicit",
+  "b": "Both I and II are implicit",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p2-sa-02": {
+  "q": "d6a26198",
+  "a": "Only assumption I is implicit",
+  "b": "Only assumption I is implicit",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p2-sa-03": {
+  "q": "49db3b17",
+  "a": "Only assumption II is implicit",
+  "b": "Only assumption II is implicit",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p2-sa-04": {
+  "q": "fca7b7be",
+  "a": "Both I and II are implicit",
+  "b": "Both I and II are implicit",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p2-sa-05": {
+  "q": "a20f96fb",
+  "a": "Only assumption II is implicit",
+  "b": "Only assumption II is implicit",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p2-sa-06": {
+  "q": "326001c4",
+  "a": "Only assumption I is implicit",
+  "b": "Only assumption I is implicit",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p2-sa-07": {
+  "q": "4a615c4b",
+  "a": "Neither I nor II is implicit",
+  "b": "Neither I nor II is implicit",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p2-sa-08": {
+  "q": "4fa4fd09",
+  "a": "Only assumption I is implicit",
+  "b": "Only assumption I is implicit",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pt-tr-i2": {
+  "q": "89858a7a",
+  "a": 10,
+  "b": 10,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-enc-3": {
+  "q": "c3c20e5f",
+  "a": "Pune's effect lies exactly halfway between Delhi's and Mumbai's",
+  "b": "Pune's effect lies exactly halfway between Delhi's and Mumbai's",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-ms-4": {
+  "q": "6ce9c425",
+  "a": "Random forest",
+  "b": "Random forest",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-fe-4": {
+  "q": "c550a5bb",
+  "a": "optimistic",
+  "b": "optimistic",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-lr-5": {
+  "q": "08ce7981",
+  "a": "Constant error variance",
+  "b": "Constant error variance",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-rg-4": {
+  "q": "0c1cc74c",
+  "a": "weakens regularisation",
+  "b": "weakens regularisation",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-gb-4": {
+  "q": "1a8a9f50",
+  "a": "about twice as many trees",
+  "b": "about twice as many trees",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-km-3": {
+  "q": "0d5a71c6",
+  "a": "Two concentric rings",
+  "b": "Two concentric rings",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-roc-5": {
+  "q": "b894eff2",
+  "a": "stays the same",
+  "b": "stays the same",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-cv-3": {
+  "q": "4d977a60",
+  "a": "GroupKFold with the patient as group",
+  "b": "GroupKFold with the patient as group",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-imb-4": {
+  "q": "0fd518d9",
+  "a": "Inside each training fold only",
+  "b": "Inside each training fold only",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "g2-bv-3": {
+  "q": "b8836936",
+  "a": "Moving from a linear model to boosted trees",
+  "b": "Moving from a linear model to boosted trees",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "g2-cap-3": {
+  "q": "20df6f95",
+  "a": "lowers variance and raises bias",
+  "b": "lowers variance and raises bias",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "g2-qz-2": {
+  "q": "6359c63b",
+  "a": "Increasing tree depth",
+  "b": "Increasing tree depth",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "g2-qz-6": {
+  "q": "b2c7aed6",
+  "a": "help a little at best",
+  "b": "help a little at best",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "g2-qz-8": {
+  "q": "cba499d1",
+  "a": "falls, then rises",
+  "b": "falls, then rises",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-ts1-3": {
+  "q": "19a37f02",
+  "a": 7,
+  "b": 7,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-ts2-3": {
+  "q": "1ad2da40",
+  "a": 130,
+  "b": 130,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-ts3-4": {
+  "q": "7f218478",
+  "a": "AR(2)",
+  "b": "AR(2)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "cml-ts4-4": {
+  "q": "af77f4ed",
+  "a": "Mean of a centred 7-day window around the target date",
+  "b": "Mean of a centred 7-day window around the target date",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "llm-pre-3": {
+  "q": "f72bd343",
+  "a": "study",
+  "b": "study",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "llm-ner-4": {
+  "q": "12783347",
+  "a": "O(nT²)",
+  "b": "O(nT²)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "llm-ed2-3": {
+  "q": "6fb356b5",
+  "a": "Decoder-only (GPT)",
+  "b": "Decoder-only (GPT)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "llm-sft-4": {
+  "q": "a98ed6b7",
+  "a": "Search the current documents and give the passages to the model",
+  "b": "Search the current documents and give the passages to the model",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "llm-dpo-3": {
+  "q": "d7a5f68c",
+  "a": 2,
+  "b": 2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "llm-dpo-4": {
+  "q": "cd7944a0",
+  "a": "keep the policy closer to the reference",
+  "b": "keep the policy closer to the reference",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "llm-icl-4": {
+  "q": "7f99ca7c",
+  "a": "maths and logic problems with several steps",
+  "b": "maths and logic problems with several steps",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "llm-hal-3": {
+  "q": "8802594f",
+  "a": "Faithfulness error",
+  "b": "Faithfulness error",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-mlp-4": {
+  "q": "b286a1ab",
+  "a": "XOR",
+  "b": "XOR",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-out-5": {
+  "q": "5ebad2e3",
+  "a": "One sigmoid per label with binary cross-entropy",
+  "b": "One sigmoid per label with binary cross-entropy",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-van-4": {
+  "q": "6cfdd99d",
+  "a": "Gradient clipping",
+  "b": "Gradient clipping",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-norm-4": {
+  "q": "ac161d57",
+  "a": "running averages collected during training",
+  "b": "running averages collected during training",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-do-4": {
+  "q": "5a598fa8",
+  "a": "Dropout is a no-op; activations pass unchanged",
+  "b": "Dropout is a no-op; activations pass unchanged",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-wd-3": {
+  "q": "8a605f7f",
+  "a": "Biases and normalisation γ/β",
+  "b": "Biases and normalisation γ/β",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-aug-4": {
+  "q": "1b979775",
+  "a": "180° rotation",
+  "b": "180° rotation",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-res-4": {
+  "q": "9aebdb6d",
+  "a": "hard to train: deep plain nets are difficult to optimise",
+  "b": "hard to train: deep plain nets are difficult to optimise",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-arch-4": {
+  "q": "e0e8b4fb",
+  "a": "ResNet",
+  "b": "ResNet",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-tl-3": {
+  "q": "494b70c3",
+  "a": "Freeze a pretrained backbone and train a new head",
+  "b": "Freeze a pretrained backbone and train a new head",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-lstm-4": {
+  "q": "ae645dd6",
+  "a": "Forget gate",
+  "b": "Forget gate",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-s2s-4": {
+  "q": "c6943b1e",
+  "a": "exposure bias",
+  "b": "exposure bias",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-tb-4": {
+  "q": "f78c0e2e",
+  "a": "Multi-head attention",
+  "b": "Multi-head attention",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-ed-3": {
+  "q": "5e43b798",
+  "a": "An encoder such as BERT, tuned for sentences",
+  "b": "An encoder such as BERT, tuned for sentences",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-vit-4": {
+  "q": "86ffcc43",
+  "a": "underperforms a comparable CNN",
+  "b": "underperforms a comparable CNN",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-det-4": {
+  "q": "59e56266",
+  "a": "suppresses fewer boxes",
+  "b": "suppresses fewer boxes",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-adv-4": {
+  "q": "8ff96d67",
+  "a": "the average gradient of the class score with respect to the map",
+  "b": "the average gradient of the class score with respect to the map",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dl-gan-4": {
+  "q": "7643dc6c",
+  "a": "mode collapse",
+  "b": "mode collapse",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-pd-4": {
+  "q": "4b578dc6",
+  "a": "TTFT",
+  "b": "TTFT",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-sp-4": {
+  "q": "47f0e58c",
+  "a": "nothing: it's identical to the target model's",
+  "b": "nothing: it's identical to the target model's",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-pp-4": {
+  "q": "231a550d",
+  "a": "Put the document between clear tags and say that it is data",
+  "b": "Put the document between clear tags and say that it is data",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-so-4": {
+  "q": "b3cec8a2",
+  "a": "The output has the structure that the schema asks for",
+  "b": "The output has the structure that the schema asks for",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-ce-3": {
+  "q": "1575a5eb",
+  "a": "Near the start or the end, close to the question",
+  "b": "Near the start or the end, close to the question",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-prf-3": {
+  "q": "b5dc9ed0",
+  "a": "Search the current clauses and pass them to the model",
+  "b": "Search the current clauses and pass them to the model",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-gr-3": {
+  "q": "03e85ca1",
+  "a": "In the search step, with the identity of the user",
+  "b": "In the search step, with the identity of the user",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-al-4": {
+  "q": "509c1a10",
+  "a": "Workflow (prompt chain)",
+  "b": "Workflow (prompt chain)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-mcp-4": {
+  "q": "f1e00e05",
+  "a": "Tool",
+  "b": "Tool",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-as-3": {
+  "q": "fc607548",
+  "a": "Take away its access to customer data or its right to send, in code",
+  "b": "Take away its access to customer data or its right to send, in code",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-eb-3": {
+  "q": "65a65edb",
+  "a": "Code-based check",
+  "b": "Code-based check",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-ea-3": {
+  "q": "a94f58e0",
+  "a": "The first failure",
+  "b": "The first failure",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-sk-3": {
+  "q": "8172c8c3",
+  "a": "Define each feature once and use this in both",
+  "b": "Define each feature once and use this in both",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-tr-3": {
+  "q": "9afb41d9",
+  "a": "Code version, data version, settings, environment and seed",
+  "b": "Code version, data version, settings, environment and seed",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ai-dr-3": {
+  "q": "fd6e5f65",
+  "a": 4.2,
+  "b": 4.2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py2-list-2": {
+  "q": "f3f69aee",
+  "a": "`a.append(x)`",
+  "b": "`a.append(x)`",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py2-dd-4": {
+  "q": "ccb37aa4",
+  "a": "defaultdict(set)",
+  "b": "defaultdict(set)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py2-cc-1": {
+  "q": "f6545948",
+  "a": "Line",
+  "b": "Line",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py2-cc-2": {
+  "q": "d1f6cbef",
+  "a": "Box plots next to each other",
+  "b": "Box plots next to each other",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "py2-sns-3": {
+  "q": "42f6c681",
+  "a": "sns.catplot",
+  "b": "sns.catplot",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dsa2-pc-1": {
+  "q": "04d84813",
+  "a": "a.pop(0)",
+  "b": "a.pop(0)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dsa2-qd-4": {
+  "q": "220f74d6",
+  "a": "A deque of indices with falling values",
+  "b": "A deque of indices with falling values",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "m-slv-4": {
+  "q": "056e600b",
+  "a": "Cholesky",
+  "b": "Cholesky",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "m-opt-5": {
+  "q": "d6f3cc96",
+  "a": "It shrinks the weights directly, outside the adaptive step",
+  "b": "It shrinks the weights directly, outside the adaptive step",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "m-lag-5": {
+  "q": "ff93f4f3",
+  "a": "Only points on the margin",
+  "b": "Only points on the margin",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "m-smp-4": {
+  "q": "b8f4301c",
+  "a": "Survivorship bias",
+  "b": "Survivorship bias",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "m-cau-5": {
+  "q": "4b5bb4d5",
+  "a": "Without the treatment, both groups would have changed by the same amount",
+  "b": "Without the treatment, both groups would have changed by the same amount",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "m-bvf-5": {
+  "q": "cb0f7bc0",
+  "a": "The parameter lies in this interval with a probability of 95%",
+  "b": "The parameter lies in this interval with a probability of 95%",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "m-abu-4": {
+  "q": "fe967a64",
+  "a": "One city in one time window",
+  "b": "One city in one time window",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "m-abm-4": {
+  "q": "dca62d0c",
+  "a": "The share of users in each arm",
+  "b": "The share of users in each arm",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "m-abd-4": {
+  "q": "fc9c8189",
+  "a": "Revenue per session",
+  "b": "Revenue per session",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "m-abc-5": {
+  "q": "d76318d0",
+  "a": "Purchases in the 4 weeks before assignment",
+  "b": "Purchases in the 4 weeks before assignment",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "m-abs-5": {
+  "q": "0cf3b9b8",
+  "a": "Always-valid inference (e.g. mSPRT)",
+  "b": "Always-valid inference (e.g. mSPRT)",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "m-abb-5": {
+  "q": "c281d3cb",
+  "a": "A new checkout that is judged by retention after 30 days",
+  "b": "A new checkout that is judged by retention after 30 days",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sd-fr-3": {
+  "q": "0c1fd2b2",
+  "a": "Ask about the goal, the users, the scale and the limits",
+  "b": "Ask about the goal, the users, the scale and the limits",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sd-ev-4": {
+  "q": "cbdf4e7c",
+  "a": "Shadow mode",
+  "b": "Shadow mode",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p3-cr-1": {
+  "q": "f3939602",
+  "a": "Only II follows",
+  "b": "Only II follows",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p3-cr-2": {
+  "q": "d895ac30",
+  "a": "Ridership rose after the fare cut.",
+  "b": "Ridership rose after the fare cut.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p3-cr-3": {
+  "q": "8d635dd2",
+  "a": "Only I follows",
+  "b": "Only I follows",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p3-cr-4": {
+  "q": "1be32be5",
+  "a": "Floods reduced borrowers' ability to repay.",
+  "b": "Floods reduced borrowers' ability to repay.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p3-cr-5": {
+  "q": "50a084fe",
+  "a": "A is the cause and B is its effect.",
+  "b": "A is the cause and B is its effect.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p3-cr-6": {
+  "q": "595d7e7c",
+  "a": "Tracking spending helps people save.",
+  "b": "Tracking spending helps people save.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p3-cr-7": {
+  "q": "d5a4728a",
+  "a": "Does not follow",
+  "b": "Does not follow",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p3-cr-8": {
+  "q": "0fd7cd9e",
+  "a": "Most premium customers who completed a year renewed.",
+  "b": "Most premium customers who completed a year renewed.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p3-cr-9": {
+  "q": "7e3c940b",
+  "a": "Only I follows",
+  "b": "Only I follows",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p3-cr-10": {
+  "q": "58f7ab3a",
+  "a": "B is the cause and A is its effect.",
+  "b": "B is the cause and A is its effect.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p3-cr-11": {
+  "q": "2a190f8f",
+  "a": "Does not follow",
+  "b": "Does not follow",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "p3-cr-12": {
+  "q": "ca150918",
+  "a": "Give support its staff back, or add self-service help for common questions",
+  "b": "Give support its staff back, or add self-service help for common questions",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-pool-1": {
+  "q": "6f59a769",
+  "a": "Giving away something scarce still puts a price on somebody, and a city should choose knowingly who pays it.",
+  "b": "Giving away something scarce still puts a price on somebody, and a city should choose knowingly who pays it.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-pool-2": {
+  "q": "b3072255",
+  "a": "An auction for tickets could help the city to serve more people later.",
+  "b": "An auction for tickets could help the city to serve more people later.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-pool-3": {
+  "q": "02ab56ec",
+  "a": "To show that criticising queues is not the same as asking for prices.",
+  "b": "To show that criticising queues is not the same as asking for prices.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-pool-4": {
+  "q": "ea81b0a1",
+  "a": "It has a point, but it does not hold up.",
+  "b": "It has a point, but it does not hold up.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-pool-5": {
+  "q": "7b7b7513",
+  "a": "It wastes little time and gives no advantage to people with spare hours, but some people still go without.",
+  "b": "It wastes little time and gives no advantage to people with spare hours, but some people still go without.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-rings-1": {
+  "q": "6f1059a0",
+  "a": "How ring patterns became a long calendar, what it is good for, and where it fails",
+  "b": "How ring patterns became a long calendar, what it is good for, and where it fails",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-rings-2": {
+  "q": "4f889d6f",
+  "a": "Their ring patterns may not match, although they are equally old.",
+  "b": "Their ring patterns may not match, although they are equally old.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-rings-3": {
+  "q": "f4439dce",
+  "a": "It sums up how tree rings exposed a wrong assumption in radiocarbon dating.",
+  "b": "It sums up how tree rings exposed a wrong assumption in radiocarbon dating.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-rings-4": {
+  "q": "befdfbf3",
+  "a": "The roof was not built before 1412, but it may be much younger.",
+  "b": "The roof was not built before 1412, but it may be much younger.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-lane-1": {
+  "q": "322bee46",
+  "a": "Route advice followed by millions works like a traffic plan, and somebody should take on a planner's duties for it.",
+  "b": "Route advice followed by millions works like a traffic plan, and somebody should take on a planner's duties for it.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-lane-2": {
+  "q": "740c9833",
+  "a": "Advice can be correct for each driver and still lead to a result that is unfair to others.",
+  "b": "Advice can be correct for each driver and still lead to a result that is unfair to others.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-lane-3": {
+  "q": "0e5560c2",
+  "a": "It gives a nearly harmless case, to contrast with what follows.",
+  "b": "It gives a nearly harmless case, to contrast with what follows.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-lane-4": {
+  "q": "4a02f80b",
+  "a": "Critical of their effects, but not asking for them to go",
+  "b": "Critical of their effects, but not asking for them to go",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-lane-5": {
+  "q": "90ad4235",
+  "a": "A food site praises a small café, and neighbours who never read the site can't get a table.",
+  "b": "A food site praises a small café, and neighbours who never read the site can't get a table.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-number-1": {
+  "q": "edaf21ca",
+  "a": "The house number stayed the same, but being found came to bring benefits as well as risks.",
+  "b": "The house number stayed the same, but being found came to bring benefits as well as risks.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-number-2": {
+  "q": "732cb5e1",
+  "a": "They expected more harm than good from being easy to find.",
+  "b": "They expected more harm than good from being easy to find.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-number-3": {
+  "q": "cebb8154",
+  "a": "To show that some people now ask for what others once resisted.",
+  "b": "To show that some people now ask for what others once resisted.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-number-4": {
+  "q": "e18a3c65",
+  "a": "What can people expect in return, and can they object to how it is used?",
+  "b": "What can people expect in return, and can they object to how it is used?",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-vow-1": {
+  "q": "463c6561",
+  "a": "It can be right to break a vow to yourself, if the decision would survive your own calm judgment.",
+  "b": "It can be right to break a vow to yourself, if the decision would survive your own calm judgment.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-vow-2": {
+  "q": "e16ed723",
+  "a": "To show that the neat argument leads to a conclusion that is hard to accept",
+  "b": "To show that the neat argument leads to a conclusion that is hard to accept",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-vow-3": {
+  "q": "8c78da06",
+  "a": "It is clever, but its result shows that something is wrong with it.",
+  "b": "It is clever, but its result shows that something is wrong with it.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-vow-4": {
+  "q": "157c727a",
+  "a": "Someone who acts on the wish of the moment",
+  "b": "Someone who acts on the wish of the moment",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-rc-vow-5": {
+  "q": "71bcdcee",
+  "a": "A student vowed to become a doctor, worked in a clinic for a year, chose teaching, and is still glad years later.",
+  "b": "A student vowed to become a doctor, worked in a clinic for a year, chose teaching, and is still glad years later.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-1": {
+  "q": "1325a526",
+  "a": "met",
+  "b": "met",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-2": {
+  "q": "26d0f036",
+  "a": "more shorter",
+  "b": "more shorter",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-3": {
+  "q": "135a4f30",
+  "a": "several useful informations",
+  "b": "several useful informations",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-4": {
+  "q": "6fe56bc6",
+  "a": "have improved",
+  "b": "have improved",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-5": {
+  "q": "0adc5668",
+  "a": "If I would have known",
+  "b": "If I would have known",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-6": {
+  "q": "19a8ef06",
+  "a": "were late",
+  "b": "were late",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-7": {
+  "q": "0cf46772",
+  "a": "than",
+  "b": "than",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-8": {
+  "q": "a58514c4",
+  "a": "than Delhi",
+  "b": "than Delhi",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-9": {
+  "q": "d67f4cb6",
+  "a": "discussed about",
+  "b": "discussed about",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-10": {
+  "q": "5da6332e",
+  "a": "Despite of",
+  "b": "Despite of",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-11": {
+  "q": "60d63900",
+  "a": "than coffee",
+  "b": "than coffee",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-12": {
+  "q": "9ce13d46",
+  "a": "suggested me to walk",
+  "b": "suggested me to walk",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-13": {
+  "q": "9d2acb43",
+  "a": "Walking into the hall, she saw that all the lights were off.",
+  "b": "Walking into the hall, she saw that all the lights were off.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-14": {
+  "q": "912ddbac",
+  "a": "an, a",
+  "b": "an, a",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-15": {
+  "q": "cde695ed",
+  "a": "on, at",
+  "b": "on, at",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-16": {
+  "q": "0cf2b9df",
+  "a": "had already started",
+  "b": "had already started",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-17": {
+  "q": "1f7cbca2",
+  "a": "Although",
+  "b": "Although",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-18": {
+  "q": "d2e9f760",
+  "a": "contradict",
+  "b": "contradict",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-19": {
+  "q": "1fabc75d",
+  "a": "reluctant",
+  "b": "reluctant",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-20": {
+  "q": "963820d8",
+  "a": "ambiguous",
+  "b": "ambiguous",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-21": {
+  "q": "fcda2655",
+  "a": "number, less",
+  "b": "number, less",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-gr-22": {
+  "q": "c493808f",
+  "a": "whose",
+  "b": "whose",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-inf-rule-1": {
+  "q": "d3e84633",
+  "a": "Ravi had no overdue book when he borrowed this one.",
+  "b": "Ravi had no overdue book when he borrowed this one.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-inf-rule-2": {
+  "q": "cdbbe799",
+  "a": "Her order was ₹500 or less, and it was not a sale day.",
+  "b": "Her order was ₹500 or less, and it was not a sale day.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-inf-pct-1": {
+  "q": "668af538",
+  "a": "A larger share of test takers scored below her this year than last year.",
+  "b": "A larger share of test takers scored below her this year than last year.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-inf-pct-2": {
+  "q": "fceb04d6",
+  "a": "18,000 people scored below him.",
+  "b": "18,000 people scored below him.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-inf-num-1": {
+  "q": "de41b0e2",
+  "a": "At least 15% of the firms use both.",
+  "b": "At least 15% of the firms use both.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-inf-num-2": {
+  "q": "b302cabc",
+  "a": "Among employees who are not managers, more than 45% are women.",
+  "b": "Among employees who are not managers, more than 45% are women.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-inf-scope-1": {
+  "q": "1abdef17",
+  "a": "At least one free app leaked data.",
+  "b": "At least one free app leaked data.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-inf-scope-2": {
+  "q": "a71f3c1b",
+  "a": "The drug did not give any of these 40 people a headache during that week.",
+  "b": "The drug did not give any of these 40 people a headache during that week.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-inf-chain-1": {
+  "q": "f56c482b",
+  "a": "Some of the toys in the warehouse can't be sold in the store.",
+  "b": "Some of the toys in the warehouse can't be sold in the store.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-inf-chain-2": {
+  "q": "3c5e64c2",
+  "a": "Kiran is not an analyst, and Leela is not in the design team.",
+  "b": "Kiran is not an analyst, and Leela is not in the design team.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-as-1": {
+  "q": "8363ae1e",
+  "a": "Not all customers will ask for a printed receipt.",
+  "b": "Not all customers will ask for a printed receipt.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-as-2": {
+  "q": "3ed7d537",
+  "a": "The new timetable does not simply allow more time for each trip.",
+  "b": "The new timetable does not simply allow more time for each trip.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-st-1": {
+  "q": "91a3b016",
+  "a": "Absences did not fall in similar schools nearby that still start at 8.",
+  "b": "Absences did not fall in similar schools nearby that still start at 8.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-st-2": {
+  "q": "001584af",
+  "a": "Most people who leave without buying say that they wanted fresh bread.",
+  "b": "Most people who leave without buying say that they wanted fresh bread.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-wk-1": {
+  "q": "e9aa484e",
+  "a": "The only other gym in the area closed in March.",
+  "b": "The only other gym in the area closed in March.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-wk-2": {
+  "q": "b196c23f",
+  "a": "The company keeps a large part of the price when a phone is sent back.",
+  "b": "The company keeps a large part of the price when a phone is sent back.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-wk-3": {
+  "q": "ede4f1e2",
+  "a": "Counts on the city's roads show about a third fewer cyclists since the rule began.",
+  "b": "Counts on the city's roads show about a third fewer cyclists since the rule began.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-ev-1": {
+  "q": "8bf0592b",
+  "a": "Whether people open the chat because they already want to buy",
+  "b": "Whether people open the chat because they already want to buy",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-ev-2": {
+  "q": "8fdb4fd1",
+  "a": "How much more the new seed costs to buy and to grow",
+  "b": "How much more the new seed costs to buy and to grow",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-fl-1": {
+  "q": "c201e48e",
+  "a": "It treats something that all winners do as if it were enough to win.",
+  "b": "It treats something that all winners do as if it were enough to win.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-fl-2": {
+  "q": "ba84e10b",
+  "a": "It judges the advice by the behaviour of the person who gives it.",
+  "b": "It judges the advice by the behaviour of the person who gives it.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-px-1": {
+  "q": "c9a4602f",
+  "a": "Before the new cameras, only a small share of speeding drivers was caught.",
+  "b": "Before the new cameras, only a small share of speeding drivers was caught.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-px-2": {
+  "q": "92f79262",
+  "a": "Other garages send it the cars that they were not able to repair.",
+  "b": "Other garages send it the cars that they were not able to repair.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-bf-1": {
+  "q": "76fff5ab",
+  "a": "The first is evidence against a common belief. The second is the conclusion.",
+  "b": "The first is evidence against a common belief. The second is the conclusion.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-mc-1": {
+  "q": "bde848fa",
+  "a": "The town should strengthen the bridge before the hospital opens.",
+  "b": "The town should strengthen the bridge before the hospital opens.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-mc-2": {
+  "q": "f041f99d",
+  "a": "Some of the tree money should be used to look after the trees.",
+  "b": "Some of the tree money should be used to look after the trees.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-cs-1": {
+  "q": "1dafb668",
+  "a": "Towns with more people have more libraries and more bookshops.",
+  "b": "Towns with more people have more libraries and more bookshops.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "va-arg-cs-2": {
+  "q": "31cc1802",
+  "a": "People who have been told that they will be promoted feel safe enough to take all their holidays.",
+  "b": "People who have been told that they will be promoted feel safe enough to take all their holidays.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sq-dwh-str-2": {
+  "q": "d3a1825e",
+  "a": "It becomes a snowflake schema: category names are stored once, and reports by category need one more join",
+  "b": "It becomes a snowflake schema: category names are stored once, and reports by category need one more join",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sq-dwh-str-3": {
+  "q": "24935962",
+  "a": "One row per product in each order",
+  "b": "One row per product in each order",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sq-dwh-scd-3": {
+  "q": "b4246339",
+  "a": "Type 1: overwrite the region of each customer",
+  "b": "Type 1: overwrite the region of each customer",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sq-dwh-etl-1": {
+  "q": "0c5dd0de",
+  "a": "ELT: if a rule changes, the clean tables can be built again from the raw data",
+  "b": "ELT: if a rule changes, the clean tables can be built again from the raw data",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sq-dwh-etl-2": {
+  "q": "f31a482f",
+  "a": "Let the job delete yesterday's rows and insert them again in one transaction",
+  "b": "Let the job delete yesterday's rows and insert them again in one transaction",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sq-dwh-spk-1": {
+  "q": "594bd1a6",
+  "a": "Twice: once for each count",
+  "b": "Twice: once for each count",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sq-dwh-spk-2": {
+  "q": "99bf343e",
+  "a": "Broadcast the shop table, so that every machine has a full copy",
+  "b": "Broadcast the shop table, so that every machine has a full copy",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sq-dwh-spk-3": {
+  "q": "48e2a9d4",
+  "a": "Filter out the rows without a customer number before the grouping",
+  "b": "Filter out the rows without a customer number before the grouping",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sq-tun-pln-3": {
+  "q": "c08f7192",
+  "a": "Run ANALYZE on the table, so that the planner has fresh statistics",
+  "b": "Run ANALYZE on the table, so that the planner has fresh statistics",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sq-tun-idx-3": {
+  "q": "8902c75c",
+  "a": "Inserts get cheaper, because each new row no longer has to be added to nine more indexes",
+  "b": "Inserts get cheaper, because each new row no longer has to be added to nine more indexes",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sq-tun-lck-3": {
+  "q": "6a2b47dd",
+  "a": "350. At the level REPEATABLE READ it would see 300 both times",
+  "b": "350. At the level REPEATABLE READ it would see 300 both times",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "web-htp-1": {
+  "q": "73baf6a5",
+  "a": "Ask the API for the latest orders, and send the request again only if this one is missing",
+  "b": "Ask the API for the latest orders, and send the request again only if this one is missing",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "web-htp-2": {
+  "q": "6cd1a96f",
+  "a": "This account is not allowed to read the table",
+  "b": "This account is not allowed to read the table",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "web-htp-3": {
+  "q": "0217d328",
+  "a": "User 7 has the name Asha and the city Pune, the same as after one request",
+  "b": "User 7 has the name Asha and the city Pune, the same as after one request",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "web-lim-1": {
+  "q": "aab6000d",
+  "a": "Let all eight threads wait at least 30 seconds, and then go on more slowly than before",
+  "b": "Let all eight threads wait at least 30 seconds, and then go on more slowly than before",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "web-lim-2": {
+  "q": "243f16ee",
+  "a": "It repeats the last five orders of page 1",
+  "b": "It repeats the last five orders of page 1",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "bi-src-1": {
+  "q": "8dd73327",
+  "a": "After the refresh in the next night",
+  "b": "After the refresh in the next night",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "bi-src-2": {
+  "q": "0223b943",
+  "a": "DirectQuery: every visual sends a query to the database, so the speed depends on it",
+  "b": "DirectQuery: every visual sends a query to the database, so the speed depends on it",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "bi-grn-2": {
+  "q": "1e785ad5",
+  "a": "Link both to shared Shop and Date tables, and take the shop and month in the report from those",
+  "b": "Link both to shared Shop and Date tables, and take the shop and month in the report from those",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dbms-eng-1": {
+  "q": "54bd04f6",
+  "a": "InnoDB, because it has transactions and locks single rows",
+  "b": "InnoDB, because it has transactions and locks single rows",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-ccat-1": {
+  "q": "405120d9",
+  "a": "NULL",
+  "b": "NULL",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sql-page-1": {
+  "q": "6e8c1c10",
+  "a": "ORDER BY product_id LIMIT 20 OFFSET 60",
+  "b": "ORDER BY product_id LIMIT 20 OFFSET 60",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dw-clu-1": {
+  "q": "4155fd7d",
+  "a": "WHERE sensor = 'heat' AND shift = 'night'",
+  "b": "WHERE sensor = 'heat' AND shift = 'night'",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dw-clu-2": {
+  "q": "e8b0d559",
+  "a": "Snowflake keeps reordering the changed data, which costs credits",
+  "b": "Snowflake keeps reordering the changed data, which costs credits",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "dw-lin-1": {
+  "q": "aa0fbcd7",
+  "a": "The data lineage: the sources and steps behind the column",
+  "b": "The data lineage: the sources and steps behind the column",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-dict-1": {
+  "q": "3a930128",
+  "a": "In the data dictionary, which describes the values of each column",
+  "b": "In the data dictionary, which describes the values of each column",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "web-bs-1": {
+  "q": "368b4a88",
+  "a": "None. Test for it before .text, and record the price as missing",
+  "b": "None. Test for it before .text, and record the price as missing",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "ml-iso-1": {
+  "q": "aed213cf",
+  "a": "The one that is alone after the fewest cuts, averaged over the trees",
+  "b": "The one that is alone after the fewest cuts, averaged over the trees",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "bz-woe-1": {
+  "q": "a28096da",
+  "a": "It is negative: the group is riskier than the average customer",
+  "b": "It is negative: the group is riskier than the average customer",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pm-mece-1": {
+  "q": "930c2fc5",
+  "a": "Number of orders × average value of an order",
+  "b": "Number of orders × average value of an order",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "eda-head-1": {
+  "q": "61359b58",
+  "a": "Late deliveries in the south have nearly doubled since the carrier changed in May",
+  "b": "Late deliveries in the south have nearly doubled since the carrier changed in May",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "vr-sum-1": {
+  "q": "e6917c08",
+  "a": "Lending things other than books may bring new people to a library, and some of them go on to borrow books.",
+  "b": "Lending things other than books may bring new people to a library, and some of them go on to borrow books.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "vr-sum-2": {
+  "q": "68989735",
+  "a": "Comparing people with an average pulls low spenders up as well as high spenders down, unless the low spenders are praised.",
+  "b": "Comparing people with an average pulls low spenders up as well as high spenders down, unless the low spenders are praised.",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "vr-clz-1": {
+  "q": "1e117fb5",
+  "a": "However / faded / therefore",
+  "b": "However / faded / therefore",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "vr-clz-2": {
+  "q": "cd8aa083",
+  "a": "sparing / by contrast / condemnation",
+  "b": "sparing / by contrast / condemnation",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "vr-odd-1": {
+  "q": "a665b219",
+  "a": "Sentence 4",
+  "b": "Sentence 4",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "vr-odd-2": {
+  "q": "a20e6a31",
+  "a": "Sentence 4",
+  "b": "Sentence 4",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "vr-jmb-1": {
+  "q": "2591ff43",
+  "a": "Q, P, S, R",
+  "b": "Q, P, S, R",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "vr-jmb-2": {
+  "q": "02d49793",
+  "a": "R, P, S, Q",
+  "b": "R, P, S, Q",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sjt-1": {
+  "q": "85328f93",
+  "a": "Check how far the error goes, prepare a corrected page and tell your manager as soon as possible",
+  "b": "Check how far the error goes, prepare a corrected page and tell your manager as soon as possible",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sjt-2": {
+  "q": "34f902cb",
+  "a": "Talk to the colleague alone after the meeting, and ask them to correct it with the team",
+  "b": "Talk to the colleague alone after the meeting, and ask them to correct it with the team",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sjt-3": {
+  "q": "787f5142",
+  "a": "Tell both now that only one can be done today, and ask them to agree on which one comes first",
+  "b": "Tell both now that only one can be done today, and ask them to agree on which one comes first",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sjt-4": {
+  "q": "0175c7d1",
+  "a": "Rewrite their part yourself without a word, and tell the team only that everything is on time",
+  "b": "Rewrite their part yourself without a word, and tell the team only that everything is on time",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sjt-5": {
+  "q": "605246c2",
+  "a": "Tell them to stop, and report it today to the person responsible for data protection or to your manager",
+  "b": "Tell them to stop, and report it today to the person responsible for data protection or to your manager",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "sjt-6": {
+  "q": "04a97270",
+  "a": "Answer quickly and as you usually are at work, and use strong answers only where they fit",
+  "b": "Answer quickly and as you usually are at work, and use strong answers only where they fit",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "st-choose-lv3": {
+  "q": "70ce51bb",
+  "a": "The Friedman test",
+  "b": "The Friedman test",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "pyc-choose-lv1": {
+  "q": "dadd80a6",
+  "a": "A set",
+  "b": "A set",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-fraud-threshold:c1": {
+  "q": "ebc2fed6",
+  "a": "0%",
+  "b": "0%",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-fraud-threshold:c2": {
+  "q": "2f82c9ec",
+  "a": 0.0196,
+  "b": 0.0196,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-fraud-threshold:c3": {
+  "q": "21e24223",
+  "a": "Recall cannot fall",
+  "b": "Recall cannot fall",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-fraud-threshold:c4": {
+  "q": "44e174ad",
+  "a": 0.7273,
+  "b": 0.7273,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-fraud-threshold:c5": {
+  "q": "3c42e7f0",
+  "a": "PR-AUC",
+  "b": "PR-AUC",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-l1-l2:c1": {
+  "q": "d2c626da",
+  "a": 0.3,
+  "b": 0.3,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-l1-l2:c2": {
+  "q": "29ad7717",
+  "a": 0.533,
+  "b": 0.533,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-l1-l2:c3": {
+  "q": "48010815",
+  "a": "Lasso tends to keep one, and ridge splits the weight",
+  "b": "Lasso tends to keep one, and ridge splits the weight",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-l1-l2:c4": {
+  "q": "c0a047cf",
+  "a": "The penalty depends on coefficient size, and so on the units",
+  "b": "The penalty depends on coefficient size, and so on the units",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-gradient-descent:c1": {
+  "q": "80e54053",
+  "a": 3.2,
+  "b": 3.2,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-gradient-descent:c2": {
+  "q": "8e989d46",
+  "a": 2.56,
+  "b": 2.56,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-gradient-descent:c3": {
+  "q": "2600120d",
+  "a": "converge while alternating sign",
+  "b": "converge while alternating sign",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-gradient-descent:c4": {
+  "q": "40de9d7c",
+  "a": "Log loss is convex here and is the maximum-likelihood choice",
+  "b": "Log loss is convex here and is the maximum-likelihood choice",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:llm-rag-diagnose:c1": {
+  "q": "5d7d80e0",
+  "a": "Store the date of each policy and prefer the current version in the search",
+  "b": "Store the date of each policy and prefer the current version in the search",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:llm-rag-diagnose:c2": {
+  "q": "aa61e8fd",
+  "a": "Let it answer only from the passages, with a citation, or say that it found nothing",
+  "b": "Let it answer only from the passages, with a citation, or say that it found nothing",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:llm-rag-diagnose:c3": {
+  "q": "8742658e",
+  "a": "When you need a fixed tone or format, or one narrow task",
+  "b": "When you need a fixed tone or format, or one narrow task",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:llm-rag-diagnose:c4": {
+  "q": "691fa97b",
+  "a": 0.8889,
+  "b": 0.8889,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:sys-feature-pipeline:c1": {
+  "q": "cd9443f5",
+  "a": "Applications in the last 10 minutes",
+  "b": "Applications in the last 10 minutes",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:sys-feature-pipeline:c2": {
+  "q": "e609ab84",
+  "a": "The features are computed differently in production, or leaked in training",
+  "b": "The features are computed differently in production, or leaked in training",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:sys-feature-pipeline:c3": {
+  "q": "50ecac53",
+  "a": 210,
+  "b": 210,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:sys-feature-pipeline:c4": {
+  "q": "8eb67e63",
+  "a": "Shifts in inputs and scores, approval rate, latency and missed first payments",
+  "b": "Shifts in inputs and scores, approval rate, latency and missed first payments",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-scorecard-woe:c1": {
+  "q": "4840ecf6",
+  "a": -1.0986,
+  "b": -1.0986,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-scorecard-woe:c2": {
+  "q": "3bc3cdeb",
+  "a": 0.6931,
+  "b": 0.6931,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-scorecard-woe:c3": {
+  "q": "4d80911b",
+  "a": 0.7167,
+  "b": 0.7167,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-scorecard-woe:c4": {
+  "q": "ed85b7f6",
+  "a": 0.48,
+  "b": 0.48,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ml-scorecard-woe:c5": {
+  "q": "c4d69b35",
+  "a": "check if it is known only after the outcome",
+  "b": "check if it is known only after the outcome",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ab-checkout-sample-size:c1": {
+  "q": "ef4d708b",
+  "a": 57600,
+  "b": 57600,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ab-checkout-sample-size:c2": {
+  "q": "034a9720",
+  "a": 7,
+  "b": 7,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ab-checkout-sample-size:c3": {
+  "q": "fc3dd297",
+  "a": "Go on to the planned size: stopping at the first good look causes false alarms",
+  "b": "Go on to the planned size: stopping at the first good look causes false alarms",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ab-checkout-sample-size:c4": {
+  "q": "67743e04",
+  "a": "Look at revenue per session, which contains both effects",
+  "b": "Look at revenue per session, which contains both effects",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ab-checkout-sample-size:c5": {
+  "q": "1743bac3",
+  "a": "The split itself is broken: find the cause before you read any result",
+  "b": "The split itself is broken: find the cause before you read any result",
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ue-dark-store-breakeven:c1": {
+  "q": "c868e3b8",
+  "a": 45,
+  "b": 45,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ue-dark-store-breakeven:c2": {
+  "q": "ca9b87c5",
+  "a": 667,
+  "b": 667,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ue-dark-store-breakeven:c3": {
+  "q": "3729367d",
+  "a": 1800,
+  "b": 1800,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ue-dark-store-breakeven:c4": {
+  "q": "ebf3f4d8",
+  "a": 3.3,
+  "b": 3.3,
+  "adv": "held",
+  "date": "2026-12-23"
+ },
+ "check:ue-dark-store-breakeven:c5": {
+  "q": "ce49e182",
+  "a": "Sell more per order, with bundles and a higher limit for free delivery",
+  "b": "Sell more per order, with bundles and a higher limit for free delivery",
+  "adv": "held",
+  "date": "2026-12-23"
+ }
+}

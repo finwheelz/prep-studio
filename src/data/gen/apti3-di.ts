@@ -384,7 +384,7 @@ function dsStatement(r: Rng, X: number, Y: number): DsStmt {
   switch (k) {
     case 0: return { t: `x + y = ${X + Y}`, f: (x, y) => x + y === X + Y, py: `x + y == ${X + Y}` };
     case 1: return { t: `x − y = ${X - Y}`, f: (x, y) => x - y === X - Y, py: `x - y == ${X - Y}` };
-    case 2: return { t: `${a}x + ${b}y = ${a * X + b * Y}`, f: (x, y) => a * x + b * y === a * X + b * Y, py: `${a}*x + ${b}*y == ${a * X + b * Y}` };
+    case 2: return { t: `${a === 1 ? "" : a}x + ${b === 1 ? "" : b}y = ${a * X + b * Y}`, f: (x, y) => a * x + b * y === a * X + b * Y, py: `${a}*x + ${b}*y == ${a * X + b * Y}` };
     case 3: return { t: `xy = ${X * Y}`, f: (x, y) => x * y === X * Y, py: `x*y == ${X * Y}` };
     case 4: return { t: `x² = ${X * X}`, f: (x) => x * x === X * X, py: `x*x == ${X * X}` };
     case 5: return { t: `x is ${X % 2 ? "odd" : "even"}`, f: (x) => Math.abs(x % 2) === Math.abs(X % 2), py: `x % 2 == ${Math.abs(X % 2)}` };

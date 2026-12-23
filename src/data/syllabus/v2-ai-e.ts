@@ -131,7 +131,7 @@ Each major category then becomes an automated check, code or a targeted judge, s
 });
 Q({ id: "ai-ea-1", d: 2, secs: 60, prompt: "Traces needed to estimate a ~10% failure rate within ±3 percentage points (95%)? (nearest whole number)", answer: 384, tol: 1, explain: "1.96² × 0.1 × 0.9/0.03² = 384.2.", py: "answer = 1.96**2*0.1*0.9/0.03**2" });
 Q({ id: "ai-ea-2", d: 2, secs: 60, prompt: "In 200 calls: wrong amount 18 (severity 5), 'already paid' mishandled 30 (severity 3), verbose 50 (severity 1). Priority score (rate × severity) of 'verbose'?", answer: 0.25, tol: 0.002, explain: "50/200 × 1 = 0.25 vs 0.45 for the other two.", py: "answer = 50/200*1" });
-Q({ id: "ai-ea-3", d: 1, secs: 30, prompt: "During error analysis, which error do you record for each trace?", options: ["Every error", "The first error", "The last error", "Only safety errors"], answer: 1, explain: "Downstream errors often follow from the first.", py: "answer = 1" });
+ Q({ id: "ai-ea-3", d: 1, secs: 30, prompt: "In error analysis you have time to note only one failure per trace. Which one tells you most about what to fix?", options: ["The most expensive step", "The first failure", "The last failure", "One picked at random"], answer: 1, explain: "Later failures often follow from the first, so fixing the first can remove them all.", py: "answer = 1" });
 C("ai-ea-c1", "Error analysis loop", "Sample → note first failure → cluster → count → prioritise (rate × severity) → automate checks.");
 
 L("ai-llm-judge", M, "LLM judges and how far to trust them", "Pass/fail and pairwise judges, judge biases, and correcting pass rates with TPR and TNR.", {

@@ -10,7 +10,6 @@ const base = {
   pillar: "ml" as const,
   competency: "ml_llm" as const,
   category: "ml/pipelines",
-  source: { kind: "practice" as const },
   tracks: [],
   packages: ["scikit-learn", "pandas"],
 };

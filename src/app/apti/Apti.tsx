@@ -233,11 +233,11 @@ export function Apti() {
       <section className="pane">
         <div className="pane-head">Timed mocks</div>
         <div className="divide-y divide-line">
-          {OA_SETS.filter((o) => o.id.startsWith("oa-") && (o.id.includes("cat") || o.id.includes("gmat") || o.id.includes("elitmus") || o.id.includes("amcat") || o.id.includes("tcs") || o.id.includes("mental") || o.id.includes("checkpoint") || o.id === "oa-aptitude-full")).map((o) => (
+          {OA_SETS.filter((o) => o.group === "Aptitude" || o.group === "Exams").map((o) => (
             <Link key={o.id} href={`/drill/oa/${o.id}`} className="flex items-center gap-3 px-3 py-2 text-sm hover:bg-inset">
               <span className="font-medium">{o.title}</span>
               <span className="text-xs text-muted truncate">{o.mirrors}</span>
-              <span className="ml-auto num text-xs text-muted whitespace-nowrap">{o.sections ? o.sections.reduce((a, x) => a + x.minutes, 0) : o.minutes} min</span>
+              <span className="ml-auto num text-xs text-muted whitespace-nowrap">{o.minutes} min</span>
               <ArrowRight {...ICON} />
             </Link>
           ))}

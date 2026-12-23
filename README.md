@@ -30,7 +30,7 @@ Node 22+. TypeScript is pinned to 5.6: Next 14 does not resolve the `@/` alias u
 src/
   app/                    routes (App Router)
     layout.tsx            fonts, KaTeX css, <Shell>
-    Dashboard.tsx         daily target, readiness radar, company tracks
+    Dashboard.tsx         daily target, readiness radar, tracks
     problems/             filterable list; filters live in the URL
     p/[id]/               one route for every problem kind
     drill/                triad + OA sets + history; drill/oa/[id] is the assessment room
@@ -43,7 +43,7 @@ src/
     ui/                   Md (markdown-lite + KaTeX), badges, tooltip, bar
   data/                   all content: taxonomy, datasets (DDL + seeds), problems-*, oa
   lib/
-    types.ts              Problem, TestCase, Company, Category, UserProgress, DailyChallenge, OaSet …
+    types.ts              Problem, TestCase, Category, UserProgress, DailyChallenge, OaSet …
     store.ts              zustand + localStorage: drafts, attempts, notes, activity, streak, OA results
     sql-engine.ts         PGlite: seed → run → compare result sets → EXPLAIN ANALYZE
     py-engine.ts          Pyodide worker client with a kill-on-timeout
@@ -106,9 +106,9 @@ Everything is data. Append an object to the right file in `src/data/`:
 - RCA: `scenario`, `clarifications`, a `tree` whose leaves carry `ask`, `evidence` and a model `verdict`, and four `steps`. Top-level tree ids starting `meas`/`ext` appear in step 2, the rest in step 3.
 - Guesstimate: `model` rows with numeric `factors`, an optional multiplier, and an accepted `range`.
 
-## Sources and labelling
+## Sources
 
-A problem is tagged "Reported · Company" only where a student reported that company asking it in the BITS Hyderabad Placement Chronicles (Sem 2 AY 2025-26; Eternal from AY 2026-27). Everything else is tagged "Practice". Case data inside reported questions is constructed for practice. "Your pass rate" is your own submissions in this browser; there is no global acceptance rate because there is no backend.
+All problems are written for this site and all case data is made up for practice. The site has no company profiles and no labels that say where a question was asked. "Your pass rate" is your own submissions in this browser; there is no global acceptance rate because there is no backend.
 
 ## Known limits
 

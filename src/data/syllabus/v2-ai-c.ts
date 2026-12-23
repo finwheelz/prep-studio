@@ -75,7 +75,7 @@ To debug, I take the failing questions and check whether the right passage was r
   sources: [S.rag, S.ragS],
 });
 Q({ id: "ai-re-1", d: 2, secs: 60, prompt: "Recall@5 = 0.80, accuracy given evidence 0.90, accuracy without evidence 0.10. End-to-end accuracy?", answer: 0.74, tol: 0.002, explain: "0.8 × 0.9 + 0.2 × 0.1 = 0.74.", py: "answer = 0.8*0.9 + 0.2*0.1" });
-Q({ id: "ai-re-2", d: 2, secs: 60, prompt: "Same system: which gives higher accuracy, recall → 0.95 (generator unchanged) or generator → 1.0 (recall 0.80)?", options: ["Better retrieval", "Perfect generator", "Equal"], answer: 0, explain: "0.95 × 0.9 + 0.05 × 0.1 = 0.86 vs 0.8 × 1.0 + 0.2 × 0.1 = 0.82.", py: "a = 0.95*0.9 + 0.05*0.1\nb = 0.8*1.0 + 0.2*0.1\nanswer = 0 if a > b else 1" });
+Q({ id: "ai-re-2", d: 2, secs: 60, prompt: "A RAG system has recall@5 = 0.80. It answers correctly 90% of the time when the evidence is retrieved and 10% when it is not. Which gives the higher accuracy: raising recall to 0.95, or making the answers 100% correct whenever the evidence is retrieved?", options: ["Raising recall to 0.95", "Perfect answers from retrieved evidence", "They are equal"], answer: 0, explain: "0.95 × 0.9 + 0.05 × 0.1 = 0.86 vs 0.8 × 1.0 + 0.2 × 0.1 = 0.82.", py: "a = 0.95*0.9 + 0.05*0.1\nb = 0.8*1.0 + 0.2*0.1\nanswer = 0 if a > b else 1" });
 Q({ id: "ai-re-3", d: 1, secs: 30, prompt: "Of 100 wrong answers, 55 had no gold passage in the top 5, 35 had it but answered wrong, 10 were unanswerable from the corpus. Share due to retrieval?", answer: 0.55, tol: 0.002, explain: "55/100.", py: "answer = 55/100" });
 C("ai-re-c1", "RAG accuracy decomposition", "P(correct) ≈ recall@k × P(correct | evidence) + (1 − recall@k) × P(correct | no evidence).");
 
@@ -137,7 +137,7 @@ Often I retrieve small chunks and give the model the parent section. I store met
 });
 Q({ id: "ai-ch-1", d: 2, secs: 60, prompt: "10,000-token document, 500-token chunks, 100-token overlap. Number of chunks?", answer: 25, tol: 0.5, explain: "Stride 400; ceil((10000 − 500)/400) + 1 = 25.", py: "import math\nanswer = math.ceil((10000-500)/400) + 1" });
 Q({ id: "ai-ch-2", d: 1, secs: 30, prompt: "Top-5 retrieval with 1,500-token chunks. Retrieved tokens per question?", answer: 7500, tol: 0.5, explain: "5 × 1,500 = 7,500.", py: "answer = 5*1500" });
-Q({ id: "ai-ch-3", d: 2, secs: 45, prompt: "Same document without overlap (500-token chunks). How many more chunks does the 100-token overlap create, as a fraction of the no-overlap count?", answer: 0.25, tol: 0.002, explain: "25 vs 20 chunks: 25% more.", py: "import math\na = math.ceil((10000-500)/400)+1\nb = 10000//500\nanswer = (a-b)/b" });
+Q({ id: "ai-ch-3", d: 2, secs: 45, prompt: "A 10,000-token document is cut into 500-token chunks. Going from no overlap to a 100-token overlap adds chunks. How many more, as a fraction of the no-overlap count?", answer: 0.25, tol: 0.002, explain: "25 vs 20 chunks: 25% more.", py: "import math\na = math.ceil((10000-500)/400)+1\nb = 10000//500\nanswer = (a-b)/b" });
 C("ai-ch-c1", "Chunk count", "stride = size − overlap; chunks ≈ ceil((N − size)/stride) + 1.");
 
 L("ai-embeddings-index", M, "Embeddings and vector indexes", "Dense embeddings, similarity, and approximate nearest-neighbour indexes at scale.", {
@@ -259,7 +259,7 @@ I report by slice, like question type and language, and use these metrics to com
   sources: [S.dpr, S.ragas],
 });
 Q({ id: "ai-rm-1", d: 1, secs: 45, prompt: "First relevant result at ranks 1, 3, 2, and not found for a 4th query. MRR? (3 decimals)", answer: 0.458, tol: 0.002, explain: "(1 + 1/3 + 1/2 + 0)/4 = 0.458.", py: "answer = (1 + 1/3 + 1/2 + 0)/4" });
-Q({ id: "ai-rm-2", d: 2, secs: 90, prompt: "Returned relevances in order (3, 0, 2). nDCG@3? (3 decimals)", answer: 0.939, tol: 0.002, explain: "DCG = 3 + 0 + 2/log₂4 = 4; ideal (3, 2, 0) = 3 + 2/log₂3 = 4.262; 4/4.262 = 0.939.", py: "import numpy as np\nfrom sklearn.metrics import ndcg_score\nanswer = float(ndcg_score([[3,0,2]], [[3,2,1]]))", packages: ["scikit-learn"] });
+Q({ id: "ai-rm-2", d: 2, secs: 90, prompt: "Returned relevances in order (3, 0, 2), and no other relevant items exist. With the relevance itself as the gain and a 1/log₂(rank + 1) discount, what is nDCG@3? (3 decimals)", answer: 0.939, tol: 0.002, explain: "DCG = 3 + 0 + 2/log₂4 = 4; ideal (3, 2, 0) = 3 + 2/log₂3 = 4.262; 4/4.262 = 0.939.", py: "import numpy as np\nfrom sklearn.metrics import ndcg_score\nanswer = float(ndcg_score([[3,0,2]], [[3,2,1]]))", packages: ["scikit-learn"] });
 Q({ id: "ai-rm-3", d: 1, secs: 30, prompt: "Top 5 results contain 2 relevant passages. Precision@5?", answer: 0.4, tol: 0.002, explain: "2/5.", py: "answer = 2/5" });
 Q({ id: "ai-rm-4", d: 1, secs: 30, prompt: "The gold passage is in the top 5 for 82 of 100 questions. Recall@5?", answer: 0.82, tol: 0.002, explain: "82/100.", py: "answer = 82/100" });
 C("ai-rm-c1", "Retrieval metrics", "Recall@k: in context? MRR: first hit high? nDCG: whole order, graded.");
@@ -319,7 +319,7 @@ On the query side I'd rewrite follow-ups into standalone queries, expand abbrevi
   sources: [S.colbert, S.dpr, S.ragS],
 });
 Q({ id: "ai-hr-1", d: 2, secs: 60, prompt: "RRF with k = 60: a passage ranked 1st by BM25 and 3rd by dense. Score? (5 decimals)", answer: 0.03227, tol: 0.00002, explain: "1/61 + 1/63 = 0.016393 + 0.015873 = 0.032266.", py: "answer = 1/61 + 1/63" });
-Q({ id: "ai-hr-2", d: 2, secs: 60, prompt: "Same fusion: passage A (ranks 1 and 3) vs passage B (rank 2 in both). Which ranks higher?", options: ["A", "B", "Tie"], answer: 0, explain: "A = 0.032266, B = 2/62 = 0.032258: A by a hair.", py: "a = 1/61 + 1/63\nb = 2/62\nanswer = 0 if a > b else (1 if b > a else 2)" });
+Q({ id: "ai-hr-2", d: 2, secs: 60, prompt: "Reciprocal rank fusion with k = 60. Passage A is ranked 1st by one retriever and 3rd by the other. Passage B is 2nd in both. Which ranks higher?", options: ["A", "B", "Tie"], answer: 0, explain: "A = 0.032266, B = 2/62 = 0.032258: A by a hair.", py: "a = 1/61 + 1/63\nb = 2/62\nanswer = 0 if a > b else (1 if b > a else 2)" });
 Q({ id: "ai-hr-3", d: 1, secs: 45, prompt: "Reranking 50 candidates in batches of 25 at 15 ms per batch. Reranking latency in ms?", answer: 30, tol: 0.5, explain: "2 batches × 15 ms.", py: "import math\nanswer = math.ceil(50/25)*15" });
 C("ai-hr-c1", "Hybrid retrieval recipe", "BM25 + dense → RRF → rerank top ~50 → top 3–8 to the LLM.");
 
@@ -375,7 +375,7 @@ For safety, permissions are enforced in retrieval using the user's identity, so 
 });
 Q({ id: "ai-gr-1", d: 1, secs: 30, prompt: "An answer makes 8 claims; 6 are supported by its citations. Faithfulness?", answer: 0.75, tol: 0.002, explain: "6/8.", py: "answer = 6/8" });
 Q({ id: "ai-gr-2", d: 2, secs: 60, prompt: "A user can see 10% of chunks (independently). Post-filtering a top-10: probability that none are allowed? (3 decimals)", answer: 0.349, tol: 0.002, explain: "0.9¹⁰ = 0.349: a third of queries return nothing. Pre-filter instead.", py: "answer = 0.9**10" });
-Q({ id: "ai-gr-3", d: 1, secs: 30, prompt: "Where must document-level access control be enforced in RAG?", options: ["In the system prompt", "In the retrieval/search layer using the user's identity", "By asking the model to check", "In the UI only"], answer: 1, explain: "Restricted chunks must never be retrieved for that user.", py: "answer = 1" });
+Q({ id: "ai-gr-3", d: 1, secs: 30, prompt: "Where must document-level access control be enforced in RAG?", options: ["In the system prompt, as a rule about secret documents", "In the search step, with the identity of the user", "In the user interface, which hides secret sources", "After the answer, with a second model that checks it"], answer: 1, why: ["The text has then already reached the model and can leak.", null, "The answer may still contain the secret.", "This can miss things. The text should never be fetched."], explain: "Restricted chunks must never be retrieved for that user.", py: "answer = 1" });
 C("ai-gr-c1", "Trustworthy RAG", "Cite per claim, 'not found' is valid, permission-filtered retrieval, retrieved text = untrusted, re-index on change.");
 
 L("ai-rag-practice", M, "RAG practice", "Interview scenarios on designing and debugging retrieval-augmented systems.", {

@@ -10,7 +10,9 @@
     "postinstall": "node scripts/copy-pyodide.mjs --core",
     "wheels": "node scripts/copy-pyodide.mjs",
     "verify": "tsc --noEmit && tsx scripts/stats.mts && tsx scripts/verify-items.mts --check && tsx scripts/verify-py.mts --quiet && tsx scripts/verify-sql.mts --quiet",
-    "verify:items": "tsx scripts/verify-items.mts"
+    "verify:items": "tsx scripts/verify-items.mts",
+    "verify:content": "tsx scripts/build-bank.mts --check && tsx scripts/verify-guess.mts && tsx scripts/verify-written.mts && tsx scripts/check-papers.mts && tsx scripts/test-oa.mts && npm run walks -- --check",
+    "walks": "tsx scripts/walks/dump.mts scripts/walks/in.json && python -I -X utf8 scripts/walks/build.py scripts/walks/in.json src/data/walks.json"
   },
   "dependencies": {
     "@codemirror/lang-python": "^6.2.1",

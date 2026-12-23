@@ -154,7 +154,7 @@ df = pd.DataFrame({"a": [1., 2., 3.], "b": [4., 5., 6.], "c": ["x", "y", "z"], "
 ct = ColumnTransformer([("n", StandardScaler(), ["a", "b"]), ("c", OneHotEncoder(sparse_output=False), ["c"])])
 answer = ct.fit_transform(df).shape[1]`, packages: ["scikit-learn", "pandas"] } });
 
-Item({ id: "p1-pl-005", d: 3, secs: 60, prompt: "`X` is 100 × 1,000 random normal noise and `y` is random 0/1 labels. Someone runs `SelectKBest(f_classif, k=20).fit_transform(X, y)` on all rows, then 5-fold `cross_val_score` with logistic regression on the selected columns. Roughly what mean accuracy do they see?", options: ["About 0.5, because the data is noise", "Well above 0.5 (around 0.7–0.8)", "Exactly 1.0"], answer: 1,
+Item({ id: "p1-pl-005", d: 3, secs: 60, prompt: "`X` is 100 × 1,000 random normal noise and `y` is random 0/1 labels. Someone runs `SelectKBest(f_classif, k=20).fit_transform(X, y)` on all rows, then 5-fold `cross_val_score` with logistic regression on the selected columns. Roughly what mean accuracy do they see?", options: ["About 0.5, because the data is noise", "Well above 0.5 (often 0.75 or more)", "Exactly 1.0"], answer: 1,
   explain: "Selecting on all rows picks the 20 features that happen to correlate with these labels, including the rows later used for validation. Cross-validation then rewards that luck (about 0.78 with seed 7). Inside a pipeline the score falls to chance.",
   fast: "Any step that looks at y before the split leaks.",
   trap: "Trusting cross-validation by itself. It is only honest if everything that is fitted is inside the folds.",

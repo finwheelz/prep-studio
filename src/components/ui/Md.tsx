@@ -3,6 +3,7 @@
 import katex from "katex";
 import { Fragment, memo, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Fig } from "./Fig";
 import { MiniChart } from "./MiniChart";
 
 /** KaTeX block or inline. Rendering is synchronous and cheap at this scale. */
@@ -74,6 +75,8 @@ export const Md = memo(function Md({ source, className }: { source: string; clas
       blocks.push(
         lang === "chart" ? (
           <MiniChart key={k++} source={buf.join("\n")} />
+        ) : lang === "fig" ? (
+          <Fig key={k++} source={buf.join("\n")} />
         ) : (
           <pre key={k++}>
             <code>{buf.join("\n")}</code>
@@ -104,7 +107,7 @@ export const Md = memo(function Md({ source, className }: { source: string; clas
         <div key={k++} className="overflow-x-auto my-3">
           <table className="dt border border-line">
             <thead><tr>{head.map((c, j) => <th key={j}>{inline(c, `th${k}-${j}`)}</th>)}</tr></thead>
-            <tbody>{body.map((r, ri) => <tr key={ri}>{r.map((c, j) => <td key={j} className="!whitespace-normal align-top">{inline(c, `td${k}-${ri}-${j}`)}</td>)}</tr>)}</tbody>
+            <tbody>{body.map((r, ri) => <tr key={ri}>{r.map((c, j) => <td key={j} className="!whitespace-normal !py-1.5 align-top">{inline(c, `td${k}-${ri}-${j}`)}</td>)}</tr>)}</tbody>
           </table>
         </div>,
       );

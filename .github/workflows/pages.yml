@@ -38,6 +38,8 @@ jobs:
         run: npx tsx scripts/verify-py.mts --quiet
       - name: Every SQL reference solution runs
         run: npx tsx scripts/verify-sql.mts --quiet
+      - name: Bank, cases, guesstimates, timed papers, test-room rules and worked solutions
+        run: npm run verify:content
       - run: npm run build
         env:
           STATIC_EXPORT: "1"

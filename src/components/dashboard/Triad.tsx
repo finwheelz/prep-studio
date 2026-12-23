@@ -9,7 +9,7 @@ import { dailyFor, SLOT_LABEL } from "@/lib/daily";
 import { problemById, KIND_LABEL } from "@/data/problems";
 import { categoryById } from "@/data/taxonomy";
 import { dayKey, cn } from "@/lib/utils";
-import { Bar, DifficultyBadge, ICON, SourceTag } from "@/components/ui/bits";
+import { Bar, DifficultyBadge, ICON } from "@/components/ui/bits";
 
 const SLOT_ICON = { sql: Database, ml: BrainCircuit, case: Workflow } as const;
 
@@ -47,7 +47,6 @@ export function Triad() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <DifficultyBadge d={p.difficulty} />
               <span className="text-xs text-muted">{categoryById(p.category)?.label ?? KIND_LABEL[p.kind]}</span>
-              <SourceTag source={p.source} />
             </div>
             <div className="mt-auto pt-1 flex items-center gap-3">
               <Bar value={progress} />

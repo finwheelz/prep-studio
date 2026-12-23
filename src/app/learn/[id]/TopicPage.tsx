@@ -10,7 +10,7 @@ import { useStore } from "@/lib/store";
 import { useHydrated } from "@/lib/hooks";
 import { problemsFor, topicProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
-import { Bar, DifficultyBadge, ICON, SourceTag, StatusDot } from "@/components/ui/bits";
+import { Bar, DifficultyBadge, ICON, StatusDot } from "@/components/ui/bits";
 import { Md } from "@/components/ui/Md";
 import { InterviewQs } from "@/components/ui/InterviewQs";
 import { LessonMeta, LessonView } from "@/components/ui/LessonView";
@@ -98,7 +98,7 @@ export function TopicPage({ id }: { id: string }) {
             <section className="pane overflow-x-auto">
               <div className="pane-head"><span className="text-fg font-medium">Problems</span><span className="num">{p.probSolved}/{p.probTotal} solved</span></div>
               <table className="dt">
-                <thead><tr><th className="w-8" /><th>Problem</th><th>Type</th><th>Difficulty</th><th>Source</th></tr></thead>
+                <thead><tr><th className="w-8" /><th>Problem</th><th>Type</th><th>Difficulty</th></tr></thead>
                 <tbody>
                   {ps.map((pr) => (
                     <tr key={pr.id} className="group">
@@ -106,7 +106,6 @@ export function TopicPage({ id }: { id: string }) {
                       <td className="max-w-[380px]"><Link href={`/p/${pr.id}`} className="block truncate text-fg font-medium group-hover:underline underline-offset-2">{pr.title}</Link></td>
                       <td className="text-muted">{KIND_LABEL[pr.kind]}</td>
                       <td><DifficultyBadge d={pr.difficulty} /></td>
-                      <td><SourceTag source={pr.source} /></td>
                     </tr>
                   ))}
                 </tbody>

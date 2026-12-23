@@ -73,7 +73,7 @@ For a support assistant I'd first check whether prompting plus RAG over our help
 Q({ id: "llm-sft-1", d: 1, secs: 30, prompt: "A training example has a 300-token prompt and a 100-token response with prompt tokens masked. Fraction of tokens contributing to the loss?", answer: 0.25, tol: 0.002, explain: "100/400.", py: "answer = 100/(300+100)" });
 Q({ id: "llm-sft-2", d: 2, secs: 45, prompt: "10,000 examples, batch size 64, 3 epochs (last partial batch kept). Total optimiser steps?", answer: 471, tol: 0.5, explain: "⌈10000/64⌉ = 157 per epoch × 3.", py: "import math\nanswer = math.ceil(10000/64)*3" });
 Q({ id: "llm-sft-3", d: 1, secs: 30, prompt: "50,000 examples averaging 200 response tokens each. Supervised tokens, in millions?", answer: 10, tol: 0.05, explain: "50,000 × 200 = 10M.", py: "answer = 50000*200/1e6" });
-Q({ id: "llm-sft-4", d: 1, secs: 30, prompt: "Your policy documents change monthly and answers must cite them. Best primary approach?", options: ["Fine-tune monthly on the documents", "RAG over the documents, optionally with SFT for format", "Longer system prompt only", "Pre-train from scratch"], answer: 1, explain: "Retrieval keeps knowledge current and citable; SFT can shape style and format.", py: "answer = 1" });
+Q({ id: "llm-sft-4", d: 1, secs: 30, prompt: "Your policy documents change monthly and answers must cite them. Best primary approach?", options: ["Fine-tune the model on the new documents each month", "Search the current documents and give the passages to the model", "Put the most important rules into a longer system prompt", "Fine-tune once, and teach the model to give a source"], answer: 1, why: ["It can't cite reliably, and old rules stay in its memory.", null, "Not all documents fit, and the exact clause may be missing.", "It would learn to write sources, also wrong ones."], explain: "Retrieval keeps knowledge current and citable; SFT can shape style and format.", py: "answer = 1" });
 C("llm-sft-c1", "SFT", "Next-token loss on curated (prompt, response) pairs; loss on assistant tokens only; teaches behaviour, not facts.");
 
 L("llm-rlhf", PO, "Reward models and RLHF", "Learning from human preferences: pairwise comparisons, Bradley–Terry reward models, PPO with a KL penalty, and reward hacking.", {
@@ -136,7 +136,7 @@ The reward model is only trustworthy near the data it saw, so the objective subt
   sources: [S.instructgpt, S.llama2],
 });
 Q({ id: "llm-rl-1", d: 1, secs: 30, prompt: "Reward model scores r(A) = 1.5, r(B) = 0.5. Bradley–Terry P(A preferred)? (3 decimals)", answer: 0.731, tol: 0.002, explain: "σ(1).", py: "import math\nanswer = 1/(1+math.exp(-(1.5-0.5)))" });
-Q({ id: "llm-rl-2", d: 2, secs: 45, prompt: "Same scores and A was the human-preferred answer. Reward-model loss for this pair? (3 decimals)", answer: 0.313, tol: 0.002, explain: "−ln σ(1) = 0.313.", py: "import math\nanswer = -math.log(1/(1+math.exp(-1)))" });
+Q({ id: "llm-rl-2", d: 2, secs: 45, prompt: "A reward model scores r(A) = 1.5 and r(B) = 0.5, and people preferred A. What is the Bradley–Terry loss, −ln P(A preferred), for this pair? (3 decimals)", answer: 0.313, tol: 0.002, explain: "−ln σ(1) = 0.313.", py: "import math\nanswer = -math.log(1/(1+math.exp(-1)))" });
 Q({ id: "llm-rl-3", d: 2, secs: 45, prompt: "Reward 2.0, KL coefficient β = 0.1, summed log-probability ratio (policy vs reference) of 5. KL-penalised reward?", answer: 1.5, tol: 0.002, explain: "2.0 − 0.1 × 5.", py: "answer = 2.0 - 0.1*5" });
 Q({ id: "llm-rl-4", d: 1, secs: 30, prompt: "An annotator ranks 4 responses to one prompt. How many pairwise comparisons does that ranking imply?", answer: 6, tol: 0.5, explain: "C(4, 2).", py: "import math\nanswer = math.comb(4,2)" });
 C("llm-rl-c1", "RLHF objective", "max E[r(x, y)] − β·KL(π_θ ‖ π_ref); RM loss −log σ(r_w − r_l).");
@@ -196,8 +196,8 @@ Compared with PPO it's much simpler and more stable: two models in memory instea
   sources: [S.dpo],
 });
 Q({ id: "llm-dpo-1", d: 2, secs: 90, prompt: "β = 0.1. Policy log-probs: chosen −10, rejected −14. Reference: chosen −11, rejected −12. DPO margin β[(log π − log π_ref)_chosen − (…)_rejected]?", answer: 0.3, tol: 0.002, explain: "0.1 × ((−10 + 11) − (−14 + 12)) = 0.1 × 3.", py: "b = 0.1\nanswer = b*((-10+11) - (-14+12))" });
-Q({ id: "llm-dpo-2", d: 2, secs: 45, prompt: "DPO loss for that example, −ln σ(0.3)? (3 decimals)", answer: 0.554, tol: 0.002, explain: "σ(0.3) = 0.574; −ln 0.574 = 0.554.", py: "import math\nanswer = -math.log(1/(1+math.exp(-0.3)))" });
-Q({ id: "llm-dpo-3", d: 1, secs: 30, prompt: "How many large models must be held in memory for standard DPO training (policy plus …)?", answer: 2, tol: 0.5, explain: "Policy and frozen reference (PPO-RLHF typically needs four).", py: "answer = 2" });
+Q({ id: "llm-dpo-2", d: 2, secs: 45, prompt: "For one preference pair, the DPO margin β[(log π − log π_ref)_chosen − (log π − log π_ref)_rejected] is 0.3. What is the DPO loss, −ln σ(margin)? (3 decimals)", answer: 0.554, tol: 0.002, explain: "σ(0.3) = 0.574; −ln 0.574 = 0.554.", py: "import math\nanswer = -math.log(1/(1+math.exp(-0.3)))" });
+ Q({ id: "llm-dpo-3", d: 1, secs: 30, prompt: "The standard DPO loss uses log-probabilities from how many different models?", answer: 2, tol: 0.5, explain: "The policy being trained and a frozen reference. PPO-based RLHF typically uses four: policy, reference, reward and value.", py: "answer = 2" });
 Q({ id: "llm-dpo-4", d: 1, secs: 30, prompt: "Increasing β in DPO tends to…", options: ["let the policy move further from the reference", "keep the policy closer to the reference", "remove the need for preference data", "increase the learning rate"], answer: 1, explain: "β scales the implicit reward/KL strength.", py: "answer = 1" });
 C("llm-dpo-c1", "DPO loss", "−log σ(β[log π/π_ref (chosen) − log π/π_ref (rejected)]).");
 
@@ -262,7 +262,7 @@ I'd use them for most instruction, style and domain-format fine-tuning, especial
   sources: [S.lora, S.qlora],
 });
 Q({ id: "llm-lora-1", d: 1, secs: 30, prompt: "LoRA rank 8 on a 4,096 × 4,096 matrix. Trainable parameters?", answer: 65536, tol: 0.5, explain: "r(d + k) = 8 × 8192.", py: "answer = 8*(4096+4096)" });
-Q({ id: "llm-lora-2", d: 2, secs: 45, prompt: "That as a percentage of the full matrix's parameters? (2 decimals)", answer: 0.39, tol: 0.005, explain: "65,536/16,777,216 = 0.39%.", py: "answer = 100*8*(4096+4096)/4096**2" });
+Q({ id: "llm-lora-2", d: 2, secs: 45, prompt: "LoRA of rank 8 is applied to a 4,096 × 4,096 matrix. Its trainable parameters are what percentage of the full matrix's parameters? (2 decimals)", answer: 0.39, tol: 0.005, explain: "65,536/16,777,216 = 0.39%.", py: "answer = 100*8*(4096+4096)/4096**2" });
 Q({ id: "llm-lora-3", d: 1, secs: 30, prompt: "Base weights of a 7B model stored at 4 bits per parameter, in GB?", answer: 3.5, tol: 0.02, explain: "7e9 × 0.5 bytes.", py: "answer = 7e9*0.5/1e9" });
 Q({ id: "llm-lora-4", d: 2, secs: 60, prompt: "With B initialised to zero, what is the LoRA model's output difference from the base model before any training step?", answer: 0, tol: 0.001, explain: "BA = 0, so h = Wx exactly.", py: "import numpy as np\nrng = np.random.default_rng(0)\nW = rng.normal(size=(6,6)); A = rng.normal(size=(2,6)); B = np.zeros((6,2)); x = rng.normal(size=6)\nanswer = float(np.abs((W + B@A)@x - W@x).max())", packages: ["numpy"] });
 C("llm-lora-c1", "LoRA parameters", "r(d + k) per adapted matrix; merge BA into W for zero added latency.");

@@ -113,7 +113,7 @@ const CNN: Tpl[] = [
     make: (r) => { const X = Array.from({ length: 5 }, () => Array.from({ length: 5 }, () => int(r, 0, 9))), K = Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => int(r, -1, 1)));
       const i = int(r, 0, 2), j = int(r, 0, 2);
       let s = 0; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) s += X[i + a][j + b] * K[a][b];
-      return { prompt: `Input (5×5):\n\n${mat(X)}\n\nKernel (3×3):\n\n${mat(K)}\n\nWith stride 1 and no padding (as in deep-learning libraries, no kernel flip), what is the output at row ${i + 1}, column ${j + 1} of the 3×3 output?`, answer: s, tol: 0, explain: `Element-wise product of the kernel with the input window starting at row ${i + 1}, column ${j + 1}, summed: ${s}.`,
+      return { prompt: `Input (5×5):\n\n${mat(X)}\n\nKernel (3×3):\n\n${mat(K)}\n\nWith stride 1 and no padding (as in deep-learning libraries, no kernel flip), what is the output at row ${i + 1}, column ${j + 1} of the 3×3 output, counting from 1?`, answer: s, tol: 0, explain: `Element-wise product of the kernel with the input window starting at row ${i + 1}, column ${j + 1}, summed: ${s}.`,
         py: `import numpy as np\nfrom scipy.signal import correlate2d\nout = correlate2d(np.array(${J(X)}), np.array(${J(K)}), mode="valid")\nanswer = int(out[${i}, ${j}])`, packages: SP }; } },
   { key: "rf", d: 3, secs: 90, fast: "Receptive field: r = 1; for each layer r += (k − 1) × j, then j *= s (j = product of earlier strides).", trap: "Adding the kernel sizes and ignoring how strides magnify later layers.",
     make: (r) => { const L = int(r, 2, 4), ls = Array.from({ length: L }, () => [pick(r, [3, 3, 5, 7]), pick(r, [1, 1, 2])] as [number, number]);

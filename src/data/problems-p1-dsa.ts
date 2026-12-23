@@ -14,7 +14,7 @@ interface Spec {
 }
 const P = (s: Spec): PythonProblem => ({
   id: s.id, kind: "python", title: s.title, pillar: "data", competency: "python_stats", category: s.cat, difficulty: s.difficulty,
-  source: { kind: "practice" }, tracks: [], tags: s.tags, targetMin: s.targetMin, statement: s.statement, constraints: s.constraints,
+  tracks: [], tags: s.tags, targetMin: s.targetMin, statement: s.statement, constraints: s.constraints,
   starter: s.starter, solution: s.solution, setup: s.setup,
   tests: s.tests.map(([name, call, expected, hidden], i) => ({ id: `t${i + 1}`, name, call, expected, hidden: !!hidden })),
   hints: s.hints, context: { why: s.why, traps: s.traps, followUps: s.followUps },
